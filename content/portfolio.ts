@@ -8,13 +8,14 @@ interface SkillCategory {
   items: readonly string[];
 }
 
-interface Project {
+export interface Project {
   title: string;
   year: string;
   desc: string;
   points: readonly string[];
   tags: readonly string[];
   github: string;
+  scene?: "codeguardian";
 }
 
 interface EducationItem {
@@ -148,6 +149,7 @@ export const PROJECTS: readonly Project[] = [
     ],
     tags: ["React", "TypeScript", "Express", "PostgreSQL", "Redis", "BullMQ", "Semgrep"],
     github: "https://github.com/rithika-IO/codeguardian-ai",
+    scene: "codeguardian",
   },
   {
     title: "Cyber Log Analyzer",
