@@ -1,6 +1,6 @@
-import Section from "@/components/ui/Section";
-import Row from "@/components/ui/Row";
+import ContactCable from "@/components/contact/ContactCable";
 import ArrowIcon from "@/components/ui/ArrowIcon";
+import { SectionLabel } from "@/components/ui/Section";
 import { SOCIALS } from "@/content/portfolio";
 
 const CONTACT_SOCIALS = [
@@ -10,50 +10,57 @@ const CONTACT_SOCIALS = [
 
 export default function Contact() {
   return (
-    <Section id="contact" label="Contact" color="teal">
-      <Row
-        main={
-          <h3 className="font-display text-5xl leading-none tracking-wide text-cream md:text-7xl">
+    <section id="contact" className="mx-auto max-w-7xl px-6">
+      <ContactCable className="border-t border-cream/15 pt-24 pb-20 md:pt-28 md:pb-28">
+        {/* The words sit above the cable, so it never crosses them out. */}
+        <div data-cable-free="" className="relative z-20 w-fit">
+          <SectionLabel label="Contact" color="teal" />
+          <h3 className="mt-8 font-display text-[clamp(5rem,15vw,12rem)] leading-[0.85] tracking-wide text-cream">
             LET&apos;S TALK
           </h3>
-        }
-        aside={
-          <p className="text-sm leading-relaxed text-cream/80 md:text-base">
+          <p className="mt-6 max-w-[44ch] text-lg leading-relaxed text-cream/85 md:text-xl">
             I&apos;m open to internships, collaborations and interesting
             projects. The fastest way to reach me is email.
           </p>
-        }
-      />
+        </div>
 
-      <Row
-        main={
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-            {CONTACT_SOCIALS.map((social) => (
+        <ul className="mt-24 grid grid-cols-1 gap-6 md:mt-28 md:grid-cols-3">
+          {CONTACT_SOCIALS.map((social) => (
+            <li key={social.href}>
+              {/* With a mouse the cards are off until the cable powers them. */}
               <a
-                key={social.href}
                 href={social.href}
+                data-socket=""
+                data-cursor={social.external ? "Open profile" : "Say hi"}
                 {...(social.external
                   ? { target: "_blank", rel: "noopener noreferrer" }
                   : {})}
-                className="flex items-start justify-between gap-4 rounded-xl bg-coral p-5 text-ink! no-underline! transition duration-200 hover:-translate-y-0.5 hover:brightness-95 hover:text-ink! focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream! md:p-6"
+                className="relative flex min-h-36 items-end justify-between gap-4 rounded-xl border-2 border-coral bg-coral p-6 text-ink transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream md:min-h-44 pointer-fine:bg-ink pointer-fine:text-cream pointer-fine:hover:bg-coral pointer-fine:hover:text-ink pointer-fine:hover:delay-250 pointer-fine:focus-visible:bg-coral pointer-fine:focus-visible:text-ink pointer-fine:focus-visible:delay-250"
               >
-                <div>
-                  <span className="block font-display text-2xl leading-none tracking-wide uppercase">
+                <span
+                  aria-hidden="true"
+                  className="absolute -top-0.5 left-1/2 flex h-4 w-14 -translate-x-1/2 justify-center gap-3 rounded-b-lg bg-charcoal pt-1"
+                >
+                  <span className="h-2 w-1.5 rounded-full bg-cream/50" />
+                  <span className="h-2 w-1.5 rounded-full bg-cream/50" />
+                </span>
+                <span>
+                  <span className="block font-display text-4xl leading-none tracking-wide uppercase md:text-5xl">
                     {social.label}
                   </span>
-                  <span className="mt-2 block font-sans text-sm">
+                  <span className="mt-2 block text-base">
                     {social.contactLabel ?? social.label}
                   </span>
-                </div>
+                </span>
                 <ArrowIcon
                   direction={social.external ? "up-right" : "right"}
-                  className="shrink-0 text-lg"
+                  className="shrink-0 text-3xl"
                 />
               </a>
-            ))}
-          </div>
-        }
-      />
-    </Section>
+            </li>
+          ))}
+        </ul>
+      </ContactCable>
+    </section>
   );
 }

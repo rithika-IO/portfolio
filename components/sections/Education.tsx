@@ -1,31 +1,21 @@
-import Section from "@/components/ui/Section";
-import Row from "@/components/ui/Row";
+import HistoryRow, { HistoryEntry } from "@/components/git-history/HistoryRow";
+import { SectionLabel } from "@/components/ui/Section";
 import { EDUCATION } from "@/content/portfolio";
 
+/** The main branch of the Git history, oldest first. */
 export default function Education() {
   return (
-    <Section id="education" label="Education" color="orange">
-      {EDUCATION.map((item) => (
-        <Row
-          key={item.title}
-          main={
-            <div>
-              <h3 className="font-display text-2xl leading-none tracking-wide text-cream md:text-3xl">
-                {item.title}
-              </h3>
-              <p className="mt-2 text-xs text-muted md:text-sm">{item.date}</p>
-            </div>
-          }
-          aside={
-            <div>
-              <p className="text-sm text-cream md:text-base">{item.place}</p>
-              <p className="mt-2 text-xs leading-relaxed text-cream/80 md:text-sm">
-                {item.desc}
-              </p>
-            </div>
-          }
-        />
-      ))}
-    </Section>
+    <section id="education" className="scroll-mt-28">
+      <div className="pb-14 md:pb-20">
+        <SectionLabel label="Education" color="orange" />
+      </div>
+      <ol>
+        {EDUCATION.toReversed().map((item, index) => (
+          <HistoryRow key={item.title} date={item.date} isFirst={index === 0}>
+            <HistoryEntry {...item} />
+          </HistoryRow>
+        ))}
+      </ol>
+    </section>
   );
 }

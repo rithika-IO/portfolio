@@ -8,13 +8,19 @@ interface SkillCategory {
   items: readonly string[];
 }
 
-interface Project {
+/** Projects with a 3D scene. See components/system-map/scenes/registry.ts. */
+export type SceneId = "codeguardian" | "f1" | "jobengine" | "stackrun";
+
+export interface Project {
   title: string;
   year: string;
   desc: string;
   points: readonly string[];
   tags: readonly string[];
   github: string;
+  /** Skills this repository really contains. Drives the patch panel. */
+  uses: readonly SkillName[];
+  scene?: SceneId;
 }
 
 interface EducationItem {
@@ -27,6 +33,10 @@ interface EducationItem {
 interface Achievement {
   title: string;
   place: string;
+  /** When it was completed. */
+  date?: string;
+  /** Colour of its branch in the Git history. */
+  color: StickerColor;
   status: string;
   desc: string;
 }
@@ -61,8 +71,12 @@ export interface StickerItem {
   mobile: boolean;
 }
 
+/** About is shown in parts, but reads as one text from top to bottom. */
 interface AboutContent {
-  paragraphs: readonly [string, string];
+  focus: string;
+  range: string;
+  quality: string;
+  membership: string;
 }
 
 export const HERO: HeroContent = {
@@ -91,11 +105,14 @@ export const STICKERS: readonly StickerItem[] = [
 ] as const;
 
 export const ABOUT: AboutContent = {
-  paragraphs: [
-    "My primary focus is backend development, building APIs and services with Node.js, Spring Boot and .NET. My work also covers full-stack web applications, enterprise applications and machine learning in Python.",
-    "I place a strong emphasis on software quality and testing, with over 150 automated tests written across my projects. I am a member of IEEE and the Rotaract Club of IIT.",
-  ],
-} as const;
+  focus:
+    "My primary focus is backend development, building APIs and services with Node.js, Spring Boot and .NET.",
+  range:
+    "My work also covers full-stack web applications, enterprise applications and machine learning in Python.",
+  quality:
+    "I place a strong emphasis on software quality and testing, with over 300 automated tests written across my projects.",
+  membership: "I am a member of IEEE and the Rotaract Club of IIT.",
+};
 
 export const NAV_LINKS: readonly NavLink[] = [
   { href: "#about", label: "About" },
@@ -125,15 +142,18 @@ export const SOCIALS: readonly SocialLink[] = [
   },
 ] as const;
 
-export const SKILLS: readonly SkillCategory[] = [
-  { title: "Frontend", items: ["HTML", "CSS", "JavaScript", "React", "Next.js", "Tailwind CSS", "Vite", "TanStack Query", "React Router", "GSAP", "shadcn/ui", "Leaflet"] },
+export const SKILLS = [
+  { title: "Frontend", items: ["HTML", "CSS", "JavaScript", "React", "Next.js", "Tailwind CSS", "Vite", "TanStack Query", "React Router", "GSAP", "Three.js", "shadcn/ui", "Leaflet"] },
   { title: "Backend & Frameworks", items: ["Node.js", "Express", "PHP", ".NET", "ASP.NET Core", "Spring Boot", "Entity Framework Core", "Hibernate", "Prisma", "BullMQ", "FastAPI"] },
   { title: "Programming Languages", items: ["Java", "Python", "TypeScript", "C#", "Go", "C++"] },
   { title: "Databases", items: ["PostgreSQL", "MySQL", "SQLite", "Redis"] },
   { title: "Tools", items: ["Git", "GitHub", "VS Code", "IntelliJ IDEA", "Figma", "Maven", "Vercel", "Docker", "GitHub Actions", "ESLint", "Semgrep", "Railway", "Rider", "Ruff", "golangci-lint", "SonarQube Cloud"] },
   { title: "Testing", items: ["JUnit", "Mockito", "xUnit", "Testcontainers", "pytest", "Vitest"] },
   { title: "Data & Machine Learning", items: ["Pandas", "NumPy", "Scikit-learn", "FastF1"] },
-] as const;
+] as const satisfies readonly SkillCategory[];
+
+/** Every skill above, so a typo in a project's `uses` does not compile. */
+export type SkillName = (typeof SKILLS)[number]["items"][number];
 
 export const PROJECTS: readonly Project[] = [
   {
@@ -148,6 +168,8 @@ export const PROJECTS: readonly Project[] = [
     ],
     tags: ["React", "TypeScript", "Express", "PostgreSQL", "Redis", "BullMQ", "Semgrep"],
     github: "https://github.com/rithika-IO/codeguardian-ai",
+    uses: ["React", "Tailwind CSS", "Vite", "TanStack Query", "React Router", "shadcn/ui", "Node.js", "Express", "Prisma", "BullMQ", "TypeScript", "PostgreSQL", "Redis", "Docker", "ESLint", "Semgrep", "Git", "GitHub"],
+    scene: "codeguardian",
   },
   {
     title: "Cyber Log Analyzer",
@@ -161,6 +183,7 @@ export const PROJECTS: readonly Project[] = [
     ],
     tags: ["React", "Node.js", "Express", "PostgreSQL", "JWT", "REST API"],
     github: "https://github.com/rithika-IO/cyber-log-analyzer",
+    uses: ["React", "Tailwind CSS", "Vite", "React Router", "Node.js", "Express", "Python", "TypeScript", "PostgreSQL", "Vercel", "Docker", "ESLint", "Railway", "Pandas", "NumPy", "Scikit-learn", "Git", "GitHub"],
   },
   {
     title: "BudgetWise",
@@ -174,6 +197,7 @@ export const PROJECTS: readonly Project[] = [
     ],
     tags: ["React", "TypeScript", "Node.js", "Express", "PostgreSQL", "Python", "FastAPI"],
     github: "https://github.com/rithika-IO/budgetwise",
+    uses: ["CSS", "React", "Vite", "React Router", "Node.js", "Express", "FastAPI", "Python", "TypeScript", "PostgreSQL", "ESLint", "Git", "GitHub"],
   },
   {
     title: "F1 Winner Prediction System",
@@ -181,12 +205,14 @@ export const PROJECTS: readonly Project[] = [
     desc: "A Python machine-learning pipeline that predicts Formula 1 race winners using historical data collected via FastF1 across multiple seasons.",
     points: [
       "Automated multi-season dataset generation using the FastF1 API for historical race data collection.",
-      "Engineered features from lap times, driver standings, and circuit characteristics using Pandas.",
+      "Engineered 11 features from qualifying and grid positions, recent driver form, team averages and track type using Pandas.",
       "Trained and evaluated classification models with Scikit-learn, optimising for prediction accuracy.",
       "Built an end-to-end prediction pipeline covering data ingestion, preprocessing, and inference.",
     ],
     tags: ["Python", "FastF1", "Pandas", "Scikit-learn", "Machine Learning"],
     github: "https://github.com/rithika-IO/F1-winner-prediction",
+    uses: ["Python", "Pandas", "NumPy", "Scikit-learn", "FastF1", "Git", "GitHub"],
+    scene: "f1",
   },
   {
     title: "CareNexus",
@@ -200,6 +226,7 @@ export const PROJECTS: readonly Project[] = [
     ],
     tags: ["Java", "JavaFX", "Spring Boot", "PostgreSQL", "REST API"],
     github: "https://github.com/rithika-IO/CareNexus",
+    uses: ["Spring Boot", "Hibernate", "Java", "PostgreSQL", "Maven", "GitHub Actions", "JUnit", "Mockito", "Git", "GitHub"],
   },
   {
     title: "JobEngine",
@@ -213,6 +240,8 @@ export const PROJECTS: readonly Project[] = [
     ],
     tags: ["C#", ".NET", "PostgreSQL", "React", "TypeScript"],
     github: "https://github.com/rithika-IO/JobEngine",
+    uses: ["React", "Tailwind CSS", "Vite", "TanStack Query", "React Router", ".NET", "ASP.NET Core", "Entity Framework Core", "C#", "TypeScript", "PostgreSQL", "Docker", "ESLint", "xUnit", "Testcontainers", "Git", "GitHub"],
+    scene: "jobengine",
   },
   {
     title: "Aircraft Tracker",
@@ -226,6 +255,7 @@ export const PROJECTS: readonly Project[] = [
     ],
     tags: ["Python", "FastAPI", "React", "TypeScript", "WebSockets"],
     github: "https://github.com/rithika-IO/aircraft-tracker",
+    uses: ["React", "Tailwind CSS", "Vite", "Leaflet", "FastAPI", "Python", "TypeScript", "GitHub Actions", "ESLint", "Ruff", "SonarQube Cloud", "pytest", "Vitest", "Git", "GitHub"],
   },
   {
     title: "stackrun",
@@ -239,6 +269,8 @@ export const PROJECTS: readonly Project[] = [
     ],
     tags: ["Go", "CLI", "Concurrency", "Process Management", "GitHub Actions"],
     github: "https://github.com/rithika-IO/stackrun",
+    uses: ["Go", "GitHub Actions", "golangci-lint", "SonarQube Cloud", "Git", "GitHub"],
+    scene: "stackrun",
   },
   {
     title: "Expense Recorder",
@@ -251,6 +283,7 @@ export const PROJECTS: readonly Project[] = [
     ],
     tags: ["Node.js", "Express", "SQLite", "EJS", "jQuery"],
     github: "https://github.com/rithika-IO/expenseRecorder",
+    uses: ["HTML", "CSS", "JavaScript", "Node.js", "Express", "SQLite", "Git", "GitHub"],
   },
   {
     title: "Portfolio Website",
@@ -264,6 +297,7 @@ export const PROJECTS: readonly Project[] = [
     ],
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
     github: "https://github.com/rithika-IO/portfolio",
+    uses: ["React", "Next.js", "Tailwind CSS", "GSAP", "Three.js", "TypeScript", "Vercel", "ESLint", "Git", "GitHub"],
   },
 ] as const;
 
@@ -292,18 +326,24 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
   {
     title: "Professional Certificate in Web Development",
     place: "Informatics Institute of Technology (IIT)",
+    date: "Oct 2025",
+    color: "green",
     status: "Distinction",
     desc: "Achieved Distinction while learning core web development concepts including HTML, CSS, and JavaScript.",
   },
   {
     title: "Professional Certificate in Python Programming",
     place: "Informatics Institute of Technology (IIT)",
+    date: "Nov 2025",
+    color: "yellow",
     status: "Completed",
     desc: "Gained a strong foundation in Python including logic building, functions, and problem-solving.",
   },
   {
     title: "Professional Certificate in Machine Learning",
     place: "Informatics Institute of Technology (IIT)",
+    date: "Sep 2026",
+    color: "teal",
     status: "Completed",
     desc: "Gained a strong foundation in machine learning including regression, classification, clustering, neural networks, and MLOps fundamentals.",
   },

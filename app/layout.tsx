@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Dancing_Script, Bebas_Neue, Fraunces } from "next/font/google";
 import "./globals.css";
+import CursorLabel from "@/components/ui/CursorLabel";
 import SplashScreen from "@/components/ui/SplashScreen";
 import { SOCIALS } from "@/content/portfolio";
 
@@ -77,6 +78,7 @@ export default function RootLayout({
         />
         <SplashScreen />
         {children}
+        <CursorLabel />
       </body>
     </html>
   );
