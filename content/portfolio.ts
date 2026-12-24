@@ -9,7 +9,7 @@ interface SkillCategory {
 }
 
 /** Projects with a 3D scene. See components/system-map/scenes/registry.ts. */
-export type SceneId = "codeguardian" | "jobengine";
+export type SceneId = "codeguardian" | "jobengine" | "stackrun";
 
 export interface Project {
   title: string;
@@ -67,8 +67,12 @@ export interface StickerItem {
   mobile: boolean;
 }
 
+/** About is shown in parts, but reads as one text from top to bottom. */
 interface AboutContent {
-  paragraphs: readonly [string, string];
+  focus: string;
+  range: string;
+  quality: string;
+  membership: string;
 }
 
 export const HERO: HeroContent = {
@@ -97,11 +101,14 @@ export const STICKERS: readonly StickerItem[] = [
 ] as const;
 
 export const ABOUT: AboutContent = {
-  paragraphs: [
-    "My primary focus is backend development, building APIs and services with Node.js, Spring Boot and .NET. My work also covers full-stack web applications, enterprise applications and machine learning in Python.",
-    "I place a strong emphasis on software quality and testing, with over 150 automated tests written across my projects. I am a member of IEEE and the Rotaract Club of IIT.",
-  ],
-} as const;
+  focus:
+    "My primary focus is backend development, building APIs and services with Node.js, Spring Boot and .NET.",
+  range:
+    "My work also covers full-stack web applications, enterprise applications and machine learning in Python.",
+  quality:
+    "I place a strong emphasis on software quality and testing, with over 150 automated tests written across my projects.",
+  membership: "I am a member of IEEE and the Rotaract Club of IIT.",
+};
 
 export const NAV_LINKS: readonly NavLink[] = [
   { href: "#about", label: "About" },
@@ -258,6 +265,7 @@ export const PROJECTS: readonly Project[] = [
     tags: ["Go", "CLI", "Concurrency", "Process Management", "GitHub Actions"],
     github: "https://github.com/rithika-IO/stackrun",
     uses: ["Go", "GitHub Actions", "golangci-lint", "SonarQube Cloud", "Git", "GitHub"],
+    scene: "stackrun",
   },
   {
     title: "Expense Recorder",

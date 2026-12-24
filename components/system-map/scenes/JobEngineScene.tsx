@@ -7,11 +7,7 @@ import Label from "../parts/Label";
 import Pipe from "../parts/Pipe";
 import Racks from "../parts/Racks";
 import Worker from "../parts/Worker";
-import {
-  clearCrashRequest,
-  hasCrashRequest,
-  publishDemoEvent,
-} from "./jobEngineDemo";
+import { jobEngineDemo } from "./jobEngineDemo";
 import {
   BLOCKS,
   LABELS,
@@ -28,21 +24,15 @@ import type { SceneProps } from "./registry";
 const MAX_STEP = 0.1;
 
 export default function JobEngineScene({ progress }: SceneProps) {
-  const [simulation] = useState(() => new JobSimulation(publishDemoEvent));
+  const [simulation] = useState(() => new JobSimulation(jobEngineDemo.publish));
 
-  useEffect(
-    () => () => {
-      clearCrashRequest();
-      publishDemoEvent({ phase: "idle" });
-    },
-    [],
-  );
+  useEffect(() => () => jobEngineDemo.reset(), []);
 
   useFrame((_, delta) => {
     // Paused while the system is being built, and once the visitor moves on.
     if (progress.current < RUNNING_FROM || progress.current > 1.9) return;
     simulation.step(Math.min(delta, MAX_STEP));
-    if (hasCrashRequest() && simulation.crash()) clearCrashRequest();
+    if (jobEngineDemo.asked() && simulation.crash()) jobEngineDemo.done();
   });
 
   return (

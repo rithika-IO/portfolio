@@ -1,10 +1,18 @@
+import type { ReactNode } from "react";
 import Section from "@/components/ui/Section";
 import Reveal from "@/components/ui/Reveal";
 import Row from "@/components/ui/Row";
 import { ProjectBody, ProjectHeading } from "@/components/ui/ProjectParts";
 import JobEngineControls from "@/components/system-map/scenes/JobEngineControls";
+import StackrunControls from "@/components/system-map/scenes/StackrunControls";
 import ProjectsView from "@/components/system-map/ProjectsView";
-import { PROJECTS, type Project } from "@/content/portfolio";
+import { PROJECTS, type Project, type SceneId } from "@/content/portfolio";
+
+/** Scenes the visitor can break get a button on their card. */
+const DEMO_CONTROLS: Partial<Record<SceneId, ReactNode>> = {
+  jobengine: <JobEngineControls />,
+  stackrun: <StackrunControls />,
+};
 
 function ProjectRow({ project }: { project: Project }) {
   return (
@@ -33,7 +41,7 @@ export default function Projects() {
       <div className="mt-6">
         <ProjectBody project={project} />
       </div>
-      {scene === "jobengine" && <JobEngineControls />}
+      {DEMO_CONTROLS[scene]}
     </article>
   ));
 

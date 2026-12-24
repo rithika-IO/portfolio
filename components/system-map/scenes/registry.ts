@@ -5,6 +5,8 @@ import { CAMERA_KEYS as CODE_GUARDIAN_KEYS } from "./codeGuardianLayout";
 import CodeGuardianScene from "./CodeGuardianScene";
 import { CAMERA_KEYS as JOB_ENGINE_KEYS } from "./jobEngineLayout";
 import JobEngineScene from "./JobEngineScene";
+import { CAMERA_KEYS as STACKRUN_KEYS } from "./stackrunLayout";
+import StackrunScene from "./StackrunScene";
 
 export interface SceneProps {
   /**
@@ -23,4 +25,5 @@ interface SceneDefinition {
 export const SCENES: Record<SceneId, SceneDefinition> = {
   codeguardian: { Scene: CodeGuardianScene, keys: CODE_GUARDIAN_KEYS },
   jobengine: { Scene: JobEngineScene, keys: JOB_ENGINE_KEYS },
+  stackrun: { Scene: StackrunScene, keys: STACKRUN_KEYS },
 };

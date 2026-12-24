@@ -13,6 +13,8 @@ import { COLORS, useKit, type BlockColor } from "./kit";
 /** Size of the light on the floor compared with the block. */
 const GLOW_SCALE = 3.4;
 const GLOW_OPACITY = 0.5;
+/** Cream is so light that it needs far less. */
+const CREAM_GLOW_OPACITY = 0.16;
 
 export interface BlockProps {
   progress: RefObject<number>;
@@ -50,7 +52,7 @@ export default function Block({
     const glow = glowRef.current;
     if (glow) {
       glow.visible = t > 0;
-      glow.material.opacity = GLOW_OPACITY * t;
+      glow.material.opacity = (color === "cream" ? CREAM_GLOW_OPACITY : GLOW_OPACITY) * t;
     }
   });
 

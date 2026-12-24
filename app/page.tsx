@@ -3,6 +3,7 @@ import Footer from "@/components/layout/Footer";
 import HeroFlight from "@/components/hero-flight/HeroFlight";
 import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
+import Quality from "@/components/sections/Quality";
 import Skills from "@/components/sections/Skills";
 import Projects from "@/components/sections/Projects";
 import Education from "@/components/sections/Education";
@@ -18,6 +19,7 @@ export default function Home() {
 
       <Navbar />
       <HeroFlight hero={<Hero />} about={<About />} headline={HERO.headline} />
+      <Quality />
       <Projects />
       <Skills />
       <Education />

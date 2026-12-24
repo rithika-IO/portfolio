@@ -63,11 +63,14 @@ export default function HeroFlight({ hero, about, headline }: HeroFlightProps) {
   useEffect(() => {
     const track = trackRef.current;
     const heroLayer = heroRef.current;
-    const aboutLayer = aboutRef.current;
     const canvas = canvasRef.current;
     const context = canvas?.getContext("2d");
     const title = heroLayer?.querySelector<HTMLElement>("[data-headline]");
-    if (!canFly || !track || !heroLayer || !aboutLayer) return;
+    // Only the content grows. Its background fills the doorway from the start.
+    const aboutContent = aboutRef.current?.querySelector<HTMLElement>(
+      "[data-flight-content]",
+    );
+    if (!canFly || !track || !heroLayer || !aboutContent) return;
     if (!canvas || !context || !title) return;
 
     let layout: Headline | null = null;
@@ -139,8 +142,8 @@ export default function HeroFlight({ hero, about, headline }: HeroFlightProps) {
       heroLayer.style.visibility = heroOpacity > 0 ? "" : "hidden";
 
       const arrival = smooth(within(t, 0.3, 1));
-      aboutLayer.style.transform = `scale(${0.7 + 0.3 * arrival})`;
-      aboutLayer.style.opacity = String(within(t, 0.3, 0.7));
+      aboutContent.style.transform = `scale(${0.7 + 0.3 * arrival})`;
+      aboutContent.style.opacity = String(within(t, 0.3, 0.7));
     };
 
     const tick = (time: number) => {
@@ -197,7 +200,7 @@ export default function HeroFlight({ hero, about, headline }: HeroFlightProps) {
       if (rafId !== 0) cancelAnimationFrame(rafId);
       title.style.visibility = "";
       heroLayer.removeAttribute("style");
-      aboutLayer.removeAttribute("style");
+      aboutContent.removeAttribute("style");
     };
   }, [canFly, headline]);
 
@@ -238,7 +241,7 @@ export default function HeroFlight({ hero, about, headline }: HeroFlightProps) {
           id={canFly ? undefined : "about"}
           className={
             canFly
-              ? "absolute inset-0 flex items-center pt-16 *:w-full *:border-t-0"
+              ? "absolute inset-0 *:h-full"
               : "scroll-mt-20"
           }
         >
