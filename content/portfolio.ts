@@ -342,6 +342,7 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
   {
     title: "Professional Certificate in Machine Learning",
     place: "Informatics Institute of Technology (IIT)",
+    date: "Sep 2026",
     color: "teal",
     status: "Completed",
     desc: "Gained a strong foundation in machine learning including regression, classification, clustering, neural networks, and MLOps fundamentals.",
