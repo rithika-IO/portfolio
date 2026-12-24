@@ -1,39 +1,40 @@
-import Section from "@/components/ui/Section";
-import Row from "@/components/ui/Row";
+import HistoryRow, { HistoryEntry } from "@/components/git-history/HistoryRow";
+import { SectionLabel } from "@/components/ui/Section";
 import { ACHIEVEMENTS } from "@/content/portfolio";
 
+/** Certificates are branches of the same history, merged back into main. */
 export default function Achievements() {
   return (
-    <Section id="achievements" label="Certificates" color="green">
-      {ACHIEVEMENTS.map((item) => (
-        <Row
-          key={item.title}
-          main={
-            <div>
-              <h3 className="font-display text-2xl leading-none tracking-wide text-cream md:text-3xl">
-                {item.title}
-              </h3>
-              <p className="mt-2 text-xs text-muted md:text-sm">{item.place}</p>
-            </div>
-          }
-          aside={
-            <div>
+    <section id="achievements" className="scroll-mt-28">
+      <HistoryRow as="div" hasCommit={false}>
+        <SectionLabel label="Certificates" color="green" />
+      </HistoryRow>
+      <ol>
+        {ACHIEVEMENTS.map((item) => (
+          <HistoryRow key={item.title} date={item.date} branch={item.color}>
+            <HistoryEntry {...item}>
               <span
-                className={`inline-block rounded-xs px-2 py-0.5 font-display text-xs tracking-wider uppercase ${
+                className={`mt-4 inline-block rounded-xs px-2.5 py-1 font-display text-base tracking-wider uppercase ${
                   item.status === "Distinction"
                     ? "bg-sticker-green text-ink"
-                    : "border border-cream/15 text-cream"
+                    : "border border-cream/25 text-cream"
                 }`}
               >
                 {item.status}
               </span>
-              <p className="mt-2 text-xs leading-relaxed text-cream/80 md:text-sm">
-                {item.desc}
-              </p>
-            </div>
-          }
-        />
-      ))}
-    </Section>
+            </HistoryEntry>
+          </HistoryRow>
+        ))}
+      </ol>
+      {/* Some more of main, so the last merge and HEAD stay apart. */}
+      <HistoryRow as="div" hasCommit={false}>
+        {null}
+      </HistoryRow>
+      <HistoryRow as="div" date="Now" isLast>
+        <p className="font-display text-3xl leading-none tracking-wide text-cream md:text-5xl lg:text-6xl">
+          HEAD, still studying
+        </p>
+      </HistoryRow>
+    </section>
   );
 }

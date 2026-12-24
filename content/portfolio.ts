@@ -33,6 +33,10 @@ interface EducationItem {
 interface Achievement {
   title: string;
   place: string;
+  /** When it was completed. */
+  date?: string;
+  /** Colour of its branch in the Git history. */
+  color: StickerColor;
   status: string;
   desc: string;
 }
@@ -201,7 +205,7 @@ export const PROJECTS: readonly Project[] = [
     desc: "A Python machine-learning pipeline that predicts Formula 1 race winners using historical data collected via FastF1 across multiple seasons.",
     points: [
       "Automated multi-season dataset generation using the FastF1 API for historical race data collection.",
-      "Engineered features from lap times, driver standings, and circuit characteristics using Pandas.",
+      "Engineered 11 features from qualifying and grid positions, recent driver form, team averages and track type using Pandas.",
       "Trained and evaluated classification models with Scikit-learn, optimising for prediction accuracy.",
       "Built an end-to-end prediction pipeline covering data ingestion, preprocessing, and inference.",
     ],
@@ -322,18 +326,23 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
   {
     title: "Professional Certificate in Web Development",
     place: "Informatics Institute of Technology (IIT)",
+    date: "Oct 2025",
+    color: "green",
     status: "Distinction",
     desc: "Achieved Distinction while learning core web development concepts including HTML, CSS, and JavaScript.",
   },
   {
     title: "Professional Certificate in Python Programming",
     place: "Informatics Institute of Technology (IIT)",
+    date: "Nov 2025",
+    color: "yellow",
     status: "Completed",
     desc: "Gained a strong foundation in Python including logic building, functions, and problem-solving.",
   },
   {
     title: "Professional Certificate in Machine Learning",
     place: "Informatics Institute of Technology (IIT)",
+    color: "teal",
     status: "Completed",
     desc: "Gained a strong foundation in machine learning including regression, classification, clustering, neural networks, and MLOps fundamentals.",
   },

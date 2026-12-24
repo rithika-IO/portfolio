@@ -9,6 +9,7 @@ import Projects from "@/components/sections/Projects";
 import Education from "@/components/sections/Education";
 import Achievements from "@/components/sections/Achievements";
 import Contact from "@/components/sections/Contact";
+import GitHistory from "@/components/git-history/GitHistory";
 import { HERO } from "@/content/portfolio";
 
 export default function Home() {
@@ -22,8 +23,10 @@ export default function Home() {
       <Quality />
       <Projects />
       <Skills />
-      <Education />
-      <Achievements />
+      <GitHistory>
+        <Education />
+        <Achievements />
+      </GitHistory>
       <Contact />
       <Footer />
     </main>
