@@ -28,6 +28,21 @@ body {
   color: var(--color-foreground);
 }
 
+/* ── Custom pointer, only for devices with a real mouse ── */
+
+@media (hover: hover) and (pointer: fine) {
+  html {
+    /* SVG stays sharp on high-density screens. PNG is the fallback. */
+    cursor: url("/cursor.svg") 3 3, url("/cursor.png") 3 3, auto;
+  }
+
+  a,
+  button,
+  summary {
+    cursor: url("/cursor.svg") 3 3, url("/cursor.png") 3 3, pointer;
+  }
+}
+
 /* ── Static film grain overlay ── */
 
 .grain::after {

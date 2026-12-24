@@ -36,6 +36,7 @@ export function ProjectBody({ project }: ProjectPartProps) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`${project.title} on GitHub`}
+            data-cursor="View code"
             className="shrink-0 rounded-xs text-sm text-cream underline decoration-coral/60 underline-offset-4 transition hover:text-coral hover:decoration-coral focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-coral"
           >
             GitHub <ArrowIcon />
@@ -44,7 +45,11 @@ export function ProjectBody({ project }: ProjectPartProps) {
 
         {project.points.length > 0 && (
           <details className="group min-w-0 flex-1">
-            <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-xs font-display text-sm tracking-wider text-cream uppercase transition select-none hover:text-coral focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-coral [&::-webkit-details-marker]:hidden">
+            <summary
+              data-cursor="Expand"
+              data-cursor-open="Collapse"
+              className="inline-flex list-none items-center gap-1.5 rounded-xs font-display text-sm tracking-wider text-cream uppercase transition select-none hover:text-coral focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-coral [&::-webkit-details-marker]:hidden"
+            >
               <span>Key points</span>
               <span
                 aria-hidden="true"

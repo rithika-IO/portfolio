@@ -32,6 +32,7 @@ export default function Contact() {
               <a
                 key={social.href}
                 href={social.href}
+                data-cursor={social.external ? "Open profile" : "Say hi"}
                 {...(social.external
                   ? { target: "_blank", rel: "noopener noreferrer" }
                   : {})}
