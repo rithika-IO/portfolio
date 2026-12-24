@@ -19,7 +19,7 @@ function createGridGeometry() {
 }
 
 /**
- * The paper. It is drawn first and writes no depth, so pipes and labels can
+ * The floor. It is drawn first and writes no depth, so pipes and labels can
  * lie on it without flickering.
  */
 export default function Floor() {
@@ -34,7 +34,7 @@ export default function Floor() {
         scale={[EXTENT * 2, 1, EXTENT * 2]}
         renderOrder={-2}
       >
-        <meshBasicMaterial color={COLORS.cream} depthWrite={false} />
+        <meshBasicMaterial color={COLORS.ink} depthWrite={false} />
       </mesh>
       <lineSegments geometry={grid} renderOrder={-1}>
         <lineBasicMaterial color={COLORS.gridLine} depthWrite={false} />

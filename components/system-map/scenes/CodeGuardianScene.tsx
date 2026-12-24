@@ -4,7 +4,15 @@ import CameraRig from "../parts/CameraRig";
 import Footprint from "../parts/Footprint";
 import Label from "../parts/Label";
 import Pipe from "../parts/Pipe";
-import { BLOCKS, CAMERA_KEYS, LABELS, PIPES } from "./codeGuardianLayout";
+import Racks from "../parts/Racks";
+import {
+  BLOCKS,
+  CAMERA_KEYS,
+  LABELS,
+  LIGHTS_ON,
+  PIPES,
+  ROOM,
+} from "./codeGuardianLayout";
 
 interface CodeGuardianSceneProps {
   /** Smoothed 0..1 position. Everything here is derived from it. */
@@ -17,6 +25,7 @@ export default function CodeGuardianScene({
   return (
     <>
       <CameraRig progress={progress} keys={CAMERA_KEYS} />
+      <Racks progress={progress} room={ROOM} range={LIGHTS_ON} />
       {BLOCKS.map(({ position, size, shape }, index) => (
         <Footprint key={index} position={position} size={size} shape={shape} />
       ))}
