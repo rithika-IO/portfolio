@@ -4,7 +4,12 @@ import { useEffect, useRef } from "react";
 import type { TestSuite } from "@/content/tests";
 
 /** One colour per suite, in order. */
-const SUITE_COLORS = ["bg-sticker-green", "bg-sticker-teal"] as const;
+const SUITE_COLORS = [
+  "bg-sticker-green",
+  "bg-sticker-teal",
+  "bg-sticker-yellow",
+  "bg-sticker-pink",
+] as const;
 
 interface TestWallProps {
   suites: readonly TestSuite[];
@@ -83,7 +88,7 @@ export default function TestWall({ suites }: TestWallProps) {
       <div
         ref={wallRef}
         aria-hidden="true"
-        className="mt-8 grid grid-cols-13 gap-1 md:gap-1.5"
+        className="mt-8 grid grid-cols-15 gap-1 md:grid-cols-21 md:gap-1.5"
       >
         {suites.flatMap(({ project, tests }, suite) =>
           tests.map((name, index) => (

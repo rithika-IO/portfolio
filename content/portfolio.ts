@@ -9,7 +9,7 @@ interface SkillCategory {
 }
 
 /** Projects with a 3D scene. See components/system-map/scenes/registry.ts. */
-export type SceneId = "codeguardian" | "jobengine" | "stackrun";
+export type SceneId = "codeguardian" | "f1" | "jobengine" | "stackrun";
 
 export interface Project {
   title: string;
@@ -106,7 +106,7 @@ export const ABOUT: AboutContent = {
   range:
     "My work also covers full-stack web applications, enterprise applications and machine learning in Python.",
   quality:
-    "I place a strong emphasis on software quality and testing, with over 150 automated tests written across my projects.",
+    "I place a strong emphasis on software quality and testing, with over 300 automated tests written across my projects.",
   membership: "I am a member of IEEE and the Rotaract Club of IIT.",
 };
 
@@ -208,6 +208,7 @@ export const PROJECTS: readonly Project[] = [
     tags: ["Python", "FastF1", "Pandas", "Scikit-learn", "Machine Learning"],
     github: "https://github.com/rithika-IO/F1-winner-prediction",
     uses: ["Python", "Pandas", "NumPy", "Scikit-learn", "FastF1", "Git", "GitHub"],
+    scene: "f1",
   },
   {
     title: "CareNexus",

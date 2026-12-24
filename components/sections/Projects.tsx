@@ -3,13 +3,15 @@ import Section from "@/components/ui/Section";
 import Reveal from "@/components/ui/Reveal";
 import Row from "@/components/ui/Row";
 import { ProjectBody, ProjectHeading } from "@/components/ui/ProjectParts";
+import F1Controls from "@/components/system-map/scenes/F1Controls";
 import JobEngineControls from "@/components/system-map/scenes/JobEngineControls";
 import StackrunControls from "@/components/system-map/scenes/StackrunControls";
 import ProjectsView from "@/components/system-map/ProjectsView";
 import { PROJECTS, type Project, type SceneId } from "@/content/portfolio";
 
-/** Scenes the visitor can break get a button on their card. */
+/** Scenes the visitor can try out get a button on their card. */
 const DEMO_CONTROLS: Partial<Record<SceneId, ReactNode>> = {
+  f1: <F1Controls />,
   jobengine: <JobEngineControls />,
   stackrun: <StackrunControls />,
 };
