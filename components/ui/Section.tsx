@@ -26,7 +26,8 @@ export function SectionLabel({ label, color }: SectionLabelProps) {
 }
 
 interface SectionProps {
-  id: string;
+  /** Leave out when a parent owns the anchor, as HeroFlight does for About. */
+  id?: string;
   label: string;
   color: StickerColor;
   children: ReactNode;

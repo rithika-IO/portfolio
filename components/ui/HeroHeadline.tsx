@@ -19,7 +19,10 @@ export default function HeroHeadline() {
       <h1 className="sr-only">Rithika Mandiv, Software Engineer</h1>
       <div aria-hidden="true">
         {/* Desktop & tablet (md and up): single-line headline */}
-        <div className="-ml-6 hidden md:block md:h-[140px] lg:h-[185px] xl:h-[220px]">
+        <div
+          data-headline=""
+          className="-ml-6 hidden md:block md:h-[140px] lg:h-[185px] xl:h-[220px]"
+        >
           <TechText text={HERO.headline} {...TECH_TEXT_PROPS} />
         </div>
 

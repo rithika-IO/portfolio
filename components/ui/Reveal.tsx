@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, MotionConfig } from "framer-motion";
 import type { ReactNode } from "react";
 
 const fadeUp = {
@@ -19,22 +19,19 @@ export default function Reveal({
   children: ReactNode;
   delay?: number;
 }) {
-  const prefersReducedMotion = useReducedMotion();
-
-  if (prefersReducedMotion) {
-    return <>{children}</>;
-  }
-
   return (
-    <motion.div
-      variants={fadeUp}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, amount: "some", margin: "0px 0px -10% 0px" }}
-      transition={{ delay }}
-    >
-      {children}
-    </motion.div>
+    // Decided inside the component, so server and browser render the same HTML.
+    <MotionConfig reducedMotion="user">
+      <motion.div
+        variants={fadeUp}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: "some", margin: "0px 0px -10% 0px" }}
+        transition={{ delay }}
+      >
+        {children}
+      </motion.div>
+    </MotionConfig>
   );
 }
 
