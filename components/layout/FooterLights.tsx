@@ -7,9 +7,9 @@ const PITCH_X = 26;
 const PITCH_Y = 18;
 /** Free space around the words, in pixels. */
 const MARGIN = 28;
-/** Part of the scroll through the footer in which the lights go off. */
-const FIRST_OFF = 0.4;
-const LAST_OFF = 0.94;
+/** Part of the scroll through the footer in which the lights come on. */
+const FIRST_ON = 0.4;
+const LAST_ON = 0.96;
 
 /** The same colours as the lights in the server room. */
 const COLOR_TOKENS = [
@@ -25,8 +25,8 @@ interface Light {
   y: number;
   width: number;
   color: string;
-  /** Scroll progress at which the light goes off. */
-  offAt: number;
+  /** Scroll progress at which the light comes on. */
+  onAt: number;
 }
 
 /** Repeatable pseudo random number in 0..1, so every visit looks the same. */
@@ -36,12 +36,11 @@ function noise(seed: number) {
 }
 
 /**
- * Fills the footer with server lights that go off while the visitor scrolls
- * to the end of the page. The ones next to the words go last. The canvas is
- * only drawn when there is motion to show: empty means every light is off,
- * which is also how the footer should end.
+ * Fills the dark footer with server lights that come on while the visitor
+ * scrolls to the end of the page. They start next to the words and spread to
+ * the edges. Visitors who prefer less motion see all of them from the start.
  */
-export default function ShutdownLights() {
+export default function FooterLights() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -66,8 +65,8 @@ export default function ShutdownLights() {
       if (progress === shown) return;
       shown = progress;
       context.clearRect(0, 0, canvas.width, canvas.height);
-      for (const { x, y, width, color, offAt } of lights) {
-        if (progress >= offAt) continue;
+      for (const { x, y, width, color, onAt } of lights) {
+        if (progress < onAt) continue;
         // Not all at full strength, or it would look like a pattern.
         context.globalAlpha = 0.45 + noise(x + y) * 0.55;
         context.fillStyle = color;
@@ -78,7 +77,7 @@ export default function ShutdownLights() {
     const place = () => {
       const origin = footer.getBoundingClientRect();
       const words = Array.from(
-        footer.querySelectorAll("[data-stays-lit]"),
+        footer.querySelectorAll("[data-keep-clear]"),
         (element) => element.getBoundingClientRect(),
       );
       const scale = Math.min(window.devicePixelRatio, 2);
@@ -103,13 +102,13 @@ export default function ShutdownLights() {
           // Real racks have gaps.
           if (isNearWords || noise(seed) < 0.12) continue;
           const distance = Math.hypot(x - middleX, y - middleY) / farthest;
-          const order = (1 - distance) * 0.75 + noise(seed + 0.5) * 0.25;
+          const order = distance * 0.75 + noise(seed + 0.5) * 0.25;
           lights.push({
             x,
             y,
             width: noise(seed + 0.25) > 0.8 ? 14 : 6,
             color: colors[Math.floor(noise(seed + 0.75) * colors.length)],
-            offAt: FIRST_OFF + (LAST_OFF - FIRST_OFF) * order,
+            onAt: FIRST_ON + (LAST_ON - FIRST_ON) * order,
           });
         }
       }

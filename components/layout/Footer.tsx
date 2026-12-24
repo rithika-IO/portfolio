@@ -1,16 +1,16 @@
 import Signature from "@/components/ui/Signature";
 import ArrowIcon from "@/components/ui/ArrowIcon";
-import ShutdownLights from "./ShutdownLights";
+import FooterLights from "./FooterLights";
 
-/** A clean shutdown: every light goes off except for one sentence. */
+/** Starts dark, with one sentence lit. Then the servers come on around it. */
 export default function Footer() {
   return (
     <footer className="relative flex min-h-svh flex-col bg-ink">
-      <ShutdownLights />
+      <FooterLights />
 
       <div className="relative flex grow items-center justify-center px-6 pt-20">
         <p
-          data-stays-lit=""
+          data-keep-clear=""
           className="font-display text-[26vw] leading-[0.86] tracking-wide text-cream uppercase [text-shadow:0_0_0.5em_rgb(240_106_78/0.45)] md:text-[min(11.5vw,11rem)]"
         >
           <span className="block md:inline">Reliable</span>{" "}
@@ -21,7 +21,7 @@ export default function Footer() {
 
       <div className="relative mx-auto w-full max-w-7xl px-6 py-10">
         <div
-          data-stays-lit=""
+          data-keep-clear=""
           className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4"
         >
           <Signature className="inline-block -rotate-4 text-4xl leading-none select-none md:text-5xl" />
