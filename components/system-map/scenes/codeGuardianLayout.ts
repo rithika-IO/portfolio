@@ -1,7 +1,6 @@
 import type { CameraKey } from "../cameraPose";
 import type { BlockProps } from "../parts/Block";
 import type { LabelProps } from "../parts/Label";
-import type { RackRoom } from "../parts/Racks";
 import type { PipeProps } from "../parts/Pipe";
 import type { Range } from "../timeline";
 
@@ -10,8 +9,6 @@ type Timed<Props> = Omit<Props, "progress">;
 /** Height of the worker plate, and of the pipes above their surface. */
 const PLATE = 0.16;
 const LIFT = 0.02;
-
-export const ROOM: RackRoom = { left: -8.4, right: 11.6, front: 9, back: -17.2 };
 
 /** The racks switch on while the camera still looks down the aisle. */
 export const LIGHTS_ON: Range = [0, 0.075];
@@ -25,8 +22,8 @@ export const BLOCKS: readonly Timed<BlockProps>[] = [
   { range: [0.46, 0.53], position: [4.2, -0.5], size: [1.9, 1.5, 1.7], color: "orange", base: PLATE },
   { range: [0.62, 0.69], position: [2.5, -5.6], size: [2.8, 1.6, 2], color: "green" },
   { range: [0.75, 0.81], position: [2.5, -10.5], size: [2.4, 2, 2.4], color: "teal", shape: "cylinder" },
-  // Smaller and off the main line: AI only explains existing findings.
-  { range: [0.87, 0.91], position: [-2.6, -5.6], size: [1.4, 1, 1.4], color: "coral" },
+  // Smaller and off the main line: AI only explains findings already stored.
+  { range: [0.87, 0.91], position: [-2.6, -10.5], size: [1.4, 1, 1.4], color: "coral" },
 ];
 
 export const LABELS: readonly Timed<LabelProps>[] = [
@@ -37,7 +34,7 @@ export const LABELS: readonly Timed<LabelProps>[] = [
   { range: [0.5, 0.53], text: "SEMGREP", position: [4.2, 0.9], base: PLATE },
   { range: [0.66, 0.69], text: "NORMALIZED\nFINDINGS", position: [4.8, -5.6], align: "left" },
   { range: [0.78, 0.81], text: "POSTGRESQL", position: [4.2, -10.5], align: "left" },
-  { range: [0.89, 0.91], text: "AI EXPLANATION", position: [-2.6, -4.4], size: 0.6 },
+  { range: [0.89, 0.91], text: "AI EXPLANATION", position: [-2.6, -9.3], size: 0.6 },
 ];
 
 export const PIPES: readonly Timed<PipeProps>[] = [
@@ -67,7 +64,7 @@ export const PIPES: readonly Timed<PipeProps>[] = [
     ],
   },
   { range: [0.7, 0.76], points: [[2.5, LIFT, -6.6], [2.5, LIFT, -9.3]] },
-  { range: [0.82, 0.88], points: [[1.1, LIFT, -5.6], [-1.9, LIFT, -5.6]], dashed: true },
+  { range: [0.82, 0.88], points: [[1.3, LIFT, -10.5], [-1.9, LIFT, -10.5]], dashed: true },
 ];
 
 /**

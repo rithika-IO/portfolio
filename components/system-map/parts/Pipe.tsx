@@ -14,6 +14,8 @@ export interface PipeProps {
   range: Range;
   points: readonly Point[];
   dashed?: boolean;
+  /** Set to false when the scene moves its own objects along the pipe. */
+  hasPacket?: boolean;
 }
 
 export default function Pipe({
@@ -21,6 +23,7 @@ export default function Pipe({
   range,
   points,
   dashed = false,
+  hasPacket = true,
 }: PipeProps) {
   const meshRef = useRef<Mesh<BufferGeometry>>(null);
   const { material } = useKit();
@@ -48,7 +51,9 @@ export default function Pipe({
         geometry={geometry}
         material={material.pipe}
       />
-      <Packet progress={progress} startsAt={range[1]} points={points} />
+      {hasPacket && (
+        <Packet progress={progress} startsAt={range[1]} points={points} />
+      )}
     </>
   );
 }

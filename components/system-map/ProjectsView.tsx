@@ -7,18 +7,22 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import type { SceneId } from "@/content/portfolio";
 import { SectionLabel } from "@/components/ui/Section";
 import SystemMap from "./SystemMap";
 import { is3DAllowed, use3DAllowed } from "./use3DAllowed";
 
 interface ProjectsViewProps {
   plain: ReactNode;
+  /** Scene ids and cards, one per stop, in the same order. */
+  scenes: readonly SceneId[];
   cards: readonly ReactNode[];
   rest: ReactNode;
 }
 
 export default function ProjectsView({
   plain,
+  scenes,
   cards,
   rest,
 }: ProjectsViewProps) {
@@ -58,7 +62,7 @@ export default function ProjectsView({
         <SectionLabel label="Projects" color="pink" />
       </div>
 
-      <SystemMap cards={cards} onFailure={handleFailure} />
+      <SystemMap scenes={scenes} cards={cards} onFailure={handleFailure} />
 
       <div className="mx-auto max-w-7xl px-6 py-24">
         <div className="grid grid-cols-12 gap-12">

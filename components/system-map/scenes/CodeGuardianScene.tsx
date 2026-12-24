@@ -1,33 +1,17 @@
-import type { RefObject } from "react";
 import Block from "../parts/Block";
-import CameraRig from "../parts/CameraRig";
 import Footprint from "../parts/Footprint";
 import Label from "../parts/Label";
 import Pipe from "../parts/Pipe";
 import Racks from "../parts/Racks";
-import {
-  BLOCKS,
-  CAMERA_KEYS,
-  LABELS,
-  LIGHTS_ON,
-  PIPES,
-  ROOM,
-} from "./codeGuardianLayout";
+import { BLOCKS, LABELS, LIGHTS_ON, PIPES } from "./codeGuardianLayout";
+import type { SceneProps } from "./registry";
 
-interface CodeGuardianSceneProps {
-  /** Smoothed 0..1 position. Everything here is derived from it. */
-  progress: RefObject<number>;
-}
-
-export default function CodeGuardianScene({
-  progress,
-}: CodeGuardianSceneProps) {
+export default function CodeGuardianScene({ progress }: SceneProps) {
   return (
     <>
-      <CameraRig progress={progress} keys={CAMERA_KEYS} />
-      <Racks progress={progress} room={ROOM} range={LIGHTS_ON} />
-      {BLOCKS.map(({ position, size, shape }, index) => (
-        <Footprint key={index} position={position} size={size} shape={shape} />
+      <Racks progress={progress} range={LIGHTS_ON} />
+      {BLOCKS.map((block, index) => (
+        <Footprint key={index} {...block} />
       ))}
       {PIPES.map((pipe, index) => (
         <Pipe key={index} progress={progress} {...pipe} />

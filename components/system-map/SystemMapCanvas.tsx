@@ -1,31 +1,37 @@
 "use client";
 
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import * as THREE from "three";
+import type { SceneId } from "@/content/portfolio";
 import { FOV } from "./cameraPose";
+import Bay, { BAY_WIDTH } from "./parts/Bay";
+import CameraRig from "./parts/CameraRig";
 import Floor from "./parts/Floor";
 import { LabelFontContext } from "./parts/Label";
 import { COLORS, createKit, disposeKit, KitContext } from "./parts/kit";
 import { loadDisplayFont } from "./parts/labelTexture";
-import CodeGuardianScene from "./scenes/CodeGuardianScene";
-import { useMapProgress } from "./useMapProgress";
+import { SCENES } from "./scenes/registry";
+import { useMapPosition } from "./useMapPosition";
 
 /** Higher follows the scrollbar more tightly. */
 const DAMPING = 6;
 
 interface SystemMapCanvasProps {
+  /** One per stop, in the same order. */
+  scenes: readonly SceneId[];
   stopsRef: RefObject<HTMLElement | null>;
   isOnScreen: boolean;
   onContextLost: () => void;
 }
 
 export default function SystemMapCanvas({
+  scenes,
   stopsRef,
   isOnScreen,
   onContextLost,
 }: SystemMapCanvasProps) {
-  const scrollProgress = useMapProgress(stopsRef, 0);
+  const scrollPosition = useMapPosition(stopsRef);
 
   return (
     <Canvas
@@ -42,7 +48,7 @@ export default function SystemMapCanvas({
       <ambientLight intensity={0.9} />
       <directionalLight position={[-3, 8, 6]} intensity={1.7} />
       <ContextLossListener onContextLost={onContextLost} />
-      <MapContents scrollProgress={scrollProgress} />
+      <MapContents scenes={scenes} scrollPosition={scrollPosition} />
     </Canvas>
   );
 }
@@ -63,9 +69,11 @@ function ContextLossListener({ onContextLost }: { onContextLost: () => void }) {
 }
 
 function MapContents({
-  scrollProgress,
+  scenes,
+  scrollPosition,
 }: {
-  scrollProgress: RefObject<number>;
+  scenes: readonly SceneId[];
+  scrollPosition: RefObject<number>;
 }) {
   const [kit] = useState(createKit);
   useEffect(() => () => disposeKit(kit), [kit]);
@@ -87,7 +95,7 @@ function MapContents({
     };
   }, []);
 
-  const progress = useRef(0);
+  const position = useRef(0);
   const lastElapsed = useRef(Infinity);
 
   // Negative priority: runs before the parts read the value in this frame.
@@ -96,21 +104,33 @@ function MapContents({
     // scroll position then instead of replaying everything in between.
     const resumed = clock.elapsedTime < lastElapsed.current;
     lastElapsed.current = clock.elapsedTime;
-    progress.current = resumed
-      ? scrollProgress.current
+    position.current = resumed
+      ? scrollPosition.current
       : THREE.MathUtils.damp(
-          progress.current,
-          scrollProgress.current,
+          position.current,
+          scrollPosition.current,
           DAMPING,
           delta,
         );
   }, -1);
 
+  const cameraStops = useMemo(
+    () =>
+      scenes.map((id, index) => ({
+        offset: index * BAY_WIDTH,
+        keys: SCENES[id].keys,
+      })),
+    [scenes],
+  );
+
   return (
     <KitContext value={kit}>
       <LabelFontContext value={labelFont}>
         <Floor />
-        <CodeGuardianScene progress={progress} />
+        <CameraRig position={position} stops={cameraStops} />
+        {scenes.map((id, index) => (
+          <Bay key={id} id={id} index={index} position={position} />
+        ))}
       </LabelFontContext>
     </KitContext>
   );

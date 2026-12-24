@@ -28,19 +28,19 @@ const LIGHT_COLORS = [
   COLORS.green,
 ].map((color) => new THREE.Color(color));
 
-export interface RackRoom {
+/** Every bay has the same size, so all scenes share one set of positions. */
+const ROOM = {
   /** x of the left and right rows. */
-  left: number;
-  right: number;
+  left: -8.4,
+  right: 11.6,
   /** z of the first rack in each row, nearest the entrance. */
-  front: number;
+  front: 9,
   /** z of the back wall. */
-  back: number;
-}
+  back: -17.2,
+};
 
 interface RacksProps {
   progress: RefObject<number>;
-  room: RackRoom;
   /** Racks switch on one after another, from the entrance to the back wall. */
   range: Range;
 }
@@ -69,7 +69,8 @@ function noise(seed: number) {
   return value - Math.floor(value);
 }
 
-function placeRacks({ left, right, front, back }: RackRoom) {
+function placeRacks() {
+  const { left, right, front, back } = ROOM;
   const racks: RackPlace[] = [];
   const sideOrder = (z: number) => ((front - z) / (front - back)) * SIDE_SHARE;
   for (let z = front; z > back + DEPTH; z -= PITCH) {
@@ -139,13 +140,13 @@ function createLights(racks: readonly RackPlace[], range: Range) {
 }
 
 /** Server racks on three sides of the map, drawn in two draw calls. */
-export default function Racks({ progress, room, range }: RacksProps) {
+export default function Racks({ progress, range }: RacksProps) {
   const bodiesRef = useRef<THREE.InstancedMesh>(null);
   const lightsRef = useRef<THREE.InstancedMesh>(null);
   const lastUpdate = useRef({ tick: -1, progress: -1 });
   const { geometry } = useKit();
 
-  const racks = useMemo(() => placeRacks(room), [room]);
+  const racks = useMemo(() => placeRacks(), []);
   const lights = useMemo(() => createLights(racks, range), [racks, range]);
   const color = useMemo(() => new THREE.Color(), []);
 

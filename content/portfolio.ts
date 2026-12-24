@@ -8,6 +8,9 @@ interface SkillCategory {
   items: readonly string[];
 }
 
+/** Projects with a 3D scene. See components/system-map/scenes/registry.ts. */
+export type SceneId = "codeguardian" | "jobengine";
+
 export interface Project {
   title: string;
   year: string;
@@ -15,7 +18,7 @@ export interface Project {
   points: readonly string[];
   tags: readonly string[];
   github: string;
-  scene?: "codeguardian";
+  scene?: SceneId;
 }
 
 interface EducationItem {
@@ -215,6 +218,7 @@ export const PROJECTS: readonly Project[] = [
     ],
     tags: ["C#", ".NET", "PostgreSQL", "React", "TypeScript"],
     github: "https://github.com/rithika-IO/JobEngine",
+    scene: "jobengine",
   },
   {
     title: "Aircraft Tracker",

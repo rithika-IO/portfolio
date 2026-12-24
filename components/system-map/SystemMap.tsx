@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import type { SceneId } from "@/content/portfolio";
 import MapErrorBoundary from "./MapErrorBoundary";
 import { CARD_LEFT, CARD_WIDTH } from "./layout";
 
@@ -10,11 +11,16 @@ const SystemMapCanvas = dynamic(() => import("./SystemMapCanvas"), {
 });
 
 interface SystemMapProps {
+  scenes: readonly SceneId[];
   cards: readonly ReactNode[];
   onFailure: () => void;
 }
 
-export default function SystemMap({ cards, onFailure }: SystemMapProps) {
+export default function SystemMap({
+  scenes,
+  cards,
+  onFailure,
+}: SystemMapProps) {
   const mapRef = useRef<HTMLDivElement>(null);
   const stopsRef = useRef<HTMLDivElement>(null);
   const [isNear, setIsNear] = useState(false);
@@ -58,6 +64,7 @@ export default function SystemMap({ cards, onFailure }: SystemMapProps) {
         {isNear && (
           <MapErrorBoundary onError={onFailure}>
             <SystemMapCanvas
+              scenes={scenes}
               stopsRef={stopsRef}
               isOnScreen={isOnScreen}
               onContextLost={onFailure}
@@ -71,7 +78,7 @@ export default function SystemMap({ cards, onFailure }: SystemMapProps) {
         className="pointer-events-none relative z-10 -mt-[100svh]"
       >
         {cards.map((card, index) => (
-          <div key={index} className="h-[350svh] pt-24">
+          <div key={index} data-map-stop="" className="h-[350svh] pt-24">
             <div
               className="pointer-events-auto sticky top-24 max-h-[calc(100svh-8rem)] overflow-y-auto rounded-3xl border border-coral/40 bg-ink p-7 shadow-[0_0_60px_-10px] shadow-coral/45 text-cream xl:p-9"
               style={{

@@ -2,26 +2,33 @@ import { useFrame } from "@react-three/fiber";
 import { useRef, type RefObject } from "react";
 import * as THREE from "three";
 import {
+  createPose,
+  mixPoses,
   viewShift,
   writeCameraPose,
   type CameraKey,
-  type CameraPose,
 } from "../cameraPose";
+import { smooth } from "../timeline";
 
-interface CameraRigProps {
-  progress: RefObject<number>;
+/** Extra distance halfway between two bays, so the camera clears the racks. */
+const TRAVEL_LIFT = 8;
+
+export interface CameraStop {
+  /** x of the bay the keys belong to. */
+  offset: number;
   keys: readonly CameraKey[];
 }
 
-/** Drives the default camera and the fog from progress alone. */
-export default function CameraRig({ progress, keys }: CameraRigProps) {
-  const poseRef = useRef<CameraPose>({
-    x: 0,
-    z: 0,
-    distance: 1,
-    elevation: 0,
-    azimuth: 0,
-  });
+interface CameraRigProps {
+  /** See useMapPosition. */
+  position: RefObject<number>;
+  stops: readonly CameraStop[];
+}
+
+/** Drives the default camera and the fog from the map position alone. */
+export default function CameraRig({ position, stops }: CameraRigProps) {
+  const poseRef = useRef(createPose());
+  const nextPoseRef = useRef(createPose());
 
   useFrame(({ camera, scene, size }) => {
     if (!(camera instanceof THREE.PerspectiveCamera)) return;
@@ -38,7 +45,20 @@ export default function CameraRig({ progress, keys }: CameraRigProps) {
     }
 
     const pose = poseRef.current;
-    writeCameraPose(pose, keys, progress.current, width, height);
+    const index = Math.min(Math.floor(position.current / 2), stops.length - 1);
+    const local = position.current - index * 2;
+    const stop = stops[index];
+    writeCameraPose(pose, stop.keys, Math.min(local, 1), width, height);
+    pose.x += stop.offset;
+
+    const next = stops[index + 1];
+    if (local > 1 && next) {
+      const nextPose = nextPoseRef.current;
+      writeCameraPose(nextPose, next.keys, 0, width, height);
+      nextPose.x += next.offset;
+      mixPoses(pose, nextPose, smooth(local - 1));
+      pose.distance += Math.sin((local - 1) * Math.PI) * TRAVEL_LIFT;
+    }
 
     const sinE = Math.sin(pose.elevation);
     const cosE = Math.cos(pose.elevation);

@@ -26,6 +26,10 @@ export interface CameraPose {
   azimuth: number;
 }
 
+export function createPose(): CameraPose {
+  return { x: 0, z: 0, distance: 1, elevation: 0, azimuth: 0 };
+}
+
 /** Pixels that move the scene into the middle of the space right of the card. */
 export function viewShift(width: number) {
   return { x: (width * CARD_RIGHT) / 2, y: NAVBAR_PX / 2 };
@@ -33,6 +37,15 @@ export function viewShift(width: number) {
 
 function mix(a: number, b: number, t: number) {
   return a + (b - a) * t;
+}
+
+/** Moves `out` towards `to` by `t`. */
+export function mixPoses(out: CameraPose, to: CameraPose, t: number) {
+  out.x = mix(out.x, to.x, t);
+  out.z = mix(out.z, to.z, t);
+  out.distance = mix(out.distance, to.distance, t);
+  out.elevation = mix(out.elevation, to.elevation, t);
+  out.azimuth = mix(out.azimuth, to.azimuth, t);
 }
 
 /** Writes the pose for `progress` into `out`. */
