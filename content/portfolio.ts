@@ -18,6 +18,8 @@ export interface Project {
   points: readonly string[];
   tags: readonly string[];
   github: string;
+  /** Skills this repository really contains. Drives the patch panel. */
+  uses: readonly SkillName[];
   scene?: SceneId;
 }
 
@@ -129,15 +131,18 @@ export const SOCIALS: readonly SocialLink[] = [
   },
 ] as const;
 
-export const SKILLS: readonly SkillCategory[] = [
-  { title: "Frontend", items: ["HTML", "CSS", "JavaScript", "React", "Next.js", "Tailwind CSS", "Vite", "TanStack Query", "React Router", "GSAP", "shadcn/ui", "Leaflet"] },
+export const SKILLS = [
+  { title: "Frontend", items: ["HTML", "CSS", "JavaScript", "React", "Next.js", "Tailwind CSS", "Vite", "TanStack Query", "React Router", "GSAP", "Three.js", "shadcn/ui", "Leaflet"] },
   { title: "Backend & Frameworks", items: ["Node.js", "Express", "PHP", ".NET", "ASP.NET Core", "Spring Boot", "Entity Framework Core", "Hibernate", "Prisma", "BullMQ", "FastAPI"] },
   { title: "Programming Languages", items: ["Java", "Python", "TypeScript", "C#", "Go", "C++"] },
   { title: "Databases", items: ["PostgreSQL", "MySQL", "SQLite", "Redis"] },
   { title: "Tools", items: ["Git", "GitHub", "VS Code", "IntelliJ IDEA", "Figma", "Maven", "Vercel", "Docker", "GitHub Actions", "ESLint", "Semgrep", "Railway", "Rider", "Ruff", "golangci-lint", "SonarQube Cloud"] },
   { title: "Testing", items: ["JUnit", "Mockito", "xUnit", "Testcontainers", "pytest", "Vitest"] },
   { title: "Data & Machine Learning", items: ["Pandas", "NumPy", "Scikit-learn", "FastF1"] },
-] as const;
+] as const satisfies readonly SkillCategory[];
+
+/** Every skill above, so a typo in a project's `uses` does not compile. */
+export type SkillName = (typeof SKILLS)[number]["items"][number];
 
 export const PROJECTS: readonly Project[] = [
   {
@@ -152,6 +157,7 @@ export const PROJECTS: readonly Project[] = [
     ],
     tags: ["React", "TypeScript", "Express", "PostgreSQL", "Redis", "BullMQ", "Semgrep"],
     github: "https://github.com/rithika-IO/codeguardian-ai",
+    uses: ["React", "Tailwind CSS", "Vite", "TanStack Query", "React Router", "shadcn/ui", "Node.js", "Express", "Prisma", "BullMQ", "TypeScript", "PostgreSQL", "Redis", "Docker", "ESLint", "Semgrep", "Git", "GitHub"],
     scene: "codeguardian",
   },
   {
@@ -166,6 +172,7 @@ export const PROJECTS: readonly Project[] = [
     ],
     tags: ["React", "Node.js", "Express", "PostgreSQL", "JWT", "REST API"],
     github: "https://github.com/rithika-IO/cyber-log-analyzer",
+    uses: ["React", "Tailwind CSS", "Vite", "React Router", "Node.js", "Express", "Python", "TypeScript", "PostgreSQL", "Vercel", "Docker", "ESLint", "Railway", "Pandas", "NumPy", "Scikit-learn", "Git", "GitHub"],
   },
   {
     title: "BudgetWise",
@@ -179,6 +186,7 @@ export const PROJECTS: readonly Project[] = [
     ],
     tags: ["React", "TypeScript", "Node.js", "Express", "PostgreSQL", "Python", "FastAPI"],
     github: "https://github.com/rithika-IO/budgetwise",
+    uses: ["CSS", "React", "Vite", "React Router", "Node.js", "Express", "FastAPI", "Python", "TypeScript", "PostgreSQL", "ESLint", "Git", "GitHub"],
   },
   {
     title: "F1 Winner Prediction System",
@@ -192,6 +200,7 @@ export const PROJECTS: readonly Project[] = [
     ],
     tags: ["Python", "FastF1", "Pandas", "Scikit-learn", "Machine Learning"],
     github: "https://github.com/rithika-IO/F1-winner-prediction",
+    uses: ["Python", "Pandas", "NumPy", "Scikit-learn", "FastF1", "Git", "GitHub"],
   },
   {
     title: "CareNexus",
@@ -205,6 +214,7 @@ export const PROJECTS: readonly Project[] = [
     ],
     tags: ["Java", "JavaFX", "Spring Boot", "PostgreSQL", "REST API"],
     github: "https://github.com/rithika-IO/CareNexus",
+    uses: ["Spring Boot", "Hibernate", "Java", "PostgreSQL", "Maven", "GitHub Actions", "JUnit", "Mockito", "Git", "GitHub"],
   },
   {
     title: "JobEngine",
@@ -218,6 +228,7 @@ export const PROJECTS: readonly Project[] = [
     ],
     tags: ["C#", ".NET", "PostgreSQL", "React", "TypeScript"],
     github: "https://github.com/rithika-IO/JobEngine",
+    uses: ["React", "Tailwind CSS", "Vite", "TanStack Query", "React Router", ".NET", "ASP.NET Core", "Entity Framework Core", "C#", "TypeScript", "PostgreSQL", "Docker", "ESLint", "xUnit", "Testcontainers", "Git", "GitHub"],
     scene: "jobengine",
   },
   {
@@ -232,6 +243,7 @@ export const PROJECTS: readonly Project[] = [
     ],
     tags: ["Python", "FastAPI", "React", "TypeScript", "WebSockets"],
     github: "https://github.com/rithika-IO/aircraft-tracker",
+    uses: ["React", "Tailwind CSS", "Vite", "Leaflet", "FastAPI", "Python", "TypeScript", "GitHub Actions", "ESLint", "Ruff", "SonarQube Cloud", "pytest", "Vitest", "Git", "GitHub"],
   },
   {
     title: "stackrun",
@@ -245,6 +257,7 @@ export const PROJECTS: readonly Project[] = [
     ],
     tags: ["Go", "CLI", "Concurrency", "Process Management", "GitHub Actions"],
     github: "https://github.com/rithika-IO/stackrun",
+    uses: ["Go", "GitHub Actions", "golangci-lint", "SonarQube Cloud", "Git", "GitHub"],
   },
   {
     title: "Expense Recorder",
@@ -257,6 +270,7 @@ export const PROJECTS: readonly Project[] = [
     ],
     tags: ["Node.js", "Express", "SQLite", "EJS", "jQuery"],
     github: "https://github.com/rithika-IO/expenseRecorder",
+    uses: ["HTML", "CSS", "JavaScript", "Node.js", "Express", "SQLite", "Git", "GitHub"],
   },
   {
     title: "Portfolio Website",
@@ -270,6 +284,7 @@ export const PROJECTS: readonly Project[] = [
     ],
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
     github: "https://github.com/rithika-IO/portfolio",
+    uses: ["React", "Next.js", "Tailwind CSS", "GSAP", "Three.js", "TypeScript", "Vercel", "ESLint", "Git", "GitHub"],
   },
 ] as const;
 

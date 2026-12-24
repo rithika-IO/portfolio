@@ -1,25 +1,29 @@
+import PatchPanel, { type PatchGroup } from "@/components/ui/PatchPanel";
 import Section from "@/components/ui/Section";
-import Row from "@/components/ui/Row";
-import { SKILLS } from "@/content/portfolio";
+import { PROJECTS, SKILLS } from "@/content/portfolio";
+
+/** One cable colour per category, in the order of SKILLS. */
+const GROUP_COLORS: readonly PatchGroup["color"][] = [
+  "teal",
+  "orange",
+  "pink",
+  "green",
+  "cream",
+  "yellow",
+  "coral",
+];
 
 export default function Skills() {
   return (
     <Section id="skills" label="Skills" color="yellow">
-      {SKILLS.map((group) => (
-        <Row
-          key={group.title}
-          main={
-            <h3 className="font-display text-2xl leading-none tracking-wide text-cream md:text-3xl">
-              {group.title}
-            </h3>
-          }
-          aside={
-            <p className="text-sm leading-relaxed text-cream/80 md:text-base">
-              {group.items.join(" · ")}
-            </p>
-          }
-        />
-      ))}
+      <PatchPanel
+        groups={SKILLS.map(({ title, items }, index) => ({
+          title,
+          color: GROUP_COLORS[index % GROUP_COLORS.length],
+          skills: items,
+        }))}
+        projects={PROJECTS.map(({ title, uses }) => ({ title, uses }))}
+      />
     </Section>
   );
 }
