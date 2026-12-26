@@ -1,6 +1,8 @@
 import type { ComponentType, RefObject } from "react";
 import type { SceneId } from "@/content/portfolio";
 import type { CameraKey } from "../cameraPose";
+import { CAMERA_KEYS as AXON_KEYS } from "./axonLayout";
+import AxonScene from "./AxonScene";
 import { CAMERA_KEYS as CODE_GUARDIAN_KEYS } from "./codeGuardianLayout";
 import CodeGuardianScene from "./CodeGuardianScene";
 import { CAMERA_KEYS as F1_KEYS } from "./f1Layout";
@@ -25,6 +27,7 @@ interface SceneDefinition {
 
 /** To add a scene: one entry here, and `scene` on the project in portfolio.ts. */
 export const SCENES: Record<SceneId, SceneDefinition> = {
+  axon: { Scene: AxonScene, keys: AXON_KEYS },
   codeguardian: { Scene: CodeGuardianScene, keys: CODE_GUARDIAN_KEYS },
   f1: { Scene: F1Scene, keys: F1_KEYS },
   jobengine: { Scene: JobEngineScene, keys: JOB_ENGINE_KEYS },

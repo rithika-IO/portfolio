@@ -9,7 +9,7 @@ interface SkillCategory {
 }
 
 /** Projects with a 3D scene. See components/system-map/scenes/registry.ts. */
-export type SceneId = "codeguardian" | "f1" | "jobengine" | "stackrun";
+export type SceneId = "axon" | "codeguardian" | "f1" | "jobengine" | "stackrun";
 
 export interface Project {
   title: string;
@@ -110,7 +110,7 @@ export const ABOUT: AboutContent = {
   range:
     "My work also covers full-stack web applications, enterprise applications and machine learning in Python.",
   quality:
-    "I place a strong emphasis on software quality and testing, with over 300 automated tests written across my projects.",
+    "I place a strong emphasis on software quality and testing, with over 650 automated tests written across my projects.",
   membership: "I am a member of IEEE and the Rotaract Club of IIT.",
 };
 
@@ -147,15 +147,31 @@ export const SKILLS = [
   { title: "Backend & Frameworks", items: ["Node.js", "Express", "PHP", ".NET", "ASP.NET Core", "Spring Boot", "Entity Framework Core", "Hibernate", "Prisma", "BullMQ", "FastAPI"] },
   { title: "Programming Languages", items: ["Java", "Python", "TypeScript", "C#", "Go", "C++"] },
   { title: "Databases", items: ["PostgreSQL", "MySQL", "SQLite", "Redis"] },
-  { title: "Tools", items: ["Git", "GitHub", "VS Code", "IntelliJ IDEA", "Figma", "Maven", "Vercel", "Docker", "GitHub Actions", "ESLint", "Semgrep", "Railway", "Rider", "Ruff", "golangci-lint", "SonarQube Cloud"] },
-  { title: "Testing", items: ["JUnit", "Mockito", "xUnit", "Testcontainers", "pytest", "Vitest"] },
+  { title: "Tools", items: ["Git", "GitHub", "VS Code", "IntelliJ IDEA", "Figma", "Maven", "Vercel", "Docker", "GitHub Actions", "ESLint", "Semgrep", "Railway", "Rider", "Ruff", "golangci-lint", "SonarQube Cloud", "CMake", "Jupyter Notebook"] },
+  { title: "Testing", items: ["JUnit", "Mockito", "xUnit", "Testcontainers", "pytest", "Vitest", "GoogleTest"] },
   { title: "Data & Machine Learning", items: ["Pandas", "NumPy", "Scikit-learn", "FastF1"] },
+  { title: "LLM Applications", items: ["Prompt Engineering", "LangChain", "LangGraph", "Pydantic", "Structured Output", "Tool Calling", "AI Agents", "OpenAI API", "NVIDIA NIM", "Gradio"] },
 ] as const satisfies readonly SkillCategory[];
 
 /** Every skill above, so a typo in a project's `uses` does not compile. */
 export type SkillName = (typeof SKILLS)[number]["items"][number];
 
 export const PROJECTS: readonly Project[] = [
+  {
+    title: "axon",
+    year: "2026",
+    desc: "A small deep learning engine written from scratch in C++20. It trains neural networks, saves them and uses them to make predictions, with no dependencies outside its tests.",
+    points: [
+      "Built tensors and reverse-mode automatic differentiation from scratch, and checked every gradient rule against a numerical estimate.",
+      "Trained a network on the MNIST handwritten digits to 97.51% test accuracy, at 1.2 seconds per epoch on an Apple M3 Pro.",
+      "Made matrix multiplication up to 27.7 times faster than the simple triple loop by working in cache-sized tiles, which helped cut an epoch from about 13 seconds to 1.2.",
+      "Covered the engine with 337 automated tests, run with memory and undefined-behaviour checks in CI on Linux and macOS, and released it as version 1.0.0.",
+    ],
+    tags: ["C++20", "Deep Learning", "Autograd", "CMake", "GoogleTest"],
+    github: "https://github.com/rithika-IO/axon",
+    uses: ["C++", "CMake", "GoogleTest", "GitHub Actions", "Git", "GitHub"],
+    scene: "axon",
+  },
   {
     title: "CodeGuardian AI",
     year: "2026",
@@ -197,7 +213,7 @@ export const PROJECTS: readonly Project[] = [
     ],
     tags: ["React", "TypeScript", "Node.js", "Express", "PostgreSQL", "Python", "FastAPI"],
     github: "https://github.com/rithika-IO/budgetwise",
-    uses: ["CSS", "React", "Vite", "React Router", "Node.js", "Express", "FastAPI", "Python", "TypeScript", "PostgreSQL", "ESLint", "Git", "GitHub"],
+    uses: ["CSS", "React", "Vite", "React Router", "Node.js", "Express", "FastAPI", "Python", "TypeScript", "PostgreSQL", "ESLint", "Pydantic", "Git", "GitHub"],
   },
   {
     title: "F1 Winner Prediction System",
@@ -255,7 +271,7 @@ export const PROJECTS: readonly Project[] = [
     ],
     tags: ["Python", "FastAPI", "React", "TypeScript", "WebSockets"],
     github: "https://github.com/rithika-IO/aircraft-tracker",
-    uses: ["React", "Tailwind CSS", "Vite", "Leaflet", "FastAPI", "Python", "TypeScript", "GitHub Actions", "ESLint", "Ruff", "SonarQube Cloud", "pytest", "Vitest", "Git", "GitHub"],
+    uses: ["React", "Tailwind CSS", "Vite", "Leaflet", "FastAPI", "Python", "TypeScript", "GitHub Actions", "ESLint", "Ruff", "SonarQube Cloud", "pytest", "Vitest", "Pydantic", "Git", "GitHub"],
   },
   {
     title: "stackrun",
@@ -346,6 +362,14 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
     color: "teal",
     status: "Completed",
     desc: "Gained a strong foundation in machine learning including regression, classification, clustering, neural networks, and MLOps fundamentals.",
+  },
+  {
+    title: "Building LLM Applications With Prompt Engineering",
+    place: "NVIDIA Deep Learning Institute",
+    date: "Dec 2026",
+    color: "pink",
+    status: "Completed",
+    desc: "A hands-on course in Jupyter notebooks on prompt design, LangChain chains, chat messages, structured output with Pydantic, and tools and agents.",
   },
 ] as const;
 

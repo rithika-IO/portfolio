@@ -10,8 +10,8 @@ type Timed<Props> = Omit<Props, "progress">;
 const PLATE = 0.16;
 const LIFT = 0.02;
 
-/** The racks switch on while the camera still looks down the aisle. */
-export const LIGHTS_ON: Range = [0, 0.075];
+/** Negative progress is the journey here from the previous bay. */
+export const LIGHTS_ON: Range = [-0.6, -0.1];
 
 export const BLOCKS: readonly Timed<BlockProps>[] = [
   { range: [0.14, 0.19], position: [-3.2, 5], size: [2.2, 1.8, 2.2], color: "teal" },
@@ -75,9 +75,7 @@ export const PIPES: readonly Timed<PipeProps>[] = [
 const VIEW = { elevation: 0.86, azimuth: -0.3 };
 
 export const CAMERA_KEYS: readonly CameraKey[] = [
-  // Standing at the entrance, looking down the aisle while the lights come on.
-  { at: 0, target: [1.6, -4], distance: 21, elevation: 0.13, azimuth: 0 },
-  { at: 0.1, target: [1.6, -4], distance: 18, elevation: 0.16, azimuth: 0 },
+  { at: 0, target: [-3, 5], distance: 17, ...VIEW },
   { at: 0.19, target: [-3, 5], distance: 15, ...VIEW },
   { at: 0.3, target: [-0.5, 7], distance: 17.5, ...VIEW },
   { at: 0.53, target: [0.75, 3.5], distance: 19.5, ...VIEW },

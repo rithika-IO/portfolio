@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { StickerColor } from "@/content/portfolio";
 
 /** Set as text colour, so ports, cables and plugs can use currentColor. */
-const CABLE_COLOR: Record<StickerColor | "coral" | "cream", string> = {
+const CABLE_COLOR: Record<StickerColor | "coral" | "cream" | "blue", string> = {
   teal: "text-sticker-teal",
   pink: "text-sticker-pink",
   yellow: "text-sticker-yellow",
@@ -12,6 +12,7 @@ const CABLE_COLOR: Record<StickerColor | "coral" | "cream", string> = {
   green: "text-sticker-green",
   coral: "text-coral",
   cream: "text-cream",
+  blue: "text-cable-blue",
 };
 
 export interface PatchGroup {

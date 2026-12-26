@@ -9,6 +9,7 @@ const SUITE_COLORS = [
   "bg-sticker-teal",
   "bg-sticker-yellow",
   "bg-sticker-pink",
+  "bg-sticker-orange",
 ] as const;
 
 interface TestWallProps {
@@ -88,7 +89,7 @@ export default function TestWall({ suites }: TestWallProps) {
       <div
         ref={wallRef}
         aria-hidden="true"
-        className="mt-8 grid grid-cols-15 gap-1 md:grid-cols-21 md:gap-1.5"
+        className="mt-8 grid grid-cols-21 gap-0.5 md:grid-cols-31 md:gap-1"
       >
         {suites.flatMap(({ project, tests }, suite) =>
           tests.map((name, index) => (
