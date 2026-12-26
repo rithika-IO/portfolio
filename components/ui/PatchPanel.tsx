@@ -175,7 +175,13 @@ export default function PatchPanel({ groups, projects }: PatchPanelProps) {
                       <Name isLit={litSkills.has(skill)}>{skill}</Name>
                     </button>
                   ) : (
-                    <span className="block py-1.5 text-sm text-muted md:text-base">
+                    // Nothing to plug in, so it lights up but is not a button.
+                    <span className="group flex items-center gap-2 py-1.5 text-sm text-muted transition-colors hover:text-cream md:text-base">
+                      <Port
+                        id={`skill:${skill}`}
+                        color={CABLE_COLOR[group.color]}
+                        isLit={false}
+                      />
                       {skill}
                     </span>
                   )}
@@ -285,7 +291,9 @@ function Port({
       data-port={id}
       aria-hidden="true"
       className={`size-3.5 shrink-0 rounded-[3px] border-2 border-current ${color} ${
-        isLit ? "bg-current" : "bg-ink opacity-55"
+        isLit
+          ? "bg-current"
+          : "bg-ink opacity-55 group-hover:bg-current group-hover:opacity-100"
       }`}
     />
   );
