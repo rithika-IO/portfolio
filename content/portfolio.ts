@@ -87,7 +87,7 @@ export const HERO: HeroContent = {
       { text: "I build " },
       { text: "reliable backend systems", highlight: "teal" },
       { text: " and " },
-      { text: "full-stack applications", highlight: "pink" },
+      { text: "AI and machine learning applications", highlight: "pink" },
       { text: ", with a focus on " },
       { text: "clean architecture, testing and security", highlight: "yellow" },
       { text: "." },
@@ -97,18 +97,18 @@ export const HERO: HeroContent = {
 
 export const STICKERS: readonly StickerItem[] = [
   { label: "Backend Systems", color: "teal", shape: "circle", x: 5, y: 10, rotate: -8, mobile: true },
-  { label: "AI/ML", color: "yellow", shape: "circle", x: 14, y: 40, rotate: 6, mobile: false },
+  { label: "AI/ML", color: "yellow", shape: "circle", x: 74, y: 10, rotate: 6, mobile: true },
   { label: "Testing & CI", color: "orange", shape: "tag", x: 4, y: 74, rotate: -5, mobile: true },
-  { label: "REST APIs", color: "pink", shape: "tag", x: 70, y: 12, rotate: 7, mobile: true },
+  { label: "REST APIs", color: "pink", shape: "tag", x: 13, y: 44, rotate: 7, mobile: false },
   { label: "Security", color: "green", shape: "circle", x: 76, y: 40, rotate: -9, mobile: false },
   { label: "Full-Stack Enterprise Apps", color: "teal", shape: "tag", x: 62, y: 74, rotate: 4, mobile: false },
 ] as const;
 
 export const ABOUT: AboutContent = {
   focus:
-    "My primary focus is backend development, building APIs and services with Node.js, Spring Boot and .NET.",
+    "My work combines backend development with AI and machine learning, from APIs and services to neural networks.",
   range:
-    "My work also covers full-stack web applications, enterprise applications and machine learning in Python.",
+    "I also build full-stack applications, and I am currently studying LLM applications, retrieval-augmented generation (RAG) and agentic AI workflows.",
   quality:
     "I place a strong emphasis on software quality and testing, with over 650 automated tests written across my projects.",
   membership: "I am a member of IEEE and the Rotaract Club of IIT.",
@@ -145,12 +145,12 @@ export const SOCIALS: readonly SocialLink[] = [
 export const SKILLS = [
   { title: "Frontend", items: ["HTML", "CSS", "JavaScript", "React", "Next.js", "Tailwind CSS", "Vite", "TanStack Query", "React Router", "GSAP", "Three.js", "shadcn/ui", "Leaflet"] },
   { title: "Backend & Frameworks", items: ["Node.js", "Express", "PHP", ".NET", "ASP.NET Core", "Spring Boot", "Entity Framework Core", "Hibernate", "Prisma", "BullMQ", "FastAPI"] },
+  { title: "Data & Machine Learning", items: ["Pandas", "NumPy", "Scikit-learn", "FastF1"] },
+  { title: "LLM Applications", items: ["Prompt Engineering", "LangChain", "LangGraph", "Pydantic", "Structured Output", "Tool Calling", "AI Agents", "OpenAI API", "NVIDIA NIM", "Gradio"] },
   { title: "Programming Languages", items: ["Java", "Python", "TypeScript", "C#", "Go", "C++"] },
   { title: "Databases", items: ["PostgreSQL", "MySQL", "SQLite", "Redis"] },
   { title: "Tools", items: ["Git", "GitHub", "VS Code", "IntelliJ IDEA", "Figma", "Maven", "Vercel", "Docker", "GitHub Actions", "ESLint", "Semgrep", "Railway", "Rider", "Ruff", "golangci-lint", "SonarQube Cloud", "CMake", "Jupyter Notebook"] },
   { title: "Testing", items: ["JUnit", "Mockito", "xUnit", "Testcontainers", "pytest", "Vitest", "GoogleTest"] },
-  { title: "Data & Machine Learning", items: ["Pandas", "NumPy", "Scikit-learn", "FastF1"] },
-  { title: "LLM Applications", items: ["Prompt Engineering", "LangChain", "LangGraph", "Pydantic", "Structured Output", "Tool Calling", "AI Agents", "OpenAI API", "NVIDIA NIM", "Gradio"] },
 ] as const satisfies readonly SkillCategory[];
 
 /** Every skill above, so a typo in a project's `uses` does not compile. */
@@ -204,7 +204,7 @@ export const PROJECTS: readonly Project[] = [
   {
     title: "BudgetWise",
     year: "2026",
-    desc: "A full-stack personal finance management application with AI-powered budget forecasting, built using React, Node.js, PostgreSQL, and a Python FastAPI forecasting service.",
+    desc: "A full-stack personal finance management application with budget forecasting, built using React, Node.js, PostgreSQL, and a Python FastAPI forecasting service.",
     points: [
       "Built a React and TypeScript frontend for managing income, expenses, budgets, and financial categories.",
       "Developed a Node.js and Express API layer for handling finance-related CRUD operations.",
