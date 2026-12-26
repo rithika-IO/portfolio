@@ -205,7 +205,10 @@ export default function HeroFlight({ hero, about, headline }: HeroFlightProps) {
   }, [canFly, headline]);
 
   return (
-    <div ref={trackRef} className={canFly ? "relative h-[250svh]" : undefined}>
+    <div ref={trackRef} className={canFly ? "relative h-[250svh]" : "relative"}>
+      {/* Links to #home must not point at the hero itself. While it is pinned
+          it is always at the top of the window, so the page would not move. */}
+      <div id="home" aria-hidden="true" className="absolute top-0" />
       {canFly && (
         <div
           id="about"

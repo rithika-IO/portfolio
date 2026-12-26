@@ -11,6 +11,7 @@ const GROUP_COLORS: readonly PatchGroup["color"][] = [
   "cream",
   "yellow",
   "coral",
+  "blue",
 ];
 
 export default function Skills() {

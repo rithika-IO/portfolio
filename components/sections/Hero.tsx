@@ -14,7 +14,7 @@ const HIGHLIGHT_CLASSES: Record<StickerColor, string> = {
 
 export default function Hero() {
   return (
-    <section id="home" className="relative flex flex-col bg-ink md:min-h-svh">
+    <section className="relative flex flex-col bg-ink md:min-h-svh">
       {/* ── Top (ink) ── */}
       <div className="mx-auto w-full max-w-7xl px-6 pt-18 pb-3 md:pt-20 md:pb-5">
         <div className="relative">

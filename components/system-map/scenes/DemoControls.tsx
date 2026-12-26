@@ -1,9 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-
-/** Where in a stop the whole system is built and running. */
-const RUNNING_AT = 0.9;
+import { showRunning } from "./showRunning";
 
 interface DemoControlsProps {
   label: string;
@@ -25,14 +23,7 @@ export default function DemoControls({
 
   const handleClick = () => {
     if (isBusy) return;
-    const stop = buttonRef.current?.closest("[data-map-stop]");
-    if (stop) {
-      const { top, height } = stop.getBoundingClientRect();
-      const target =
-        window.scrollY + top + (height - window.innerHeight) * RUNNING_AT;
-      // The visitor may press this before the system is built.
-      if (window.scrollY < target) window.scrollTo({ top: target });
-    }
+    if (buttonRef.current) showRunning(buttonRef.current);
     onPress();
   };
 
