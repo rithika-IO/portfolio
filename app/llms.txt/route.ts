@@ -45,7 +45,7 @@ export function GET() {
   const body =
     [
       "# Rithika Mandiv",
-      "> Reliable by design. Rithika Mandiv is a Software Engineering undergraduate at Informatics Institute of Technology (University of Westminster), based in Colombo, Sri Lanka. He focuses on backend development and reliable systems. His work covers full-stack web applications, enterprise applications, and machine learning.",
+      "> Reliable by design. Rithika Mandiv is a Software Engineering undergraduate at Informatics Institute of Technology (University of Westminster), based in Colombo, Sri Lanka. He works in backend development, AI and machine learning, with a focus on reliable systems. He also builds full-stack web applications, and is currently studying LLM applications, retrieval-augmented generation (RAG) and agentic AI workflows.",
       `${ABOUT.focus} ${ABOUT.range}`,
       `${ABOUT.quality} ${ABOUT.membership}`,
       projectsSection,

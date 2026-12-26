@@ -6,12 +6,12 @@ import { PROJECTS, SKILLS } from "@/content/portfolio";
 const GROUP_COLORS: readonly PatchGroup["color"][] = [
   "teal",
   "orange",
+  "coral",
+  "blue",
   "pink",
   "green",
   "cream",
   "yellow",
-  "coral",
-  "blue",
 ];
 
 export default function Skills() {

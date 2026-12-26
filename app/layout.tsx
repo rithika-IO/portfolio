@@ -28,7 +28,7 @@ const fraunces = Fraunces({
 
 const title = "Rithika Mandiv | Software Engineer";
 const description =
-  "Portfolio of Rithika Mandiv, a Software Engineering undergraduate. His work covers backend development, full-stack applications, and machine learning.";
+  "Portfolio of Rithika Mandiv, a Software Engineering undergraduate working in backend development, AI and machine learning.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://rithikamandiv.me"),
