@@ -15,7 +15,7 @@ export default function Quality() {
             {ABOUT.quality}
           </p>
           <p className="max-w-[34ch] text-lg leading-relaxed text-cream/85 md:text-xl">
-            {ABOUT.membership}
+            {ABOUT.community}
           </p>
         </div>
         <TestWall suites={TEST_SUITES} />

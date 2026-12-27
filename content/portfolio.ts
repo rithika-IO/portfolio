@@ -76,7 +76,7 @@ interface AboutContent {
   focus: string;
   range: string;
   quality: string;
-  membership: string;
+  community: string;
 }
 
 export const HERO: HeroContent = {
@@ -108,10 +108,11 @@ export const ABOUT: AboutContent = {
   focus:
     "My work combines backend development with AI and machine learning, from APIs and services to neural networks.",
   range:
-    "I also build full-stack applications, and I am currently studying LLM applications, retrieval-augmented generation (RAG) and agentic AI workflows.",
+    "I also build full-stack applications, and I am passionate about LLM applications, retrieval-augmented generation (RAG) and agentic AI workflows.",
   quality:
     "I place a strong emphasis on software quality and testing, with over 650 automated tests written across my projects.",
-  membership: "I am a member of IEEE and the Rotaract Club of IIT.",
+  community:
+    "I have volunteered on projects with the Rotaract Club of IIT and attended hackathons with IEEE.",
 };
 
 export const NAV_LINKS: readonly NavLink[] = [
@@ -143,11 +144,11 @@ export const SOCIALS: readonly SocialLink[] = [
 ] as const;
 
 export const SKILLS = [
-  { title: "Frontend", items: ["HTML", "CSS", "JavaScript", "React", "Next.js", "Tailwind CSS", "Vite", "TanStack Query", "React Router", "GSAP", "Three.js", "shadcn/ui", "Leaflet"] },
+  { title: "Frontend", items: ["HTML", "CSS", "React", "Next.js", "Tailwind CSS", "Vite", "TanStack Query", "React Router", "GSAP", "Three.js", "shadcn/ui", "Leaflet"] },
   { title: "Backend & Frameworks", items: ["Node.js", "Express", "PHP", ".NET", "ASP.NET Core", "Spring Boot", "Entity Framework Core", "Hibernate", "Prisma", "BullMQ", "FastAPI"] },
-  { title: "Data & Machine Learning", items: ["Pandas", "NumPy", "Scikit-learn", "FastF1", "RAG Systems"] },
-  { title: "LLM Applications", items: ["Prompt Engineering", "LangChain", "LangGraph", "Pydantic", "Structured Output", "Tool Calling", "AI Agents", "OpenAI API", "NVIDIA NIM", "Gradio"] },
-  { title: "Programming Languages", items: ["Java", "Python", "TypeScript", "C#", "Go", "C++"] },
+  { title: "Data & Machine Learning", items: ["Pandas", "NumPy", "Scikit-learn", "FastF1", "Data Analysis", "Classification", "Regression", "Clustering", "Ensemble Methods", "Neural Networks", "MLOps", "Cloud ML"] },
+  { title: "LLM Applications", items: ["Prompt Engineering", "RAG Systems", "LangChain", "LangGraph", "Pydantic", "Structured Output", "Tool Calling", "AI Agents", "OpenAI API", "NVIDIA NIM", "Gradio"] },
+  { title: "Programming Languages", items: ["Java", "Python", "JavaScript", "TypeScript", "C#", "Go", "C++"] },
   { title: "Databases", items: ["PostgreSQL", "MySQL", "SQLite", "Redis"] },
   { title: "Tools", items: ["Git", "GitHub", "VS Code", "IntelliJ IDEA", "Figma", "Maven", "Vercel", "Docker", "GitHub Actions", "ESLint", "Semgrep", "Railway", "Rider", "Ruff", "golangci-lint", "SonarQube Cloud", "CMake", "Jupyter Notebook"] },
   { title: "Testing", items: ["JUnit", "Mockito", "xUnit", "Testcontainers", "pytest", "Vitest", "GoogleTest"] },
@@ -169,7 +170,7 @@ export const PROJECTS: readonly Project[] = [
     ],
     tags: ["C++20", "Deep Learning", "Autograd", "CMake", "GoogleTest"],
     github: "https://github.com/rithika-IO/axon",
-    uses: ["C++", "CMake", "GoogleTest", "GitHub Actions", "Git", "GitHub"],
+    uses: ["C++", "Neural Networks", "CMake", "GoogleTest", "GitHub Actions", "Git", "GitHub"],
     scene: "axon",
   },
   {
@@ -227,7 +228,7 @@ export const PROJECTS: readonly Project[] = [
     ],
     tags: ["Python", "FastF1", "Pandas", "Scikit-learn", "Machine Learning"],
     github: "https://github.com/rithika-IO/F1-winner-prediction",
-    uses: ["Python", "Pandas", "NumPy", "Scikit-learn", "FastF1", "Git", "GitHub"],
+    uses: ["Python", "Pandas", "NumPy", "Scikit-learn", "FastF1", "Data Analysis", "Classification", "Ensemble Methods", "Git", "GitHub"],
     scene: "f1",
   },
   {
