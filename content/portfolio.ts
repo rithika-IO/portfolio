@@ -114,16 +114,16 @@ export const SOCIALS: readonly SocialLink[] = [
   },
 ] as const;
 
-/** From the highest energy level to the lowest, which carries the others. */
+/** Shown from top to bottom in this order. */
 export const SKILLS = [
-  { title: "LLM Applications", items: ["Prompt Engineering", "RAG Systems", "LangChain", "LangGraph", "Pydantic", "Structured Output", "Tool Calling", "AI Agents", "OpenAI API", "NVIDIA NIM", "Gradio"] },
-  { title: "Data & Machine Learning", items: ["Pandas", "NumPy", "Scikit-learn", "FastF1", "Data Analysis", "Classification", "Regression", "Clustering", "Ensemble Methods", "Neural Networks", "MLOps", "Cloud ML"] },
+  { title: "Programming Languages", items: ["Java", "Python", "JavaScript", "TypeScript", "C#", "Go", "C++"] },
   { title: "Backend & Frameworks", items: ["Node.js", "Express", "PHP", ".NET", "ASP.NET Core", "Spring Boot", "Entity Framework Core", "Hibernate", "Prisma", "BullMQ", "FastAPI"] },
   { title: "Frontend", items: ["HTML", "CSS", "React", "Next.js", "Tailwind CSS", "Vite", "TanStack Query", "React Router", "GSAP", "Three.js", "shadcn/ui", "Leaflet"] },
+  { title: "Data & Machine Learning", items: ["Pandas", "NumPy", "Scikit-learn", "FastF1", "Data Analysis", "Classification", "Regression", "Clustering", "Ensemble Methods", "Neural Networks", "MLOps", "Cloud ML"] },
+  { title: "LLM Applications", items: ["Prompt Engineering", "RAG Systems", "LangChain", "LangGraph", "Pydantic", "Structured Output", "Tool Calling", "AI Agents", "OpenAI API", "NVIDIA NIM", "Gradio"] },
+  { title: "Databases", items: ["PostgreSQL", "MySQL", "MariaDB", "SQLite", "MongoDB", "Redis"] },
   { title: "Testing", items: ["JUnit", "Mockito", "xUnit", "Testcontainers", "pytest", "Vitest", "GoogleTest"] },
   { title: "Tools", items: ["Git", "GitHub", "VS Code", "IntelliJ IDEA", "Figma", "Maven", "Vercel", "Docker", "GitHub Actions", "ESLint", "Semgrep", "Railway", "Rider", "Ruff", "golangci-lint", "SonarQube Cloud", "CMake", "Jupyter Notebook"] },
-  { title: "Databases", items: ["PostgreSQL", "MySQL", "SQLite", "Redis"] },
-  { title: "Programming Languages", items: ["Java", "Python", "JavaScript", "TypeScript", "C#", "Go", "C++"] },
 ] as const satisfies readonly SkillCategory[];
 
 /** Every skill above, so a typo in a project's `uses` does not compile. */
