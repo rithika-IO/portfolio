@@ -1,16 +1,16 @@
 import { useFrame } from "@react-three/fiber";
-import { useEffect, useMemo, useRef, type RefObject } from "react";
+import { useMemo, useRef, type RefObject } from "react";
 import * as THREE from "three";
 import { within, type Range } from "../timeline";
 import {
-  createDotGeometry,
   createDotUniforms,
   DOT_FRAGMENT,
   DOT_MATERIAL,
   DOT_VERTEX,
   updateDotUniforms,
 } from "./dotMaterial";
-import { buildHall, HALL, WINDOW } from "./hallDots";
+import { HALL, WINDOW } from "./hallDots";
+import { useKit } from "./kit";
 
 const vertexShader = /* glsl */ `
   ${DOT_VERTEX}
@@ -51,8 +51,7 @@ interface HallProps {
 export default function Hall({ progress, range }: HallProps) {
   const pointsRef =
     useRef<THREE.Points<THREE.BufferGeometry, THREE.ShaderMaterial>>(null);
-  const geometry = useMemo(() => createDotGeometry(buildHall()), []);
-  useEffect(() => () => geometry.dispose(), [geometry]);
+  const { hall } = useKit().geometry;
   const uniforms = useMemo(
     () => ({
       ...createDotUniforms(),
@@ -67,19 +66,32 @@ export default function Hall({ progress, range }: HallProps) {
   useFrame(({ camera, scene, clock, gl }) => {
     const current = pointsRef.current?.material.uniforms;
     if (!current) return;
-    updateDotUniforms(current, camera, scene, gl.domElement.height);
+    updateDotUniforms(current, camera, scene, gl);
     current.uTime.value = clock.elapsedTime;
     current.uLit.value = within(progress.current, range);
-    const open = THREE.MathUtils.smoothstep(camera.position.y, 4, 11);
-    current.uOpen.value = open;
-    // Seen from above, the hall is only a background. The dots are in mixed
-    // order, so drawing fewer of them thins out everything evenly.
-    const count = geometry.getAttribute("aPlace").count;
-    pointsRef.current?.geometry.setDrawRange(0, count * (1 - 0.4 * open));
+    current.uOpen.value = THREE.MathUtils.smoothstep(camera.position.y, 4, 11);
   });
 
+  /**
+   * Seen from above, the hall is only a background, and even less so from the
+   * neighbouring scene. The dots are in mixed order, so drawing fewer of them
+   * thins out everything evenly. All halls share these dots, so each one has to
+   * say how many it wants right before it is drawn.
+   */
+  const thinOut = () => {
+    const open = pointsRef.current?.material.uniforms.uOpen.value ?? 0;
+    const isHere = progress.current > -0.5 && progress.current < 1.5;
+    const count = hall.getAttribute("aPlace").count;
+    hall.setDrawRange(0, count * (isHere ? 1 - 0.4 * open : 0.35));
+  };
+
   return (
-    <points ref={pointsRef} geometry={geometry} frustumCulled={false}>
+    <points
+      ref={pointsRef}
+      geometry={hall}
+      frustumCulled={false}
+      onBeforeRender={thinOut}
+    >
       <shaderMaterial
         vertexShader={vertexShader}
         fragmentShader={DOT_FRAGMENT}

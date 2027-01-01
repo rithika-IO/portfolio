@@ -1,11 +1,10 @@
 import { useFrame } from "@react-three/fiber";
 import { useEffect, useState } from "react";
 import Block from "../parts/Block";
-import Footprint from "../parts/Footprint";
+import Hall from "../parts/Hall";
 import Label from "../parts/Label";
 import LogLines from "../parts/LogLines";
 import Pipe from "../parts/Pipe";
-import Racks from "../parts/Racks";
 import Service from "../parts/Service";
 import Terminal from "../parts/Terminal";
 import type { SceneProps } from "./registry";
@@ -19,6 +18,7 @@ import {
   SERVICES,
   SERVICE_SIZE,
 } from "./stackrunLayout";
+import StackrunMachine from "./StackrunMachine";
 import { StackSimulation } from "./stackSimulation";
 
 /** Longest step the simulation takes, for example after a hidden tab. */
@@ -49,13 +49,8 @@ export default function StackrunScene({ progress }: SceneProps) {
 
   return (
     <>
-      <Racks progress={progress} range={LIGHTS_ON} />
-      {BLOCKS.map((block, index) => (
-        <Footprint key={index} {...block} />
-      ))}
-      {SERVICES.map(({ x, z }) => (
-        <Footprint key={x} position={[x, z]} size={SERVICE_SIZE} />
-      ))}
+      <Hall progress={progress} range={LIGHTS_ON} />
+      <StackrunMachine progress={progress} simulation={simulation} />
       {PIPES.map((pipe, index) => (
         <Pipe key={index} progress={progress} hasPacket={false} {...pipe} />
       ))}

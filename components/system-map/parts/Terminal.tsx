@@ -1,7 +1,11 @@
 import { useFrame } from "@react-three/fiber";
 import { useRef, type RefObject } from "react";
 import type { Group, Mesh } from "three";
-import { SERVICES, TERMINAL } from "../scenes/stackrunLayout";
+import {
+  SERVICES,
+  TERMINAL,
+  TERMINAL_LEAN,
+} from "../scenes/stackrunLayout";
 import {
   VISIBLE_ROWS,
   type StackSimulation,
@@ -9,8 +13,6 @@ import {
 import { overshoot, within } from "../timeline";
 import { useKit } from "./kit";
 
-/** Leans back, so the rows are easy to read from above. */
-const LEAN = -0.75;
 const PADDING = 0.5;
 const PREFIX_WIDTH = 1.1;
 const ROW_HEIGHT = (TERMINAL.height - PADDING * 2) / VISIBLE_ROWS;
@@ -54,7 +56,7 @@ export default function Terminal({ progress, simulation }: TerminalProps) {
       ref={groupRef}
       visible={false}
       position={[TERMINAL.x, 0, TERMINAL.z]}
-      rotation-x={LEAN}
+      rotation-x={TERMINAL_LEAN}
     >
       <group scale={[TERMINAL.width, TERMINAL.height, 0.25]}>
         <mesh geometry={geometry.box} material={material.steel} />

@@ -1,18 +1,16 @@
 import Block from "../parts/Block";
-import Footprint from "../parts/Footprint";
+import Hall from "../parts/Hall";
 import Label from "../parts/Label";
 import Pipe from "../parts/Pipe";
-import Racks from "../parts/Racks";
 import { BLOCKS, LABELS, LIGHTS_ON, PIPES } from "./codeGuardianLayout";
+import CodeGuardianMachine from "./CodeGuardianMachine";
 import type { SceneProps } from "./registry";
 
 export default function CodeGuardianScene({ progress }: SceneProps) {
   return (
     <>
-      <Racks progress={progress} range={LIGHTS_ON} />
-      {BLOCKS.map((block, index) => (
-        <Footprint key={index} {...block} />
-      ))}
+      <Hall progress={progress} range={LIGHTS_ON} />
+      <CodeGuardianMachine progress={progress} />
       {PIPES.map((pipe, index) => (
         <Pipe key={index} progress={progress} {...pipe} />
       ))}

@@ -1,10 +1,15 @@
-import { createMetal, type Vector } from "@/lib/dots/metal";
-import { createSolids } from "../parts/solids";
-import { ANSWER_BARS, DIGIT, GLOBE, SLOPE } from "./axonLayout";
+import type { RefObject } from "react";
+import * as THREE from "three";
+import type { Vector } from "@/lib/dots/metal";
+import Machine from "../parts/Machine";
+import { createMachineBuilder } from "../parts/machineBuilder";
+import type { MachineRig } from "../parts/machineRig";
+import { pulse, smooth, within } from "../timeline";
+import { ANSWER_BARS, DIGIT, GLOBE, LIGHTS_ON, SLOPE } from "./axonLayout";
 import { ANSWERS } from "./axonNetwork";
 
-/** Parts that move in their own way. Each one has a pose in parts/Machine. */
-export const PART = {
+/** Parts that move in their own way. */
+const PART = {
   fixed: 0,
   /** The large gear wheel in the floor around everything. */
   floorWheel: 1,
@@ -19,42 +24,23 @@ export const PART = {
   /** The wheel at the top of the slope. */
   winch: 7,
 } as const;
-export const PARTS = Object.keys(PART).length;
 
-export const FLOOR_WHEEL = { x: 1.9, z: 0.2, radius: 11.1 };
+const FLOOR_WHEEL = { x: 1.9, z: 0.2, radius: 11.1 };
 /** How far the frame leans back, so it faces the camera. */
-export const FRAME_TILT = -0.68;
-export const WINCH = { x: SLOPE.left - 0.45, y: 4.55, z: SLOPE.z };
+const FRAME_TILT = -0.68;
+const WINCH = { x: SLOPE.left - 0.45, y: 4.55, z: SLOPE.z };
 
 /** Space between the image and the frame around it, and how wide that is. */
 const BED_GAP = 0.1;
 const BED_WIDTH = 0.24;
 /** z of the back and front end of the rails of the scanner. */
-export const SCAN = [
+const SCAN = [
   DIGIT.z - DIGIT.size / 2 - 0.1,
   DIGIT.z + DIGIT.size / 2 + 0.05,
 ] as const;
 
-/**
- * A machine built around the network: solid metal, and the dots on it that
- * catch the light. See createMetal for the attributes of the dots.
- */
-export function buildMachine() {
-  const metal = createMetal({ density: 0.14 });
-  const solids = createSolids();
-  const { marks, line } = metal;
-  const band: typeof metal.band = (ring) => {
-    metal.band(ring);
-    solids.band(ring);
-  };
-  const box: typeof metal.box = (part, corner, size, light) => {
-    metal.box(part, corner, size, light);
-    solids.box(part, corner, size);
-  };
-  const column: typeof metal.column = (part, foot, radius, height, light) => {
-    metal.column(part, foot, radius, height, light);
-    solids.column(part, foot, radius, height);
-  };
+function build() {
+  const { band, box, column, marks, line, finish } = createMachineBuilder(0.14);
   const { fixed, floorWheel, frame, outerRing, innerRing, wheel, scanner, winch } =
     PART;
 
@@ -172,5 +158,93 @@ export function buildMachine() {
       [0.1, 0.14, 6.4],
     );
   }
-  return { dots: metal.finish(), solid: solids.finish() };
+  return finish();
+}
+
+/** Where light comes from: every part of the network, and the signal itself. */
+const LIGHT = { image: 0, neurons: 1, answers: 2, slope: 3, signal: 4 } as const;
+const LIGHTS: readonly Vector[] = [
+  [DIGIT.x, 1.6, DIGIT.z],
+  [GLOBE.x, GLOBE.y, GLOBE.z],
+  [ANSWER_BARS.x, 2, ANSWER_BARS.z + 0.4],
+  [SLOPE.left + 1.6, 2.6, SLOPE.z],
+  [0, 0, 0],
+];
+const SIGNAL_WAY = new THREE.CatmullRomCurve3([
+  new THREE.Vector3(DIGIT.x, 1.2, DIGIT.z),
+  new THREE.Vector3(GLOBE.x, GLOBE.y, GLOBE.z),
+  new THREE.Vector3(ANSWER_BARS.x, 1.6, ANSWER_BARS.z + 0.6),
+]);
+
+interface AxonMachineProps {
+  progress: RefObject<number>;
+  /** How far the signal is, 0..1. */
+  forward: RefObject<number>;
+  /** How far learning has run back, 0..1. */
+  backward: RefObject<number>;
+}
+
+/** The machine that the network runs in. It is lit by the network alone. */
+export default function AxonMachine({
+  progress,
+  forward,
+  backward,
+}: AxonMachineProps) {
+  const update = (rig: MachineRig, at: number) => {
+    const { turn } = rig;
+    const sent = pulse(forward.current);
+    const learned = pulse(backward.current);
+
+    rig.lay(PART.floorWheel, [FLOOR_WHEEL.x, 0.06, FLOOR_WHEEL.z], turn * 0.12);
+    rig.pose(PART.frame, [GLOBE.x, GLOBE.y, GLOBE.z], [FRAME_TILT, 0, 0]);
+    rig.pose(PART.wheel, [0, 0, 0], [0, 0, -turn * 0.35], PART.frame);
+    rig.pose(PART.outerRing, [0, 0, 0], [0, turn * 0.9 + 0.7, 0], PART.frame);
+    rig.pose(PART.innerRing, [0, 0, 0], [turn * 1.3 + 1, 0, 0], PART.outerRing);
+    // The bridge reads the image from top to bottom, and then goes back.
+    const scan = pulse(within(at, [DIGIT.range[0], DIGIT.range[1] + 0.05]));
+    const again = pulse(within(forward.current, [0, 0.5]));
+    const read = smooth(Math.max(scan, again));
+    rig.pose(PART.scanner, [DIGIT.x, 0, SCAN[0] + (SCAN[1] - SCAN[0]) * read]);
+    rig.pose(
+      PART.winch,
+      [WINCH.x, WINCH.y, WINCH.z],
+      [0, 0, -turn * 0.3 - within(at, SLOPE.roll) * 9],
+    );
+
+    const atNeurons = within(forward.current, [0.35, 0.55]);
+    const atAnswers = within(forward.current, [0.85, 1]);
+    rig.light(LIGHT.image, "bone", 0.55 * within(at, DIGIT.range));
+    rig.light(LIGHT.neurons, "cyan", within(at, GLOBE.range) * (0.5 + 0.7 * atNeurons));
+    rig.light(
+      LIGHT.answers,
+      "cyan",
+      within(at, ANSWER_BARS.range) * (0.15 + 0.75 * atAnswers),
+    );
+    rig.light(LIGHT.slope, "red", 1.1 * within(at, SLOPE.range));
+    const isLearning = learned > 0;
+    rig.light(
+      LIGHT.signal,
+      isLearning ? "red" : "cyan",
+      2.6 * (isLearning ? learned : sent),
+    );
+    SIGNAL_WAY.getPoint(
+      isLearning ? 1 - backward.current : forward.current,
+      rig.lightPlace(LIGHT.signal),
+    );
+    // While learning passes, the neurons light the metal in red as well.
+    if (isLearning) rig.tint(LIGHT.neurons, "red", learned * 0.8);
+
+    // The wheels run faster while a signal or learning passes through.
+    return Math.max(sent, learned);
+  };
+
+  return (
+    <Machine
+      progress={progress}
+      lightsOn={LIGHTS_ON}
+      build={build}
+      lights={LIGHTS}
+      update={update}
+    />
+  );
 }

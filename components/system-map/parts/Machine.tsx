@@ -1,47 +1,19 @@
 import { useFrame } from "@react-three/fiber";
-import { useEffect, useMemo, useRef, type RefObject } from "react";
+import { useEffect, useMemo, useState, type RefObject } from "react";
 import * as THREE from "three";
-import {
-  ANSWER_BARS,
-  DIGIT,
-  GLOBE,
-  LIGHTS_ON,
-  SLOPE,
-} from "../scenes/axonLayout";
-import {
-  buildMachine,
-  FLOOR_WHEEL,
-  FRAME_TILT,
-  PART,
-  PARTS,
-  SCAN,
-  WINCH,
-} from "../scenes/axonMachine";
-import { smooth, within } from "../timeline";
-import {
-  createDotGeometry,
-  createDotUniforms,
-  DOT_FRAGMENT,
-  DOT_MATERIAL,
-  DOT_VERTEX,
-  updateDotUniforms,
-} from "./dotMaterial";
-import { HALL, WINDOW } from "./hallDots";
-import { COLORS } from "./kit";
-
-/**
- * Where light comes from: every part of the network, the signal itself, and the
- * window in the back wall.
- */
-const LIGHTS = { image: 0, neurons: 1, answers: 2, slope: 3, signal: 4, window: 5 } as const;
-const LIGHT_COUNT = Object.keys(LIGHTS).length;
+import type { Vector } from "@/lib/dots/metal";
+import { smooth, within, type Range } from "../timeline";
+import { DOT_FRAGMENT, DOT_MATERIAL, DOT_VERTEX } from "./dotMaterial";
+import type { MachineModel } from "./machineBuilder";
+import { MachineRig, MAX_LIGHTS, MAX_PARTS } from "./machineRig";
 
 /** Shared by the metal and its dots: the pose of every part, and the lights. */
 const MACHINE = /* glsl */ `
-  uniform mat4 uParts[${PARTS}];
-  uniform vec3 uLightPlaces[${LIGHT_COUNT}];
-  uniform vec3 uLightColors[${LIGHT_COUNT}];
+  uniform mat4 uParts[${MAX_PARTS}];
+  uniform vec3 uLightPlaces[${MAX_LIGHTS}];
+  uniform vec3 uLightColors[${MAX_LIGHTS}];
   uniform vec3 uRoom;
+  uniform int uLightCount;
 
   /** Keeps the colour of strong light, where clipping would turn it white. */
   vec3 soften(vec3 light) {
@@ -63,7 +35,7 @@ const dotVertexShader = /* glsl */ `
     float isEdge = 1.0 - step(0.5, dot(facing, facing));
 
     vec3 light = uRoom;
-    for (int i = 0; i < ${LIGHT_COUNT}; i++) {
+    for (int i = 0; i < uLightCount; i++) {
       vec3 to = uLightPlaces[i] - local;
       float away = dot(to, to);
       float hit = mix(max(dot(facing, to) / sqrt(away + 0.01), 0.0), 0.8, isEdge);
@@ -106,7 +78,7 @@ const metalFragmentShader = /* glsl */ `
     vec3 facing = normalize(vFacing);
     vec3 eye = normalize(vEye);
     vec3 light = uRoom * (0.25 + 0.5 * max(facing.y, 0.0));
-    for (int i = 0; i < ${LIGHT_COUNT}; i++) {
+    for (int i = 0; i < uLightCount; i++) {
       vec3 to = uLightPlaces[i] - vLocal;
       float away = dot(to, to);
       to /= sqrt(away + 0.01);
@@ -119,179 +91,79 @@ const metalFragmentShader = /* glsl */ `
   }
 `;
 
+/**
+ * Made here and not in JSX, because Fiber gives a material its own copy of the
+ * uniforms, and the rig has to move both materials at once.
+ */
+function createMaterials(uniforms: MachineRig["uniforms"]) {
+  return {
+    metal: new THREE.ShaderMaterial({
+      vertexShader: metalVertexShader,
+      fragmentShader: metalFragmentShader,
+      uniforms,
+      // Pushed back a little, so the dots on the surface stay in front.
+      polygonOffset: true,
+      polygonOffsetFactor: 1,
+      polygonOffsetUnits: 1,
+    }),
+    dots: new THREE.ShaderMaterial({
+      vertexShader: dotVertexShader,
+      fragmentShader: DOT_FRAGMENT,
+      uniforms,
+      ...DOT_MATERIAL,
+    }),
+  };
+}
+
 interface MachineProps {
   progress: RefObject<number>;
-  /** How far the signal is, 0..1. */
-  forward: RefObject<number>;
-  /** How far learning has run back, 0..1. */
-  backward: RefObject<number>;
+  /** When the lights of the hall come on. */
+  lightsOn: Range;
+  /** Called once. */
+  build: () => MachineModel;
+  /** Places that light the metal. Called `lights[i]` in update. */
+  lights: readonly Vector[];
+  /**
+   * Moves the parts and sets the lights, once per frame. Gives back how hard
+   * the machine works, from 0 to 1.
+   */
+  update: (rig: MachineRig, at: number, delta: number) => number;
 }
 
-const SIGNAL_WAY = new THREE.CatmullRomCurve3([
-  new THREE.Vector3(DIGIT.x, 1.2, DIGIT.z),
-  new THREE.Vector3(GLOBE.x, GLOBE.y, GLOBE.z),
-  new THREE.Vector3(ANSWER_BARS.x, 1.6, ANSWER_BARS.z + 0.6),
-]);
-
-/** Plain numbers, because these shaders skip the colour conversion of three.js. */
-function toLight(hex: string) {
-  const { r, g, b } = new THREE.Color().setStyle(hex, THREE.LinearSRGBColorSpace);
-  return new THREE.Vector3(r, g, b);
-}
-
-/** 1 halfway through, and 0 at both ends. */
-function pulse(t: number) {
-  return Math.sin(Math.min(Math.max(t, 0), 1) * Math.PI);
-}
-
-/** The machine that the network runs in. It is lit by the network alone. */
-export default function Machine({ progress, forward, backward }: MachineProps) {
-  const pointsRef =
-    useRef<THREE.Points<THREE.BufferGeometry, THREE.ShaderMaterial>>(null);
-  const turned = useRef(0);
-  const speed = useRef(0);
-
-  const { dots, solid } = useMemo(() => {
-    const machine = buildMachine();
-    return { dots: createDotGeometry(machine.dots), solid: machine.solid };
-  }, []);
+/** A dark machine around a scene. It is lit by what happens in the scene. */
+export default function Machine({
+  progress,
+  lightsOn,
+  build,
+  lights,
+  update,
+}: MachineProps) {
+  const [rig] = useState(() => new MachineRig(lights));
+  const [material] = useState(() => createMaterials(rig.uniforms));
+  useEffect(
+    () => () => {
+      material.metal.dispose();
+      material.dots.dispose();
+    },
+    [material],
+  );
+  const { dots, solid } = useMemo(() => build(), [build]);
   useEffect(
     () => () => [dots, solid].forEach((geometry) => geometry.dispose()),
     [dots, solid],
   );
-  const uniforms = useMemo(
-    () => ({
-      ...createDotUniforms(),
-      uParts: {
-        value: Array.from({ length: PARTS }, () => new THREE.Matrix4()),
-      },
-      uLightPlaces: {
-        value: [
-          new THREE.Vector3(DIGIT.x, 1.6, DIGIT.z),
-          new THREE.Vector3(GLOBE.x, GLOBE.y, GLOBE.z),
-          new THREE.Vector3(ANSWER_BARS.x, 2, ANSWER_BARS.z + 0.4),
-          new THREE.Vector3(SLOPE.left + 1.6, 2.6, SLOPE.z),
-          new THREE.Vector3(),
-          new THREE.Vector3(WINDOW.x, WINDOW.y, HALL.back),
-        ],
-      },
-      uLightColors: {
-        value: Array.from({ length: LIGHT_COUNT }, () => new THREE.Vector3()),
-      },
-      uRoom: { value: new THREE.Vector3() },
-      uVoid: { value: toLight(COLORS.void) },
-    }),
-    [],
-  );
-  const tools = useMemo(
-    () => ({
-      object: new THREE.Object3D(),
-      bone: toLight(COLORS.bone),
-      cyan: toLight(COLORS.cyan),
-      red: toLight(COLORS.red),
-    }),
-    [],
-  );
 
   useFrame(({ camera, scene, gl }, delta) => {
-    const current = pointsRef.current?.material.uniforms;
-    if (!current) return;
-    updateDotUniforms(current, camera, scene, gl.domElement.height);
-
-    const { object, bone, cyan, red } = tools;
     const at = progress.current;
-    const sent = pulse(forward.current);
-    const learned = pulse(backward.current);
-
-    // The wheels run faster while a signal or learning passes through.
-    const wanted = 0.12 + 0.75 * Math.max(sent, learned);
-    speed.current = THREE.MathUtils.damp(speed.current, wanted, 3, delta);
-    turned.current += Math.min(delta, 0.1) * speed.current;
-    const turn = turned.current;
-
-    const parts: THREE.Matrix4[] = current.uParts.value;
-    const pose = (part: number, parent?: number) => {
-      object.updateMatrix();
-      parts[part].copy(object.matrix);
-      if (parent !== undefined) parts[part].premultiply(parts[parent]);
-    };
-    object.scale.setScalar(1);
-    object.position.set(FLOOR_WHEEL.x, 0.06, FLOOR_WHEEL.z);
-    object.rotation.set(-Math.PI / 2, 0, turn * 0.12);
-    pose(PART.floorWheel);
-    object.position.set(GLOBE.x, GLOBE.y, GLOBE.z);
-    object.rotation.set(FRAME_TILT, 0, 0);
-    pose(PART.frame);
-    object.position.set(0, 0, 0);
-    object.rotation.set(0, 0, -turn * 0.35);
-    pose(PART.wheel, PART.frame);
-    object.rotation.set(0, turn * 0.9 + 0.7, 0);
-    pose(PART.outerRing, PART.frame);
-    object.rotation.set(turn * 1.3 + 1, 0, 0);
-    pose(PART.innerRing, PART.outerRing);
-    // The bridge reads the image from top to bottom, and then goes back.
-    const scan = pulse(within(at, [DIGIT.range[0], DIGIT.range[1] + 0.05]));
-    const again = pulse(within(forward.current, [0, 0.5]));
-    const read = smooth(Math.max(scan, again));
-    object.position.set(DIGIT.x, 0, SCAN[0] + (SCAN[1] - SCAN[0]) * read);
-    object.rotation.set(0, 0, 0);
-    pose(PART.scanner);
-    object.position.set(WINCH.x, WINCH.y, WINCH.z);
-    object.rotation.set(0, 0, -turn * 0.3 - within(at, SLOPE.roll) * 9);
-    pose(PART.winch);
-
-    const on = smooth(within(at, LIGHTS_ON));
-    current.uRoom.value.copy(bone).multiplyScalar(0.05 + 0.08 * on);
-    const colors: THREE.Vector3[] = current.uLightColors.value;
-    colors[LIGHTS.image]
-      .copy(bone)
-      .multiplyScalar(0.55 * within(at, DIGIT.range));
-    colors[LIGHTS.neurons]
-      .copy(cyan)
-      .multiplyScalar(
-        within(at, GLOBE.range) * (0.5 + 0.7 * within(forward.current, [0.35, 0.55])),
-      );
-    colors[LIGHTS.answers]
-      .copy(cyan)
-      .multiplyScalar(
-        within(at, ANSWER_BARS.range) * (0.15 + 0.75 * within(forward.current, [0.85, 1])),
-      );
-    colors[LIGHTS.slope].copy(red).multiplyScalar(1.1 * within(at, SLOPE.range));
-    // So far away that it has to be this strong.
-    colors[LIGHTS.window].copy(bone).multiplyScalar(5 * on);
-    const isLearning = learned > 0;
-    colors[LIGHTS.signal]
-      .copy(isLearning ? red : cyan)
-      .multiplyScalar(2.6 * (isLearning ? learned : sent));
-    SIGNAL_WAY.getPoint(
-      isLearning ? 1 - backward.current : forward.current,
-      current.uLightPlaces.value[LIGHTS.signal],
-    );
-    // While learning passes, the neurons light the metal in red as well.
-    if (isLearning) colors[LIGHTS.neurons].lerp(red, learned * 0.8);
+    const on = smooth(within(at, lightsOn));
+    rig.begin(camera, scene, gl, delta, on);
+    rig.work(update(rig, at, delta), delta);
   });
 
   return (
     <>
-      <mesh geometry={solid} frustumCulled={false}>
-        <shaderMaterial
-          vertexShader={metalVertexShader}
-          fragmentShader={metalFragmentShader}
-          uniforms={uniforms}
-          // Pushed back a little, so the dots on the surface stay in front.
-          polygonOffset
-          polygonOffsetFactor={1}
-          polygonOffsetUnits={1}
-        />
-      </mesh>
-      <points ref={pointsRef} geometry={dots} frustumCulled={false}>
-        <shaderMaterial
-          vertexShader={dotVertexShader}
-          fragmentShader={DOT_FRAGMENT}
-          uniforms={uniforms}
-          {...DOT_MATERIAL}
-        />
-      </points>
+      <mesh geometry={solid} material={material.metal} />
+      <points geometry={dots} material={material.dots} />
     </>
   );
 }

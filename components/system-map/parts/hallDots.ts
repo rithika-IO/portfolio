@@ -6,7 +6,7 @@ import {
   type Point,
 } from "@/lib/dots/pen";
 
-/** The hall that the machine stands in. Wider than a bay of racks. */
+/** The hall that the machine stands in. */
 export const HALL = {
   middle: 1.6,
   half: 12,

@@ -1,6 +1,9 @@
 import { createContext, use } from "react";
 import * as THREE from "three";
 import { SCENE_COLORS } from "@/lib/theme";
+import { createCellMaterial } from "./cellMaterial";
+import { createDotGeometry } from "./dotMaterial";
+import { buildHall } from "./hallDots";
 
 export const COLORS = SCENE_COLORS;
 
@@ -12,6 +15,16 @@ export type BlockColor =
   | "violet"
   | "brass"
   | "ember";
+
+const BLOCK_COLORS: readonly BlockColor[] = [
+  "bone",
+  "steel",
+  "red",
+  "cyan",
+  "violet",
+  "brass",
+  "ember",
+];
 
 function matte(color: BlockColor) {
   // The offset pushes faces back a little so the outlines stay crisp.
@@ -55,18 +68,31 @@ export function createKit() {
   );
 
   const plane = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
-  const disc = new THREE.CircleGeometry(0.5, 48).rotateX(-Math.PI / 2);
+
+  /** Seconds, for everything that glows. */
+  const time = { value: 0 };
+  const cells = (shape: "box" | "cylinder") =>
+    Object.fromEntries(
+      BLOCK_COLORS.map((color) => [
+        color,
+        createCellMaterial(COLORS[color], shape, time),
+      ]),
+    ) as Record<BlockColor, THREE.ShaderMaterial>;
 
   return {
+    /** Call once per frame, so the glowing blocks move. */
+    tick(seconds: number) {
+      time.value = seconds;
+    },
+    cell: { box: cells("box"), cylinder: cells("cylinder") },
     geometry: {
       box,
       cylinder,
       boxEdges: new THREE.EdgesGeometry(box),
       cylinderEdges: new THREE.EdgesGeometry(cylinder, 30),
       plane,
-      disc,
-      boxFootprint: new THREE.EdgesGeometry(plane),
-      cylinderFootprint: new THREE.EdgesGeometry(disc),
+      /** The same hall stands around every scene. */
+      hall: createDotGeometry(buildHall()),
     },
     material: {
       bone: matte("bone"),
@@ -77,12 +103,6 @@ export function createKit() {
       brass: matte("brass"),
       ember: matte("ember"),
       outline: new THREE.LineBasicMaterial({ color: COLORS.bone }),
-      footprint: new THREE.LineBasicMaterial({
-        color: COLORS.red,
-        transparent: true,
-        opacity: 0.4,
-        depthWrite: false,
-      }),
       pipe: new THREE.MeshBasicMaterial({
         color: COLORS.red,
         side: THREE.DoubleSide,
@@ -97,6 +117,9 @@ export type Kit = ReturnType<typeof createKit>;
 export function disposeKit(kit: Kit) {
   Object.values(kit.geometry).forEach((geometry) => geometry.dispose());
   Object.values(kit.material).forEach((material) => material.dispose());
+  Object.values(kit.cell).forEach((shape) =>
+    Object.values(shape).forEach((material) => material.dispose()),
+  );
   Object.values(kit.texture).forEach((texture) => texture.dispose());
 }
 

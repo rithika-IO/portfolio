@@ -34,6 +34,9 @@ export const TERMINAL = {
   range: [0.62, 0.69] as Range,
 };
 
+/** Leans back, so the rows are easy to read from above. */
+export const TERMINAL_LEAN = -0.75;
+
 const JOIN_Z = -4;
 const HALF = SERVICE_SIZE[2] / 2;
 
@@ -56,18 +59,18 @@ export const BLOCKS: readonly Timed<BlockProps>[] = [
 ];
 
 export const LABELS: readonly Timed<LabelProps>[] = [
-  { range: [0.07, 0.1], text: "STACKRUN.YAML", position: [CONFIG.x + 0.2, 7.6], size: 0.65 },
-  { range: [0.22, 0.25], text: "STACKRUN", position: [SUPERVISOR.x, 5.1] },
+  { range: [0.07, 0.1], text: "STACKRUN.YAML", position: [CONFIG.x + 0.2, 7.95], size: 0.65 },
+  { range: [0.22, 0.25], text: "STACKRUN", position: [SUPERVISOR.x, 5.45] },
   ...["API", "WEB", "WORKER"].map(
     (text, index): Timed<LabelProps> => ({
       range: [SERVICES[index].range[1] - 0.03, SERVICES[index].range[1]],
       text,
-      position: [SERVICES[index].x + 0.3, -0.35],
+      position: [SERVICES[index].x + 0.4, 0.5],
       align: "left",
       size: 0.6,
     }),
   ),
-  { range: [0.66, 0.69], text: "ONE OUTPUT", position: [4.3, -6.3], align: "left", size: 0.6 },
+  { range: [0.66, 0.69], text: "ONE OUTPUT", position: [7.9, -7.3], align: "left", size: 0.6 },
 ];
 
 const SUPERVISOR_BACK = SUPERVISOR.z - SUPERVISOR.depth / 2;
@@ -109,6 +112,6 @@ export const CAMERA_KEYS: readonly CameraKey[] = [
   { at: 0.12, target: [-2.6, 5.2], distance: 17, ...VIEW },
   { at: 0.28, target: [1.4, 3], distance: 20, ...VIEW },
   { at: 0.56, target: [2, -0.5], distance: 25, ...VIEW },
-  { at: 0.72, target: [1.7, -0.7], distance: 33.5, ...VIEW },
-  { at: 1, target: [1.7, -0.7], distance: 33.5, ...VIEW },
+  { at: 0.72, target: [1.7, -0.4], distance: 35.5, ...VIEW },
+  { at: 1, target: [1.7, -0.4], distance: 35.5, ...VIEW },
 ];

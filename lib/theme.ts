@@ -27,7 +27,6 @@ export const SCENE_COLORS = {
   ember: "#E8854A",
   brassLit: "#F2AD4D",
   steel: "#27241F",
-  rack: "#1C1916",
   gridLine: "#2A2115",
   digitEmpty: "#1F1A14",
   treeOff: "#1D3336",

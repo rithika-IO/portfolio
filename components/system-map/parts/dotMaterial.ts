@@ -25,7 +25,7 @@ export const DOT_FRAGMENT = /* glsl */ `
  * is left after the fog.
  */
 export const DOT_VERTEX = /* glsl */ `
-  uniform float uPixels, uFogNear, uFogFar;
+  uniform float uPixels, uSmallest, uFogNear, uFogFar;
   varying vec4 vDot;
 
   /** Size is in floor units. Small dots keep one pixel and get darker. */
@@ -33,12 +33,11 @@ export const DOT_VERTEX = /* glsl */ `
     vec4 view = viewMatrix * vec4(world, 1.0);
     gl_Position = projectionMatrix * view;
     float pixels = size * uPixels / max(-view.z, 0.5);
-    float least = 1.5;
-    gl_PointSize = clamp(pixels, least, 5.0);
+    gl_PointSize = clamp(pixels, max(uSmallest, 1.0), 5.0);
     float fog = 1.0 - smoothstep(uFogNear, uFogFar, -view.z);
     // Dots right in front of the camera would be large blurry spots.
     float close = smoothstep(1.5, 5.0, -view.z);
-    float small = clamp(pixels / least, 0.35, 1.0);
+    float small = clamp(pixels / uSmallest, 0.35, 1.0);
     vDot = vec4(color, alpha * fog * close * small);
   }
 `;
@@ -46,20 +45,24 @@ export const DOT_VERTEX = /* glsl */ `
 export function createDotUniforms() {
   return {
     uPixels: { value: 1 },
+    uSmallest: { value: 1 },
     uFogNear: { value: 50 },
     uFogFar: { value: 100 },
   };
 }
 
-/** Pixels that one floor unit covers at a distance of one unit, and the fog. */
+/** The size of the dots on this screen, and the fog. Call once per frame. */
 export function updateDotUniforms(
   uniforms: Record<string, THREE.IUniform>,
   camera: THREE.Camera,
   scene: THREE.Scene,
-  canvasHeight: number,
+  gl: THREE.WebGLRenderer,
 ) {
+  // Pixels that one floor unit covers at a distance of one unit.
   // The middle entry of the projection matrix is 1 / tan(half the view angle).
-  uniforms.uPixels.value = (canvasHeight / 2) * camera.projectionMatrix.elements[5];
+  uniforms.uPixels.value = (gl.domElement.height / 2) * camera.projectionMatrix.elements[5];
+  // A less sharp picture has larger pixels, so its dots can have fewer of them.
+  uniforms.uSmallest.value = 1.5 * Math.min(gl.getPixelRatio(), 1);
   if (scene.fog instanceof THREE.Fog) {
     uniforms.uFogNear.value = scene.fog.near;
     uniforms.uFogFar.value = scene.fog.far;

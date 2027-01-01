@@ -12,7 +12,7 @@ import { COLORS, useKit, type BlockColor } from "./kit";
 
 /** Size of the light on the floor compared with the block. */
 const GLOW_SCALE = 3.4;
-const GLOW_OPACITY = 0.5;
+const GLOW_OPACITY = 0.36;
 /** Bone is so light that it needs far less. */
 const BONE_GLOW_OPACITY = 0.16;
 
@@ -41,7 +41,7 @@ export default function Block({
 }: BlockProps) {
   const groupRef = useRef<Group>(null);
   const glowRef = useRef<Mesh<BufferGeometry, MeshBasicMaterial>>(null);
-  const { geometry, material, texture } = useKit();
+  const { geometry, material, cell, texture } = useKit();
 
   useFrame(() => {
     const group = groupRef.current;
@@ -82,7 +82,7 @@ export default function Block({
         scale-x={width}
         scale-z={depth}
       >
-        <mesh geometry={geometry[shape]} material={material[color]} />
+        <mesh geometry={geometry[shape]} material={cell[shape][color]} />
         <lineSegments
           geometry={
             shape === "box" ? geometry.boxEdges : geometry.cylinderEdges

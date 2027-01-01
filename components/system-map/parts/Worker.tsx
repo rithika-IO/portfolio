@@ -31,7 +31,7 @@ export default function Worker({
   const groupRef = useRef<Group>(null);
   const bodyRef = useRef<Mesh>(null);
   const glowRef = useRef<Mesh<BufferGeometry, MeshBasicMaterial>>(null);
-  const { geometry, material, texture } = useKit();
+  const { geometry, material, cell, texture } = useKit();
 
   useFrame(({ clock }) => {
     const group = groupRef.current;
@@ -47,7 +47,7 @@ export default function Worker({
     group.scale.y = Math.max(height * (overshoot(t) + pulse), 0.001);
     // Sinks to one side when it crashes.
     group.rotation.z = isDown ? -0.13 : 0;
-    body.material = isDown ? material.steel : material.ember;
+    body.material = isDown ? cell.box.steel : cell.box.ember;
     glow.visible = t > 0;
     glow.material.opacity = isDown ? 0 : t * (job ? 0.6 : 0.25);
   });
@@ -76,7 +76,7 @@ export default function Worker({
         scale-x={width}
         scale-z={depth}
       >
-        <mesh ref={bodyRef} geometry={geometry.box} material={material.ember} />
+        <mesh ref={bodyRef} geometry={geometry.box} material={cell.box.ember} />
         <lineSegments
           geometry={geometry.boxEdges}
           material={material.outline}

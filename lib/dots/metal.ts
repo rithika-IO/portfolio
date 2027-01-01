@@ -26,6 +26,34 @@ interface MetalOptions {
   density?: number;
 }
 
+/** A place on the floor. */
+export type Spot = readonly [x: number, z: number];
+
+/**
+ * Moves a path on the floor sideways, and keeps its corners sharp. A positive
+ * distance moves it to the right of the direction it runs in.
+ */
+export function offsetPath(path: readonly Spot[], distance: number, closed = false) {
+  const last = path.length - 1;
+  const direction = (from: number, to: number): Spot => {
+    const x = path[to][0] - path[from][0];
+    const z = path[to][1] - path[from][1];
+    const length = Math.hypot(x, z) || 1;
+    return [x / length, z / length];
+  };
+  return path.map(([x, z], i): Spot => {
+    const isStart = i === 0 && !closed;
+    const isEnd = i === last && !closed;
+    const next = isEnd ? direction(i - 1, i) : direction(i, i === last ? 0 : i + 1);
+    const before = isStart ? next : direction(i === 0 ? last : i - 1, i);
+    const sideX = -(before[1] + next[1]);
+    const sideZ = before[0] + next[0];
+    // In a corner the path has to move further to keep its distance.
+    const size = (sideX * sideX + sideZ * sideZ) / 2 || 1;
+    return [x + (sideX * distance) / size, z + (sideZ * distance) / size];
+  });
+}
+
 /**
  * Builds metal out of dots. Unlike createPen, these dots have no colour: they
  * know which way their surface faces, so a shader can light them.
@@ -226,6 +254,56 @@ export function createMetal({ share = 1, density = 1 }: MetalOptions = {}) {
     }
   };
 
+  /** A low wall along a path on the floor. */
+  const strip = (
+    part: number,
+    path: readonly Spot[],
+    width: number,
+    height: number,
+    { closed = false, light = 1 } = {},
+  ) => {
+    const sides = [-1, 1].map((side) => ({
+      side,
+      spots: offsetPath(path, (side * width) / 2, closed),
+    }));
+    const [left, right] = sides;
+    for (let i = 0; i < path.length - (closed ? 0 : 1); i++) {
+      const j = (i + 1) % path.length;
+      const x = path[j][0] - path[i][0];
+      const z = path[j][1] - path[i][1];
+      const length = Math.hypot(x, z);
+      if (length === 0) continue;
+      const along = ({ spots }: { spots: readonly Spot[] }, t: number): Spot => [
+        spots[i][0] + (spots[j][0] - spots[i][0]) * t,
+        spots[i][1] + (spots[j][1] - spots[i][1]) * t,
+      ];
+      const surface = length * perLength * perWidth * 0.5;
+      for (let n = 0; n < surface * width; n++) {
+        const t = random();
+        const across = random();
+        const a = along(left, t);
+        const b = along(right, t);
+        dot(
+          part,
+          [a[0] + (b[0] - a[0]) * across, height, a[1] + (b[1] - a[1]) * across],
+          [0, 1, 0],
+          0.9 * light,
+        );
+      }
+      for (const wall of sides) {
+        const facing: Vector = [(-z / length) * wall.side, 0, (x / length) * wall.side];
+        for (let n = 0; n < surface * height; n++) {
+          const [px, pz] = along(wall, random());
+          dot(part, [px, height * random(), pz], facing, 0.9 * light);
+        }
+        for (let n = 0; n < length * perLength * 0.62; n++) {
+          const [px, pz] = along(wall, random());
+          edge(part, [px, height, pz], light);
+        }
+      }
+    }
+  };
+
   return {
     dot,
     edge,
@@ -234,6 +312,7 @@ export function createMetal({ share = 1, density = 1 }: MetalOptions = {}) {
     marks,
     box,
     column,
+    strip,
     finish: () => ({
       aPlace: new Float32Array(places),
       aShade: new Float32Array(shades),

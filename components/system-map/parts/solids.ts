@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import type { createMetal, Vector } from "@/lib/dots/metal";
+import { offsetPath, type createMetal, type Spot, type Vector } from "@/lib/dots/metal";
 
 type Metal = ReturnType<typeof createMetal>;
 type Band = Parameters<Metal["band"]>[0];
@@ -74,6 +74,41 @@ export function createSolids() {
     column(part: number, [x, y, z]: Vector, radius: number, height: number) {
       const body = new THREE.CylinderGeometry(radius, radius, height, 20);
       add(part, body, [x, y + height / 2, z]);
+    },
+    strip(part: number, path: readonly Spot[], width: number, height: number, closed = false) {
+      const left = offsetPath(path, -width / 2, closed);
+      const right = offsetPath(path, width / 2, closed);
+      /** A flat piece, given by its corners in order, seen from the front. */
+      const quad = (corners: readonly Vector[], normal: Vector) => {
+        for (const corner of [0, 1, 2, 0, 2, 3]) {
+          positions.push(...corners[corner]);
+          normals.push(...normal);
+          parts.push(part);
+        }
+      };
+      const at = ([x, z]: Spot, y: number): Vector => [x, y, z];
+      for (let i = 0; i < path.length - (closed ? 0 : 1); i++) {
+        const j = (i + 1) % path.length;
+        const x = path[j][0] - path[i][0];
+        const z = path[j][1] - path[i][1];
+        const length = Math.hypot(x, z);
+        if (length === 0) continue;
+        const [a, b, c, d] = [left[i], left[j], right[j], right[i]];
+        quad([at(d, height), at(c, height), at(b, height), at(a, height)], [0, 1, 0]);
+        quad([at(d, 0), at(c, 0), at(c, height), at(d, height)], [-z / length, 0, x / length]);
+        quad([at(b, 0), at(a, 0), at(a, height), at(b, height)], [z / length, 0, -x / length]);
+        const ends: readonly [boolean, Spot, Spot, number][] = [
+          [i === 0 && !closed, a, d, -1],
+          [j === path.length - 1 && !closed, c, b, 1],
+        ];
+        for (const [isEnd, from, to, way] of ends) {
+          if (!isEnd) continue;
+          quad(
+            [at(from, 0), at(to, 0), at(to, height), at(from, height)],
+            [(x / length) * way, 0, (z / length) * way],
+          );
+        }
+      }
     },
     finish() {
       const geometry = new THREE.BufferGeometry();

@@ -7,7 +7,7 @@ import type { Range } from "../timeline";
 type Timed<Props> = Omit<Props, "progress">;
 
 /** Height of the worker plate, and of the pipes above their surface. */
-const PLATE = 0.16;
+export const PLATE = 0.16;
 const LIFT = 0.02;
 
 /** Negative progress is the journey here from the previous bay. */
@@ -27,14 +27,14 @@ export const BLOCKS: readonly Timed<BlockProps>[] = [
 ];
 
 export const LABELS: readonly Timed<LabelProps>[] = [
-  { range: [0.16, 0.19], text: "REPOSITORY", position: [-3.2, 6.65] },
-  { range: [0.27, 0.3], text: "BULLMQ QUEUE", position: [3.4, 6.35] },
-  { range: [0.37, 0.4], text: "ANALYSIS WORKER", position: [-1, 2.7], align: "left", size: 0.65 },
-  { range: [0.44, 0.47], text: "ESLINT", position: [0.8, 0.9], base: PLATE },
-  { range: [0.5, 0.53], text: "SEMGREP", position: [4.2, 0.9], base: PLATE },
-  { range: [0.66, 0.69], text: "NORMALIZED\nFINDINGS", position: [4.8, -5.6], align: "left" },
-  { range: [0.78, 0.81], text: "POSTGRESQL", position: [4.2, -10.5], align: "left" },
-  { range: [0.89, 0.91], text: "AI EXPLANATION", position: [-2.6, -9.3], size: 0.6 },
+  { range: [0.16, 0.19], text: "REPOSITORY", position: [-3.2, 7] },
+  { range: [0.27, 0.3], text: "BULLMQ QUEUE", position: [3.4, 7.8] },
+  { range: [0.37, 0.4], text: "ANALYSIS WORKER", position: [-1.35, 2.95], align: "left", size: 0.65 },
+  { range: [0.44, 0.47], text: "ESLINT", position: [0.8, 1.45], base: PLATE },
+  { range: [0.5, 0.53], text: "SEMGREP", position: [4.2, 1.45], base: PLATE },
+  { range: [0.66, 0.69], text: "NORMALIZED\nFINDINGS", position: [4.75, -5.6], align: "left" },
+  { range: [0.78, 0.81], text: "POSTGRESQL", position: [4.9, -10.5], align: "left" },
+  { range: [0.89, 0.91], text: "AI EXPLANATION", position: [-2.6, -8.7], size: 0.6 },
 ];
 
 export const PIPES: readonly Timed<PipeProps>[] = [
@@ -82,5 +82,5 @@ export const CAMERA_KEYS: readonly CameraKey[] = [
   { at: 0.69, target: [1.5, -1], distance: 19.5, ...VIEW },
   { at: 0.81, target: [2.75, -5.25], distance: 22, ...VIEW },
   { at: 0.92, target: [1.75, -5.5], distance: 22, ...VIEW },
-  { at: 1, target: [2.25, -0.5], distance: 35, ...VIEW },
+  { at: 1, target: [2.1, -1.1], distance: 37.5, ...VIEW },
 ];

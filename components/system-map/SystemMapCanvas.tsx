@@ -19,6 +19,8 @@ import { useMapPosition } from "./useMapPosition";
 const DAMPING = 6;
 /** Canvas pixels per CSS pixel. More is hard to see here, and much slower. */
 const MAX_DPR = 1.5;
+/** Milliseconds between building one scene and the next. */
+const BUILD_PAUSE = 180;
 
 interface SystemMapCanvasProps {
   /** One per stop, in the same order. */
@@ -122,6 +124,7 @@ function MapContents({
     // scroll position then instead of replaying everything in between.
     const resumed = clock.elapsedTime < lastElapsed.current;
     lastElapsed.current = clock.elapsedTime;
+    kit.tick(clock.elapsedTime);
     position.current = resumed
       ? scrollPosition.current
       : THREE.MathUtils.damp(
@@ -131,6 +134,23 @@ function MapContents({
           delta,
         );
   }, -1);
+
+  // Building all scenes at once would freeze the page for a moment, so they are
+  // built one by one, starting with the one that is nearest to the visitor.
+  const [built, setBuilt] = useState<readonly number[]>([]);
+  useEffect(() => {
+    if (built.length === scenes.length) return;
+    const pause = built.length === 0 ? 0 : BUILD_PAUSE;
+    const timer = window.setTimeout(() => {
+      const here = scrollPosition.current / 2;
+      const [next] = scenes
+        .map((_, index) => index)
+        .filter((index) => !built.includes(index))
+        .sort((a, b) => Math.abs(a - here) - Math.abs(b - here));
+      setBuilt([...built, next]);
+    }, pause);
+    return () => window.clearTimeout(timer);
+  }, [built, scenes, scrollPosition]);
 
   const cameraStops = useMemo(
     () =>
@@ -146,9 +166,12 @@ function MapContents({
       <LabelFontContext value={labelFont}>
         <Floor />
         <CameraRig position={position} stops={cameraStops} />
-        {scenes.map((id, index) => (
-          <Bay key={id} id={id} index={index} position={position} />
-        ))}
+        {scenes.map(
+          (id, index) =>
+            built.includes(index) && (
+              <Bay key={id} id={id} index={index} position={position} />
+            ),
+        )}
       </LabelFontContext>
     </KitContext>
   );
