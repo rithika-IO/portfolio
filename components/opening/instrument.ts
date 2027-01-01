@@ -1,10 +1,10 @@
+import { createMetal, type Vector } from "@/lib/dots/metal";
+
 /**
  * The machine that holds the atom, made of dots: a fixed frame on a stand,
  * three rings that pivot inside each other like a gyroscope, and a gear wheel
  * behind the frame that is driven by a small one. Radius 1 is the frame.
- *
- * Gives two attributes per dot: its place with the part it belongs to, and the
- * direction its surface faces with its brightness.
+ * See createMetal for the attributes.
  */
 
 /** Parts that move in their own way. INSTRUMENT_SHADER uses the same numbers. */
@@ -34,128 +34,10 @@ export const PINION_MIDDLE = [
   Math.sin(PINION_ANGLE) * PINION_DISTANCE,
 ] as const;
 
-type Vector = readonly [number, number, number];
-
-interface Band {
-  part: number;
-  inner: number;
-  outer: number;
-  /** Size from front to back. */
-  depth: number;
-  z?: number;
-  teeth?: number;
-  middle?: readonly [number, number];
-  light?: number;
-}
-
 export function buildInstrument(share: number, hasStand: boolean) {
-  const places: number[] = [];
-  const shades: number[] = [];
+  const metal = createMetal({ share });
+  const { dot, edge, line, band, marks } = metal;
   const random = Math.random;
-
-  const dot = (part: number, place: Vector, facing: Vector, light: number) => {
-    places.push(...place, part);
-    shades.push(...facing, light * (0.45 + 0.75 * random()));
-  };
-  /** Edges face nowhere, which tells the shader that they catch the light. */
-  const edge = (part: number, place: Vector, light = 1) =>
-    dot(part, place, [0, 0, 0], light);
-  const line = (
-    part: number,
-    count: number,
-    from: Vector,
-    to: Vector,
-    light = 1,
-  ) => {
-    for (let i = 0; i < count * share; i++) {
-      const t = random();
-      edge(
-        part,
-        [
-          from[0] + (to[0] - from[0]) * t,
-          from[1] + (to[1] - from[1]) * t,
-          from[2] + (to[2] - from[2]) * t,
-        ],
-        light,
-      );
-    }
-  };
-
-  /** A flat ring with a rectangular cross-section, and teeth if it has any. */
-  const band = ({
-    part,
-    inner,
-    outer,
-    depth,
-    z = 0,
-    teeth = 0,
-    middle = [0, 0],
-    light = 1,
-  }: Band) => {
-    const rim = (angle: number) => {
-      if (!teeth) return outer;
-      const phase = (angle * teeth) / TURN;
-      const wave = Math.abs((phase - Math.floor(phase)) * 2 - 1);
-      return outer + TOOTH * Math.min(Math.max((wave - 0.3) * 3.2, 0), 1);
-    };
-    const at = (angle: number, radius: number, depthAt: number): Vector => [
-      middle[0] + Math.cos(angle) * radius,
-      middle[1] + Math.sin(angle) * radius,
-      z + depthAt,
-    ];
-    const half = depth / 2;
-    const around = 2600 * outer * share;
-
-    for (let i = 0; i < around * (1 + (outer - inner) * 34); i++) {
-      const angle = random() * TURN;
-      const radius = inner + (rim(angle) - inner) * random();
-      const side = random() < 0.5 ? -1 : 1;
-      dot(part, at(angle, radius, half * side), [0, 0, side], 0.8 * light);
-    }
-    for (let i = 0; i < around * (1 + depth * 30); i++) {
-      const angle = random() * TURN;
-      const isInside = random() < 0.5;
-      const way = isInside ? -1 : 1;
-      dot(
-        part,
-        at(angle, isInside ? inner : rim(angle), (random() - 0.5) * depth),
-        [Math.cos(angle) * way, Math.sin(angle) * way, 0],
-        light,
-      );
-    }
-    for (const side of [-1, 1]) {
-      for (let i = 0; i < around * 0.62; i++) {
-        const angle = random() * TURN;
-        edge(part, at(angle, rim(angle), half * side), light);
-        edge(part, at(angle, inner, half * side), light);
-      }
-    }
-  };
-
-  /** Engraved marks on the front and back of a ring. Every fifth is longer. */
-  const marks = (
-    part: number,
-    count: number,
-    radius: number,
-    length: number,
-    z: number,
-  ) => {
-    for (let i = 0; i < count; i++) {
-      const angle = (i * TURN) / count;
-      const size = i % 5 === 0 ? length : length * 0.45;
-      const x = Math.cos(angle);
-      const y = Math.sin(angle);
-      for (const side of [-1, 1]) {
-        line(
-          part,
-          size * 300,
-          [x * radius, y * radius, z * side],
-          [x * (radius - size), y * (radius - size), z * side],
-          0.85,
-        );
-      }
-    }
-  };
 
   /** A short round pin from one radius to another, where two rings meet. */
   const pin = (
@@ -246,6 +128,7 @@ export function buildInstrument(share: number, hasStand: boolean) {
     depth: 0.05,
     z: WHEEL_Z,
     teeth: WHEEL_TEETH,
+    tooth: TOOTH,
     light: 1.2,
   });
   band({
@@ -255,6 +138,7 @@ export function buildInstrument(share: number, hasStand: boolean) {
     depth: 0.05,
     z: WHEEL_Z,
     teeth: PINION_TEETH,
+    tooth: TOOTH,
     middle: PINION_MIDDLE,
     light: 1.5,
   });
@@ -321,5 +205,5 @@ export function buildInstrument(share: number, hasStand: boolean) {
     }
   }
 
-  return { aPlace: new Float32Array(places), aShade: new Float32Array(shades) };
+  return metal.finish();
 }

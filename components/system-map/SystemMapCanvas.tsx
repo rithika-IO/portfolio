@@ -4,6 +4,7 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import * as THREE from "three";
 import type { SceneId } from "@/content/portfolio";
+import { createQualityGuard } from "@/lib/dots/quality";
 import { FOV } from "./cameraPose";
 import Bay, { BAY_WIDTH } from "./parts/Bay";
 import CameraRig from "./parts/CameraRig";
@@ -16,6 +17,8 @@ import { useMapPosition } from "./useMapPosition";
 
 /** Higher follows the scrollbar more tightly. */
 const DAMPING = 6;
+/** Canvas pixels per CSS pixel. More is hard to see here, and much slower. */
+const MAX_DPR = 1.5;
 
 interface SystemMapCanvasProps {
   /** One per stop, in the same order. */
@@ -32,11 +35,12 @@ export default function SystemMapCanvas({
   onContextLost,
 }: SystemMapCanvasProps) {
   const scrollPosition = useMapPosition(stopsRef);
+  const [sharpness, setSharpness] = useState(1);
 
   return (
     <Canvas
       flat
-      dpr={[1, 1.5]}
+      dpr={Math.min(Math.max(window.devicePixelRatio, 1), MAX_DPR) * sharpness}
       frameloop={isOnScreen ? "always" : "never"}
       camera={{ fov: FOV, near: 1, far: 200 }}
       resize={{ scroll: false }}
@@ -48,9 +52,23 @@ export default function SystemMapCanvas({
       <ambientLight intensity={0.9} />
       <directionalLight position={[-3, 8, 6]} intensity={1.7} />
       <ContextLossListener onContextLost={onContextLost} />
+      <SpeedGuard onSlow={setSharpness} />
       <MapContents scenes={scenes} scrollPosition={scrollPosition} />
     </Canvas>
   );
+}
+
+/** Makes the picture a little less sharp on a device that cannot keep up. */
+function SpeedGuard({ onSlow }: { onSlow: (sharpness: number) => void }) {
+  const guardRef = useRef<ReturnType<typeof createQualityGuard>>(null);
+
+  useEffect(() => {
+    const guard = createQualityGuard(() => onSlow(guard.level));
+    guardRef.current = guard;
+  }, [onSlow]);
+  useFrame((_, delta) => guardRef.current?.measure(delta * 1000));
+
+  return null;
 }
 
 /** Fiber loses the context on purpose after unmounting, so stop listening then. */

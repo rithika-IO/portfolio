@@ -3,10 +3,11 @@ import { useEffect, useRef } from "react";
 import AnswerBars from "../parts/AnswerBars";
 import DigitField from "../parts/DigitField";
 import Glow from "../parts/Glow";
+import Hall from "../parts/Hall";
 import Label from "../parts/Label";
 import LossSlope from "../parts/LossSlope";
+import Machine from "../parts/Machine";
 import NeuronGlobe from "../parts/NeuronGlobe";
-import Racks from "../parts/Racks";
 import Threads from "../parts/Threads";
 import { within } from "../timeline";
 import { axonDemo } from "./axonDemo";
@@ -47,7 +48,8 @@ export default function AxonScene({ progress }: SceneProps) {
 
   return (
     <>
-      <Racks progress={progress} range={LIGHTS_ON} />
+      <Hall progress={progress} range={LIGHTS_ON} />
+      <Machine progress={progress} forward={forward} backward={backward} />
       <Glow
         progress={progress}
         range={DIGIT.range}

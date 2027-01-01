@@ -26,7 +26,7 @@ export const GLOBE = {
 /** Back right: one bar per possible answer. */
 export const ANSWER_BARS = {
   x: 6.6,
-  z: -5.4,
+  z: -6.3,
   spacing: 0.86,
   /** Height of a bar when the network is certain. */
   height: 4,
@@ -58,15 +58,16 @@ export const LABELS: readonly Timed<LabelProps>[] = [
   { range: [0.76, 0.79], text: "LOSS OVER 5 EPOCHS", position: [SLOPE.left + SLOPE.width / 2, SLOPE.z + 2.4], size: 0.6 },
 ];
 
-const VIEW = { elevation: 0.8, azimuth: -0.3 };
+/** High enough to see the answers behind the frame around the globe. */
+const VIEW = { elevation: 0.93, azimuth: -0.3 };
 
 export const CAMERA_KEYS: readonly CameraKey[] = [
   // Standing at the entrance, looking down the aisle while the lights come on.
-  { at: 0, target: [1.6, -4], distance: 21, elevation: 0.13, azimuth: 0 },
-  { at: 0.1, target: [1.6, -4], distance: 18, elevation: 0.16, azimuth: 0 },
+  { at: 0, target: [1.6, -4], distance: 25, elevation: 0.1, azimuth: 0 },
+  { at: 0.1, target: [1.6, -4], distance: 21, elevation: 0.13, azimuth: 0 },
   { at: 0.22, target: [-2.2, 3], distance: 18, elevation: 0.95, azimuth: -0.15 },
   { at: 0.38, target: [2.4, 2.4], distance: 24, ...VIEW },
   { at: 0.56, target: [4, 0], distance: 28, ...VIEW },
-  { at: 0.8, target: [2.1, -0.2], distance: 34.5, ...VIEW },
-  { at: 1, target: [2.1, -0.2], distance: 34.5, ...VIEW },
+  { at: 0.8, target: [2.1, -0.2], distance: 35, ...VIEW },
+  { at: 1, target: [2.1, -0.2], distance: 35, ...VIEW },
 ];
