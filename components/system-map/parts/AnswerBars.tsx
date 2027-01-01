@@ -62,7 +62,7 @@ export default function AnswerBars({
           <mesh
             key={digit}
             geometry={geometry}
-            material={digit === best ? material.yellow : material.teal}
+            material={digit === best ? material.brass : material.cyan}
             position={[x, 0, ANSWER_BARS.z]}
             scale={[0.7, 0.001, 0.7]}
           />

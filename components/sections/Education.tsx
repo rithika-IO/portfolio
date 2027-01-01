@@ -7,7 +7,7 @@ export default function Education() {
   return (
     <section id="education" className="scroll-mt-28">
       <div className="pb-14 md:pb-20">
-        <SectionLabel label="Education" color="orange" />
+        <SectionLabel label="Education" color="bone" />
       </div>
       <ol>
         {EDUCATION.toReversed().map((item, index) => (

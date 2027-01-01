@@ -1,11 +1,12 @@
-import type { StickerColor, StickerItem } from "@/content/portfolio";
+import type { StickerItem } from "@/content/portfolio";
+import type { Accent } from "@/lib/theme";
 
-const COLOR_CLASSES: Record<StickerColor, string> = {
-  teal: "bg-sticker-teal",
-  pink: "bg-sticker-pink",
-  yellow: "bg-sticker-yellow",
-  orange: "bg-sticker-orange",
-  green: "bg-sticker-green",
+const COLOR_CLASSES: Record<Accent, string> = {
+  cyan: "bg-cyan",
+  red: "bg-red",
+  brass: "bg-brass",
+  bone: "bg-bone",
+  violet: "bg-violet",
 };
 
 export default function Sticker({
@@ -27,7 +28,7 @@ export default function Sticker({
   return (
     <div
       aria-hidden="true"
-      className={`pointer-events-none absolute z-10 font-display tracking-wide text-ink uppercase shadow-md select-none ${visibilityClass} ${shapeClass} ${COLOR_CLASSES[color]}`}
+      className={`pointer-events-none absolute z-10 font-display tracking-wide text-void uppercase shadow-md select-none ${visibilityClass} ${shapeClass} ${COLOR_CLASSES[color]}`}
       style={{
         left: `${x}%`,
         top: `${y}%`,

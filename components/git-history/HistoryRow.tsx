@@ -59,12 +59,12 @@ export function HistoryEntry({
 }) {
   return (
     <>
-      <h3 className="max-w-[24ch] font-display text-3xl leading-none tracking-wide text-balance text-cream md:text-5xl lg:text-6xl">
+      <h3 className="max-w-[24ch] font-display text-3xl leading-none tracking-wide text-balance text-bone md:text-5xl lg:text-6xl">
         {title}
       </h3>
-      <p className="mt-3 text-base text-cream md:text-lg">{place}</p>
+      <p className="mt-3 text-base text-bone md:text-lg">{place}</p>
       {children}
-      <p className="mt-3 max-w-[56ch] text-base leading-relaxed text-cream/80 md:text-lg">
+      <p className="mt-3 max-w-[56ch] text-base leading-relaxed text-bone/80 md:text-lg">
         {desc}
       </p>
     </>

@@ -13,9 +13,9 @@ const [START, END] = PODIUM.range;
 
 /** Third place rises first and the winner last, as at a real ceremony. */
 const PLACES = [
-  { offset: 0, height: 1.9, color: "green", range: [END - 0.03, END] },
-  { offset: -1, height: 1.25, color: "cream", range: [START + 0.02, END - 0.02] },
-  { offset: 1, height: 0.8, color: "orange", range: [START, END - 0.04] },
+  { offset: 0, height: 1.9, color: "cyan", range: [END - 0.03, END] },
+  { offset: -1, height: 1.25, color: "bone", range: [START + 0.02, END - 0.02] },
+  { offset: 1, height: 0.8, color: "ember", range: [START, END - 0.04] },
 ] as const;
 
 const TROPHY_IN: Range = [END - 0.005, END + 0.03];
@@ -76,7 +76,7 @@ export default function Podium({ progress, race }: PodiumProps) {
         />
       ))}
       <group ref={trophyRef} visible={false} position={[PODIUM.x, 0, PODIUM.z]}>
-        <mesh geometry={trophy} material={material.yellow} />
+        <mesh geometry={trophy} material={material.brass} />
       </group>
       {race.podium.map((code, index) => (
         <Label

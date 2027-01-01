@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { PALETTE } from "@/lib/theme";
 
 /** Distance between two lights, in pixels. */
 const PITCH_X = 26;
@@ -12,12 +13,12 @@ const FIRST_ON = 0.4;
 const LAST_ON = 0.96;
 
 /** The same colours as the lights in the server room. */
-const COLOR_TOKENS = [
-  "--color-coral",
-  "--color-coral",
-  "--color-sticker-teal",
-  "--color-sticker-yellow",
-  "--color-sticker-green",
+const COLORS = [
+  PALETTE.red,
+  PALETTE.red,
+  PALETTE.cyan,
+  PALETTE.brass,
+  PALETTE.violet,
 ];
 
 interface Light {
@@ -50,8 +51,6 @@ export default function FooterLights() {
     if (!canvas || !footer || !context) return;
 
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const styles = getComputedStyle(document.documentElement);
-    const colors = COLOR_TOKENS.map((token) => styles.getPropertyValue(token));
     let lights: Light[] = [];
     let shown = -1;
     let rafId = 0;
@@ -107,7 +106,7 @@ export default function FooterLights() {
             x,
             y,
             width: noise(seed + 0.25) > 0.8 ? 14 : 6,
-            color: colors[Math.floor(noise(seed + 0.75) * colors.length)],
+            color: COLORS[Math.floor(noise(seed + 0.75) * COLORS.length)],
             onAt: FIRST_ON + (LAST_ON - FIRST_ON) * order,
           });
         }

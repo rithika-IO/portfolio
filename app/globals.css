@@ -1,19 +1,17 @@
 @import "tailwindcss";
 
+/* The values live in lib/theme.ts. layout.tsx puts them on the root element. */
 @theme inline {
-  --color-background: #1A1A1D;
-  --color-foreground: #ECE7E0;
-  --color-ink: #0B0B0C;
-  --color-charcoal: #1A1A1D;
-  --color-cream: #ECE7E0;
-  --color-muted: #A8A39B;
-  --color-coral: #F06A4E;
-  --color-sticker-teal: #5EC8BE;
-  --color-sticker-pink: #E8476A;
-  --color-sticker-yellow: #F5C842;
-  --color-sticker-orange: #F08A3C;
-  --color-cable-blue: #8fb0ff;
-  --color-sticker-green: #8EDB5A;
+  --color-background: var(--void);
+  --color-foreground: var(--bone);
+  --color-void: var(--void);
+  --color-panel: var(--panel);
+  --color-bone: var(--bone);
+  --color-muted: var(--muted);
+  --color-brass: var(--brass);
+  --color-red: var(--red);
+  --color-cyan: var(--cyan);
+  --color-violet: var(--violet);
   --font-sans: var(--font-inter);
   --font-serif: var(--font-fraunces);
   --font-display: var(--font-bebas);
@@ -25,8 +23,8 @@ html {
 }
 
 body {
-  background: var(--color-background);
-  color: var(--color-foreground);
+  background: var(--void);
+  color: var(--bone);
 }
 
 /* ── Custom pointer, only for devices with a real mouse ── */

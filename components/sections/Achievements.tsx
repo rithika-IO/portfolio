@@ -7,7 +7,7 @@ export default function Achievements() {
   return (
     <section id="achievements" className="scroll-mt-28">
       <HistoryRow as="div" hasCommit={false}>
-        <SectionLabel label="Certificates" color="green" />
+        <SectionLabel label="Certificates" color="violet" />
       </HistoryRow>
       <ol>
         {ACHIEVEMENTS.map((item) => (
@@ -16,8 +16,8 @@ export default function Achievements() {
               <span
                 className={`mt-4 inline-block rounded-xs px-2.5 py-1 font-display text-base tracking-wider uppercase ${
                   item.status === "Distinction"
-                    ? "bg-sticker-green text-ink"
-                    : "border border-cream/25 text-cream"
+                    ? "bg-violet text-void"
+                    : "border border-bone/25 text-bone"
                 }`}
               >
                 {item.status}
@@ -31,7 +31,7 @@ export default function Achievements() {
         {null}
       </HistoryRow>
       <HistoryRow as="div" date="Now" isLast>
-        <p className="font-display text-3xl leading-none tracking-wide text-cream md:text-5xl lg:text-6xl">
+        <p className="font-display text-3xl leading-none tracking-wide text-bone md:text-5xl lg:text-6xl">
           HEAD, still studying
         </p>
       </HistoryRow>

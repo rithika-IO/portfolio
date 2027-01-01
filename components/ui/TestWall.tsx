@@ -5,11 +5,11 @@ import type { TestSuite } from "@/content/tests";
 
 /** One colour per suite, in order. */
 const SUITE_COLORS = [
-  "bg-sticker-green",
-  "bg-sticker-teal",
-  "bg-sticker-yellow",
-  "bg-sticker-pink",
-  "bg-sticker-orange",
+  "bg-violet",
+  "bg-cyan",
+  "bg-brass",
+  "bg-red",
+  "bg-bone",
 ] as const;
 
 interface TestWallProps {
@@ -72,7 +72,7 @@ export default function TestWall({ suites }: TestWallProps) {
 
   return (
     <div>
-      <p className="flex items-end gap-4 text-cream" aria-hidden="true">
+      <p className="flex items-end gap-4 text-bone" aria-hidden="true">
         <span
           ref={countRef}
           className="font-display text-[clamp(5rem,10vw,9rem)] leading-[0.8] tabular-nums"
@@ -96,13 +96,13 @@ export default function TestWall({ suites }: TestWallProps) {
             <span
               key={`${project}-${index}`}
               data-cursor={name}
-              className={`aspect-square rounded-[2px] transition-colors duration-300 hover:bg-cream data-off:bg-charcoal ${SUITE_COLORS[suite]}`}
+              className={`aspect-square rounded-[2px] transition-colors duration-300 hover:bg-bone data-off:bg-panel ${SUITE_COLORS[suite]}`}
             />
           )),
         )}
       </div>
 
-      <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-base text-cream">
+      <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-base text-bone">
         {suites.map(({ project, tests }, suite) => (
           <li key={project} className="flex items-center gap-2.5">
             <span

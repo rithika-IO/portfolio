@@ -77,7 +77,7 @@ export default function GitHistory({ children }: { children: ReactNode }) {
   return (
     <div
       ref={historyRef}
-      className="mx-auto max-w-7xl border-t border-cream/15 px-6 py-20 md:py-28"
+      className="mx-auto max-w-7xl border-t border-bone/15 px-6 py-20 md:py-28"
     >
       {children}
     </div>

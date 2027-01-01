@@ -10,7 +10,7 @@ const COUNT = 11;
 const SEGMENTS = 40;
 const RADIAL_SEGMENTS = 6;
 const INDICES_PER_SEGMENT = RADIAL_SEGMENTS * 6;
-const LINE_COLORS = [COLORS.coral, COLORS.yellow, COLORS.teal, COLORS.cream];
+const LINE_COLORS = [COLORS.red, COLORS.brass, COLORS.cyan, COLORS.bone];
 
 function createLine(index: number) {
   const side = index / (COUNT - 1) - 0.5;

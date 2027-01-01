@@ -53,7 +53,7 @@ export default function AxonScene({ progress }: SceneProps) {
         range={DIGIT.range}
         position={[DIGIT.x, DIGIT.z]}
         size={14}
-        color="cream"
+        color="bone"
         opacity={0.12}
       />
       <Glow
@@ -61,7 +61,7 @@ export default function AxonScene({ progress }: SceneProps) {
         range={GLOBE.range}
         position={[GLOBE.x, GLOBE.z]}
         size={11}
-        color="teal"
+        color="cyan"
         opacity={0.3}
       />
       <DigitField progress={progress} image={prediction.image} />

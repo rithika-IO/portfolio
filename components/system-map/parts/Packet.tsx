@@ -36,7 +36,7 @@ export default function Packet({ progress, startsAt, points }: PacketProps) {
 
   return (
     <group ref={groupRef} visible={false}>
-      <mesh geometry={geometry.box} material={material.coral} />
+      <mesh geometry={geometry.box} material={material.red} />
       <lineSegments geometry={geometry.boxEdges} material={material.outline} />
     </group>
   );

@@ -1,3 +1,5 @@
+import type { Accent } from "@/lib/theme";
+
 interface NavLink {
   href: string;
   label: string;
@@ -36,7 +38,7 @@ interface Achievement {
   /** When it was completed. */
   date?: string;
   /** Colour of its branch in the Git history. */
-  color: StickerColor;
+  color: Accent;
   status: string;
   desc: string;
 }
@@ -48,12 +50,11 @@ interface SocialLink {
   external?: boolean;
 }
 
-export type StickerColor = "teal" | "pink" | "yellow" | "orange" | "green";
 type StickerShape = "tag" | "circle";
 
 interface HeroIntroSegment {
   text: string;
-  highlight?: StickerColor;
+  highlight?: Accent;
 }
 
 interface HeroContent {
@@ -63,7 +64,7 @@ interface HeroContent {
 
 export interface StickerItem {
   label: string;
-  color: StickerColor;
+  color: Accent;
   shape: StickerShape;
   x: number;
   y: number;
@@ -85,23 +86,23 @@ export const HERO: HeroContent = {
     "I'm a Software Engineering undergraduate at Informatics Institute of Technology, affiliated with the University of Westminster, based in Colombo, Sri Lanka.",
     [
       { text: "I build " },
-      { text: "reliable backend systems", highlight: "teal" },
+      { text: "reliable backend systems", highlight: "cyan" },
       { text: " and " },
-      { text: "AI and machine learning applications", highlight: "pink" },
+      { text: "AI and machine learning applications", highlight: "red" },
       { text: ", with a focus on " },
-      { text: "clean architecture, testing and security", highlight: "yellow" },
+      { text: "clean architecture, testing and security", highlight: "brass" },
       { text: "." },
     ],
   ],
 } as const;
 
 export const STICKERS: readonly StickerItem[] = [
-  { label: "Backend Systems", color: "teal", shape: "circle", x: 5, y: 10, rotate: -8, mobile: true },
-  { label: "AI/ML", color: "yellow", shape: "circle", x: 74, y: 10, rotate: 6, mobile: true },
-  { label: "Testing & CI", color: "orange", shape: "tag", x: 4, y: 74, rotate: -5, mobile: true },
-  { label: "REST APIs", color: "pink", shape: "tag", x: 13, y: 44, rotate: 7, mobile: false },
-  { label: "Security", color: "green", shape: "circle", x: 76, y: 40, rotate: -9, mobile: false },
-  { label: "Full-Stack Enterprise Apps", color: "teal", shape: "tag", x: 62, y: 74, rotate: 4, mobile: false },
+  { label: "Backend Systems", color: "cyan", shape: "circle", x: 5, y: 10, rotate: -8, mobile: true },
+  { label: "AI/ML", color: "brass", shape: "circle", x: 74, y: 10, rotate: 6, mobile: true },
+  { label: "Testing & CI", color: "violet", shape: "tag", x: 4, y: 74, rotate: -5, mobile: true },
+  { label: "REST APIs", color: "red", shape: "tag", x: 13, y: 44, rotate: 7, mobile: false },
+  { label: "Security", color: "violet", shape: "circle", x: 76, y: 40, rotate: -9, mobile: false },
+  { label: "Full-Stack Enterprise Apps", color: "cyan", shape: "tag", x: 62, y: 74, rotate: 4, mobile: false },
 ] as const;
 
 export const ABOUT: AboutContent = {
@@ -117,8 +118,8 @@ export const ABOUT: AboutContent = {
 
 export const NAV_LINKS: readonly NavLink[] = [
   { href: "#about", label: "About" },
-  { href: "#projects", label: "Projects" },
   { href: "#skills", label: "Skills" },
+  { href: "#projects", label: "Projects" },
   { href: "#education", label: "Education" },
   { href: "#achievements", label: "Certificates" },
   { href: "#contact", label: "Contact" },
@@ -344,7 +345,7 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
     title: "Professional Certificate in Web Development",
     place: "Informatics Institute of Technology (IIT)",
     date: "Oct 2025",
-    color: "green",
+    color: "violet",
     status: "Distinction",
     desc: "Achieved Distinction while learning core web development concepts including HTML, CSS, and JavaScript.",
   },
@@ -352,7 +353,7 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
     title: "Professional Certificate in Python Programming",
     place: "Informatics Institute of Technology (IIT)",
     date: "Nov 2025",
-    color: "yellow",
+    color: "brass",
     status: "Completed",
     desc: "Gained a strong foundation in Python including logic building, functions, and problem-solving.",
   },
@@ -360,7 +361,7 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
     title: "Professional Certificate in Machine Learning",
     place: "Informatics Institute of Technology (IIT)",
     date: "Sep 2026",
-    color: "teal",
+    color: "cyan",
     status: "Completed",
     desc: "Gained a strong foundation in machine learning including regression, classification, clustering, neural networks, and MLOps fundamentals.",
   },
@@ -368,7 +369,7 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
     title: "Building LLM Applications With Prompt Engineering",
     place: "NVIDIA Deep Learning Institute",
     date: "Dec 2026",
-    color: "pink",
+    color: "red",
     status: "Completed",
     desc: "A hands-on course in Jupyter notebooks on prompt design, LangChain chains, chat messages, structured output with Pydantic, and tools and agents.",
   },

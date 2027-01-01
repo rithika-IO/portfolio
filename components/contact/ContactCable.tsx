@@ -177,20 +177,20 @@ export default function ContactCable({
         className="pointer-events-none absolute inset-0 z-10 h-full w-full overflow-visible"
       >
         <g ref={cablesRef} fill="none" strokeLinecap="round">
-          <path strokeWidth={15} className="stroke-charcoal" />
-          <path strokeWidth={9} className="stroke-coral" />
+          <path strokeWidth={15} className="stroke-panel" />
+          <path strokeWidth={9} className="stroke-red" />
         </g>
         <g ref={plugRef}>
           <path
             d="M-9 28V42M9 28V42"
             strokeWidth={6}
-            className="stroke-cream"
+            className="stroke-bone"
           />
           <path
             d="M-7 -8H7L10 4H20V26Q20 34 12 34H-12Q-20 34 -20 26V4H-10Z"
             strokeWidth={4}
             strokeLinejoin="round"
-            className="fill-coral stroke-charcoal"
+            className="fill-red stroke-panel"
           />
         </g>
       </svg>

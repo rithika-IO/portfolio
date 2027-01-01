@@ -30,7 +30,7 @@ const TABLE_X = (TABLE.left + TABLE.right) / 2;
 const TABLE_WIDTH = TABLE.right - TABLE.left;
 
 export const BLOCKS: readonly Timed<BlockProps>[] = [
-  { range: [0.04, 0.1], position: [API.x, API.z], size: [2, 1.4, 2], color: "teal" },
+  { range: [0.04, 0.1], position: [API.x, API.z], size: [2, 1.4, 2], color: "cyan" },
   { range: [0.18, 0.24], position: [TABLE_X, TABLE.z], size: [TABLE_WIDTH, PLATE, 2.4], color: "steel" },
   { range: [0.6, 0.66], position: [TABLE_X, DONE.z], size: [TABLE_WIDTH, PLATE, 2], color: "steel" },
 ];

@@ -1,26 +1,17 @@
 import { createContext, use } from "react";
 import * as THREE from "three";
+import { SCENE_COLORS } from "@/lib/theme";
 
-/** Same values as the colour tokens in app/globals.css. */
-export const COLORS = {
-  cream: "#ECE7E0",
-  /** Coral at 14% on ink. */
-  gridLine: "#2B1815",
-  steel: "#24242A",
-  rack: "#1B1B20",
-  ink: "#0B0B0C",
-  coral: "#F06A4E",
-  teal: "#5EC8BE",
-  pink: "#E8476A",
-  yellow: "#F5C842",
-  orange: "#F08A3C",
-  green: "#8EDB5A",
-} as const;
+export const COLORS = SCENE_COLORS;
 
-export type BlockColor = Exclude<
-  keyof typeof COLORS,
-  "ink" | "gridLine" | "rack"
->;
+export type BlockColor =
+  | "bone"
+  | "steel"
+  | "red"
+  | "cyan"
+  | "violet"
+  | "brass"
+  | "ember";
 
 function matte(color: BlockColor) {
   // The offset pushes faces back a little so the outlines stay crisp.
@@ -78,23 +69,22 @@ export function createKit() {
       cylinderFootprint: new THREE.EdgesGeometry(disc),
     },
     material: {
-      cream: matte("cream"),
+      bone: matte("bone"),
       steel: matte("steel"),
-      coral: matte("coral"),
-      teal: matte("teal"),
-      pink: matte("pink"),
-      yellow: matte("yellow"),
-      orange: matte("orange"),
-      green: matte("green"),
-      outline: new THREE.LineBasicMaterial({ color: COLORS.cream }),
+      red: matte("red"),
+      cyan: matte("cyan"),
+      violet: matte("violet"),
+      brass: matte("brass"),
+      ember: matte("ember"),
+      outline: new THREE.LineBasicMaterial({ color: COLORS.bone }),
       footprint: new THREE.LineBasicMaterial({
-        color: COLORS.coral,
+        color: COLORS.red,
         transparent: true,
         opacity: 0.4,
         depthWrite: false,
       }),
       pipe: new THREE.MeshBasicMaterial({
-        color: COLORS.coral,
+        color: COLORS.red,
         side: THREE.DoubleSide,
       }),
     },

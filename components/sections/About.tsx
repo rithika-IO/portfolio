@@ -2,13 +2,13 @@ import { ABOUT } from "@/content/portfolio";
 
 /**
  * The first half of About: one full screen, reached through the headline. It
- * has no id, because HeroFlight owns the #about anchor. Quality continues it.
+ * has no id, because HeroFlight owns the #about anchor.
  */
 export default function About() {
   return (
     <section
       aria-labelledby="about-title"
-      className="flex flex-col justify-center bg-sticker-teal text-ink lg:min-h-svh"
+      className="flex flex-col justify-center bg-void text-bone lg:min-h-svh"
     >
       <div
         data-flight-content=""
@@ -16,7 +16,7 @@ export default function About() {
       >
         <h2
           id="about-title"
-          className="inline-block -rotate-2 rounded-lg bg-ink px-4 py-1.5 font-display text-3xl tracking-wide text-cream uppercase md:px-5 md:py-2 md:text-5xl"
+          className="inline-block -rotate-2 rounded-lg bg-red px-4 py-1.5 font-display text-3xl tracking-wide text-void uppercase md:px-5 md:py-2 md:text-5xl"
         >
           About
         </h2>

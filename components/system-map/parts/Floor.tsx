@@ -34,7 +34,7 @@ export default function Floor() {
         scale={[EXTENT * 2, 1, EXTENT * 2]}
         renderOrder={-2}
       >
-        <meshBasicMaterial color={COLORS.ink} depthWrite={false} />
+        <meshBasicMaterial color={COLORS.void} depthWrite={false} />
       </mesh>
       <lineSegments geometry={grid} renderOrder={-1}>
         <lineBasicMaterial color={COLORS.gridLine} depthWrite={false} />

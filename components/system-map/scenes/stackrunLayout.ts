@@ -20,9 +20,9 @@ const SUPERVISOR = { x: 2.2, z: 3.6, width: 4.6, depth: 1.8 };
 
 /** In the order of SERVICE_NAMES. */
 export const SERVICES = [
-  { x: -2.2, z: -1.8, color: "teal", range: [0.36, 0.44] },
-  { x: 2.2, z: -1.8, color: "yellow", range: [0.42, 0.5] },
-  { x: 6.6, z: -1.8, color: "pink", range: [0.48, 0.56] },
+  { x: -2.2, z: -1.8, color: "cyan", range: [0.36, 0.44] },
+  { x: 2.2, z: -1.8, color: "brass", range: [0.42, 0.5] },
+  { x: 6.6, z: -1.8, color: "violet", range: [0.48, 0.56] },
 ] as const;
 export const SERVICE_SIZE = [1.9, 2.6, 1.9] as const;
 
@@ -51,8 +51,8 @@ export const OUTPUT_PATHS: readonly (readonly Point[])[] = SERVICES.map(
 );
 
 export const BLOCKS: readonly Timed<BlockProps>[] = [
-  { range: [0.04, 0.1], position: [CONFIG.x, CONFIG.z], size: [1.9, 0.5, 2.3], color: "cream" },
-  { range: [0.18, 0.25], position: [SUPERVISOR.x, SUPERVISOR.z], size: [SUPERVISOR.width, 1, SUPERVISOR.depth], color: "orange" },
+  { range: [0.04, 0.1], position: [CONFIG.x, CONFIG.z], size: [1.9, 0.5, 2.3], color: "bone" },
+  { range: [0.18, 0.25], position: [SUPERVISOR.x, SUPERVISOR.z], size: [SUPERVISOR.width, 1, SUPERVISOR.depth], color: "ember" },
 ];
 
 export const LABELS: readonly Timed<LabelProps>[] = [

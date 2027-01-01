@@ -5,13 +5,13 @@ import FooterLights from "./FooterLights";
 /** Starts dark, with one sentence lit. Then the servers come on around it. */
 export default function Footer() {
   return (
-    <footer className="relative flex min-h-svh flex-col bg-ink">
+    <footer className="relative flex min-h-svh flex-col bg-void">
       <FooterLights />
 
       <div className="relative flex grow items-center justify-center px-6 pt-20">
         <p
           data-keep-clear=""
-          className="font-display text-[26vw] leading-[0.86] tracking-wide text-cream uppercase [text-shadow:0_0_0.5em_rgb(240_106_78/0.45)] md:text-[min(11.5vw,11rem)]"
+          className="font-display text-[26vw] leading-[0.86] tracking-wide text-bone uppercase [text-shadow:0_0_0.5em_color-mix(in_srgb,var(--red)_45%,transparent)] md:text-[min(11.5vw,11rem)]"
         >
           <span className="block md:inline">Reliable</span>{" "}
           <span className="block md:inline">by</span>{" "}
@@ -32,7 +32,7 @@ export default function Footer() {
             <a
               href="#home"
               data-cursor="Go up"
-              className="rounded-xs text-sm text-cream underline decoration-coral/60 underline-offset-4 transition hover:text-coral hover:decoration-coral focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-coral"
+              className="rounded-xs text-sm text-bone underline decoration-red/60 underline-offset-4 transition hover:text-red hover:decoration-red focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red"
             >
               Back to top <ArrowIcon direction="up" />
             </a>

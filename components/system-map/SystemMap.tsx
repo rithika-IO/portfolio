@@ -55,7 +55,7 @@ export default function SystemMap({
   return (
     <div
       ref={mapRef}
-      className="relative bg-ink"
+      className="relative bg-void"
     >
       <div
         aria-hidden="true"
@@ -80,7 +80,7 @@ export default function SystemMap({
         {cards.map((card, index) => (
           <div key={index} data-map-stop="" className="h-[350svh] pt-24">
             <div
-              className="pointer-events-auto sticky top-24 max-h-[calc(100svh-8rem)] overflow-y-auto rounded-3xl border border-coral/40 bg-ink p-7 shadow-[0_0_60px_-10px] shadow-coral/45 text-cream xl:p-9"
+              className="pointer-events-auto sticky top-24 max-h-[calc(100svh-8rem)] overflow-y-auto rounded-3xl border border-red/40 bg-void p-7 shadow-[0_0_60px_-10px] shadow-red/45 text-bone xl:p-9"
               style={{
                 marginLeft: `${CARD_LEFT * 100}%`,
                 width: `${CARD_WIDTH * 100}%`,

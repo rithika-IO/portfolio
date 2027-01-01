@@ -6,6 +6,7 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
+import { PALETTE } from "@/lib/theme";
 import { layoutHeadline, type Headline } from "./letterO";
 
 const FLIGHT_QUERY =
@@ -17,9 +18,6 @@ const FLIGHT_END = 0.8;
 const ABOUT_AT = 0.9;
 /** Higher follows the scrollbar more tightly. */
 const DAMPING = 9;
-
-const INK = "#0B0B0C";
-const CREAM = "#ECE7E0";
 
 function subscribe(onChange: () => void) {
   const query = window.matchMedia(FLIGHT_QUERY);
@@ -107,7 +105,7 @@ export default function HeroFlight({ hero, about, headline }: HeroFlightProps) {
       context.setTransform(1, 0, 0, 1, 0, 0);
       context.clearRect(0, 0, canvas.width, canvas.height);
       if (!hasArrived) {
-        context.fillStyle = INK;
+        context.fillStyle = PALETTE.void;
         context.fillRect(0, 0, canvas.width, canvas.height);
       }
       if (isFlying && !hasArrived) {
@@ -120,7 +118,7 @@ export default function HeroFlight({ hero, about, headline }: HeroFlightProps) {
           (moveY + offset.y * scale) * dpr,
         );
         context.font = layout.font;
-        context.fillStyle = CREAM;
+        context.fillStyle = PALETTE.bone;
         for (const { char, x } of layout.glyphs) {
           context.fillText(char, x, layout.baseline);
         }

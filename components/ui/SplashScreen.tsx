@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useSplashVisibility } from "./useSplashVisibility";
+import { PALETTE } from "@/lib/theme";
 import StrokeText from "./StrokeText";
 
 /**
@@ -42,14 +43,14 @@ export default function SplashScreen() {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="fixed inset-0 z-[9999] flex items-center justify-center"
-          style={{ backgroundColor: "var(--color-ink)" }}
+          style={{ backgroundColor: PALETTE.void }}
           aria-hidden="true"
         >
           <StrokeText
             text="Rithika"
             className="font-[family-name:var(--font-dancing-script)]"
-            strokeColor="#ECE7E0"
-            fillColor="#ECE7E0"
+            strokeColor={PALETTE.bone}
+            fillColor={PALETTE.bone}
             strokeWidth={1}
             fontSize={128}
             fontWeight={700}

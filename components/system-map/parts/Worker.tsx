@@ -47,7 +47,7 @@ export default function Worker({
     group.scale.y = Math.max(height * (overshoot(t) + pulse), 0.001);
     // Sinks to one side when it crashes.
     group.rotation.z = isDown ? -0.13 : 0;
-    body.material = isDown ? material.steel : material.orange;
+    body.material = isDown ? material.steel : material.ember;
     glow.visible = t > 0;
     glow.material.opacity = isDown ? 0 : t * (job ? 0.6 : 0.25);
   });
@@ -63,7 +63,7 @@ export default function Worker({
       >
         <meshBasicMaterial
           map={texture.glow}
-          color={COLORS.orange}
+          color={COLORS.ember}
           transparent
           depthWrite={false}
           blending={AdditiveBlending}
@@ -76,7 +76,7 @@ export default function Worker({
         scale-x={width}
         scale-z={depth}
       >
-        <mesh ref={bodyRef} geometry={geometry.box} material={material.orange} />
+        <mesh ref={bodyRef} geometry={geometry.box} material={material.ember} />
         <lineSegments
           geometry={geometry.boxEdges}
           material={material.outline}

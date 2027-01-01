@@ -9,9 +9,9 @@ import { COLORS } from "./kit";
 /** Part of the signal's way at which it passes the neurons. */
 export const NEURONS_AT: Range = [0.38, 0.55];
 
-const OFF = new THREE.Color("#2A3A3C");
-const ON = new THREE.Color("#B8FFF6");
-const LEARNING = new THREE.Color(COLORS.coral);
+const OFF = new THREE.Color(COLORS.neuronOff);
+const ON = new THREE.Color(COLORS.neuronOn);
+const LEARNING = new THREE.Color(COLORS.red);
 const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
 
 /** Spreads the neurons evenly over the globe, like seeds on a sunflower. */

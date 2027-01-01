@@ -7,8 +7,8 @@ import { COLORS } from "./kit";
 
 const SIDE = 10;
 const PITCH = FOREST.size / SIDE;
-const OFF = new THREE.Color("#26362A");
-const ON = new THREE.Color(COLORS.green);
+const OFF = new THREE.Color(COLORS.treeOff);
+const ON = new THREE.Color(COLORS.cyan);
 
 /** Repeatable pseudo random number in 0..1, so every visit looks the same. */
 function noise(seed: number) {

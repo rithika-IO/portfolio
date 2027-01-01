@@ -45,7 +45,7 @@ function writeTarget(out: THREE.Vector3, job: SimJob, slot: number) {
   else out.set(worker.x, DONE.height, DONE.z);
 }
 
-/** Every job as a crate: yellow, green when done, coral after a recovery. */
+/** Every job as a crate: brass, cyan when done, red after a recovery. */
 export default function Crates({ progress, simulation }: CratesProps) {
   const groupRefs = useRef<(THREE.Group | null)[]>([]);
   const placements = useRef<(Placement | null)[]>(
@@ -108,9 +108,9 @@ export default function Crates({ progress, simulation }: CratesProps) {
 
       const mesh = group.children[0];
       if (mesh instanceof THREE.Mesh) {
-        if (job.status === "succeeded") mesh.material = material.green;
-        else if (job.isRecovered) mesh.material = material.coral;
-        else mesh.material = material.yellow;
+        if (job.status === "succeeded") mesh.material = material.cyan;
+        else if (job.isRecovered) mesh.material = material.red;
+        else mesh.material = material.brass;
       }
     });
   });
@@ -123,7 +123,7 @@ export default function Crates({ progress, simulation }: CratesProps) {
       }}
       visible={false}
     >
-      <mesh geometry={geometry.box} material={material.yellow} />
+      <mesh geometry={geometry.box} material={material.brass} />
       <lineSegments geometry={geometry.boxEdges} material={material.outline} />
     </group>
   ));

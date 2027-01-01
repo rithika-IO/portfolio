@@ -1,9 +1,10 @@
 import TechText from "@/components/ui/TechText";
+import { PALETTE } from "@/lib/theme";
 import { HERO } from "@/content/portfolio";
 
 const TECH_TEXT_PROPS = {
-  color: "#ECE7E0",
-  accentColor: "#F06A4E",
+  color: PALETTE.bone,
+  accentColor: PALETTE.red,
   fontWeight: 400,
   letterSpacing: 0,
   fontSize: 400,

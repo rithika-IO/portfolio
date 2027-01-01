@@ -21,11 +21,11 @@ const STANDBY = 0.05;
 const SIDE_SHARE = 0.5;
 
 const LIGHT_COLORS = [
-  COLORS.coral,
-  COLORS.coral,
-  COLORS.teal,
-  COLORS.yellow,
-  COLORS.green,
+  COLORS.red,
+  COLORS.red,
+  COLORS.cyan,
+  COLORS.brass,
+  COLORS.violet,
 ].map((color) => new THREE.Color(color));
 
 /** Every bay has the same size, so all scenes share one set of positions. */

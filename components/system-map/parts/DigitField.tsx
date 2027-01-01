@@ -7,8 +7,8 @@ import { smooth, within } from "../timeline";
 import { COLORS, useKit } from "./kit";
 
 const PITCH = DIGIT.size / SIDE;
-const EMPTY = new THREE.Color("#211B1D");
-const INK = new THREE.Color(COLORS.cream);
+const EMPTY = new THREE.Color(COLORS.digitEmpty);
+const INK = new THREE.Color(COLORS.bone);
 /** Height of a pixel without ink, so the grid itself is visible. */
 const BASE = 0.05;
 

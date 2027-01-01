@@ -1,19 +1,19 @@
-import type { StickerColor } from "@/content/portfolio";
+import type { Accent } from "@/lib/theme";
 
-const TEXT: Record<StickerColor, string> = {
-  teal: "text-sticker-teal",
-  pink: "text-sticker-pink",
-  yellow: "text-sticker-yellow",
-  orange: "text-sticker-orange",
-  green: "text-sticker-green",
+const TEXT: Record<Accent, string> = {
+  cyan: "text-cyan",
+  red: "text-red",
+  brass: "text-brass",
+  bone: "text-bone",
+  violet: "text-violet",
 };
 
 /** Studies are the main branch. */
-const MAIN: StickerColor = "orange";
+const MAIN: Accent = "bone";
 
 export interface LaneProps {
   /** Colour of a branch that leaves main at the top and merges at the bottom. */
-  branch?: StickerColor;
+  branch?: Accent;
   /** Set to false for rows without a commit. */
   hasCommit?: boolean;
   /** Main starts at the commit instead of the top of the row. */
@@ -47,7 +47,7 @@ function Lines({
   isLast,
   isGhost = false,
 }: LaneProps & { isGhost?: boolean }) {
-  const main = isGhost ? "text-cream/10" : TEXT[MAIN];
+  const main = isGhost ? "text-bone/10" : TEXT[MAIN];
   const mainEnds = `${isFirst ? "top-(--commit)" : "top-0"} ${
     isLast ? "h-(--commit)" : "bottom-0"
   }`;
@@ -55,7 +55,7 @@ function Lines({
   return (
     <>
       {branch && (
-        <div className={isGhost ? "text-cream/10" : TEXT[branch]}>
+        <div className={isGhost ? "text-bone/10" : TEXT[branch]}>
           <Bend d="M0 0 C0 60 100 40 100 100" className="top-0" />
           <span className="absolute top-(--bend) bottom-(--bend) left-[calc(var(--main)+var(--gap))] w-1.5 -translate-x-1/2 bg-current" />
           <Bend d="M100 0 C100 60 0 40 0 100" className="bottom-0" />
@@ -88,7 +88,7 @@ export default function Lane(props: LaneProps) {
           }`}
         >
           <span
-            className={`absolute -top-3 -left-3 size-6 rounded-full border-[6px] border-current bg-charcoal transition-transform duration-300 group-data-off:scale-0 motion-reduce:transition-none md:-top-4 md:-left-4 md:size-8 ${TEXT[branch ?? MAIN]}`}
+            className={`absolute -top-3 -left-3 size-6 rounded-full border-[6px] border-current bg-panel transition-transform duration-300 group-data-off:scale-0 motion-reduce:transition-none md:-top-4 md:-left-4 md:size-8 ${TEXT[branch ?? MAIN]}`}
           />
         </div>
       )}

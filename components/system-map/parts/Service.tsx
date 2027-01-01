@@ -102,7 +102,7 @@ export default function Service({
             key={index}
             visible={false}
             geometry={geometry.box}
-            material={material.coral}
+            material={material.red}
             position-z={-index * PIP_GAP}
             scale={0.26}
           />

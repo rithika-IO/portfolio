@@ -79,9 +79,9 @@ export default function LossSlope({
       visible={false}
       position={[SLOPE.left, 0, SLOPE.z]}
     >
-      <mesh geometry={slope} material={material.coral} />
+      <mesh geometry={slope} material={material.red} />
       <lineSegments geometry={edges} material={material.outline} />
-      <mesh ref={ballRef} geometry={ball} material={material.cream} />
+      <mesh ref={ballRef} geometry={ball} material={material.bone} />
     </group>
   );
 }

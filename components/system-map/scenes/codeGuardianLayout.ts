@@ -14,16 +14,16 @@ const LIFT = 0.02;
 export const LIGHTS_ON: Range = [-0.6, -0.1];
 
 export const BLOCKS: readonly Timed<BlockProps>[] = [
-  { range: [0.14, 0.19], position: [-3.2, 5], size: [2.2, 1.8, 2.2], color: "teal" },
-  { range: [0.25, 0.3], position: [3.4, 5], size: [2.6, 1.3, 1.6], color: "yellow" },
+  { range: [0.14, 0.19], position: [-3.2, 5], size: [2.2, 1.8, 2.2], color: "cyan" },
+  { range: [0.25, 0.3], position: [3.4, 5], size: [2.6, 1.3, 1.6], color: "brass" },
   // Analysis worker plate with the two analysers on it.
   { range: [0.35, 0.4], position: [2.5, 0], size: [7, PLATE, 4.4], color: "steel" },
-  { range: [0.4, 0.47], position: [0.8, -0.5], size: [1.9, 1.5, 1.7], color: "pink", base: PLATE },
-  { range: [0.46, 0.53], position: [4.2, -0.5], size: [1.9, 1.5, 1.7], color: "orange", base: PLATE },
-  { range: [0.62, 0.69], position: [2.5, -5.6], size: [2.8, 1.6, 2], color: "green" },
-  { range: [0.75, 0.81], position: [2.5, -10.5], size: [2.4, 2, 2.4], color: "teal", shape: "cylinder" },
+  { range: [0.4, 0.47], position: [0.8, -0.5], size: [1.9, 1.5, 1.7], color: "violet", base: PLATE },
+  { range: [0.46, 0.53], position: [4.2, -0.5], size: [1.9, 1.5, 1.7], color: "ember", base: PLATE },
+  { range: [0.62, 0.69], position: [2.5, -5.6], size: [2.8, 1.6, 2], color: "bone" },
+  { range: [0.75, 0.81], position: [2.5, -10.5], size: [2.4, 2, 2.4], color: "cyan", shape: "cylinder" },
   // Smaller and off the main line: AI only explains findings already stored.
-  { range: [0.87, 0.91], position: [-2.6, -10.5], size: [1.4, 1, 1.4], color: "coral" },
+  { range: [0.87, 0.91], position: [-2.6, -10.5], size: [1.4, 1, 1.4], color: "red" },
 ];
 
 export const LABELS: readonly Timed<LabelProps>[] = [

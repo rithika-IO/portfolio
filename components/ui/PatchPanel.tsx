@@ -1,18 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { StickerColor } from "@/content/portfolio";
+import type { Accent } from "@/lib/theme";
 
 /** Set as text colour, so ports, cables and plugs can use currentColor. */
-const CABLE_COLOR: Record<StickerColor | "coral" | "cream" | "blue", string> = {
-  teal: "text-sticker-teal",
-  pink: "text-sticker-pink",
-  yellow: "text-sticker-yellow",
-  orange: "text-sticker-orange",
-  green: "text-sticker-green",
-  coral: "text-coral",
-  cream: "text-cream",
-  blue: "text-cable-blue",
+const CABLE_COLOR: Record<Accent, string> = {
+  cyan: "text-cyan",
+  red: "text-red",
+  brass: "text-brass",
+  bone: "text-bone",
+  violet: "text-violet",
 };
 
 export interface PatchGroup {
@@ -111,7 +108,7 @@ export default function PatchPanel({ groups, projects }: PatchPanelProps) {
 
   // A selected skill lends its colour to the projects it is plugged into.
   const projectColor =
-    active?.kind === "skill" ? colorOf.get(active.name) : CABLE_COLOR.cream;
+    active?.kind === "skill" ? colorOf.get(active.name) : CABLE_COLOR.bone;
 
   let summary = "";
   if (active?.kind === "skill") {
@@ -147,12 +144,12 @@ export default function PatchPanel({ groups, projects }: PatchPanelProps) {
       </p>
 
       <div className="space-y-9">
-        <p className="text-base leading-relaxed text-cream/85 md:text-lg">
+        <p className="text-base leading-relaxed text-bone/85 md:text-lg">
           Choose a skill to see which projects use it.
         </p>
         {groups.map((group) => (
           <div key={group.title}>
-            <h3 className="font-display text-2xl leading-none tracking-wide text-cream">
+            <h3 className="font-display text-2xl leading-none tracking-wide text-bone">
               {group.title}
             </h3>
             <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
@@ -161,9 +158,9 @@ export default function PatchPanel({ groups, projects }: PatchPanelProps) {
                   {usedSkills.has(skill) ? (
                     <button
                       {...selectable({ kind: "skill", name: skill })}
-                      className={`flex items-center gap-2 rounded-xs py-1.5 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-coral md:text-base ${
+                      className={`flex items-center gap-2 rounded-xs py-1.5 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red md:text-base ${
                         litSkills.has(skill)
-                          ? "relative z-10 text-cream"
+                          ? "relative z-10 text-bone"
                           : "text-muted"
                       }`}
                     >
@@ -176,7 +173,7 @@ export default function PatchPanel({ groups, projects }: PatchPanelProps) {
                     </button>
                   ) : (
                     // Nothing to plug in, so it lights up but is not a button.
-                    <span className="group flex items-center gap-2 py-1.5 text-sm text-muted transition-colors hover:text-cream md:text-base">
+                    <span className="group flex items-center gap-2 py-1.5 text-sm text-muted transition-colors hover:text-bone md:text-base">
                       <Port
                         id={`skill:${skill}`}
                         color={CABLE_COLOR[group.color]}
@@ -195,7 +192,7 @@ export default function PatchPanel({ groups, projects }: PatchPanelProps) {
                 aria-hidden="true"
                 className={`mt-2 border-l-4 border-current pl-3 text-sm leading-relaxed lg:hidden ${CABLE_COLOR[group.color]}`}
               >
-                <span className="text-cream">{summary}</span>
+                <span className="text-bone">{summary}</span>
               </p>
             )}
           </div>
@@ -209,13 +206,13 @@ export default function PatchPanel({ groups, projects }: PatchPanelProps) {
             <li key={title}>
               <button
                 {...selectable({ kind: "project", name: title })}
-                className={`flex w-full items-center gap-3 rounded-xs py-1.5 text-left font-display text-xl leading-tight tracking-wide transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-coral ${
+                className={`flex w-full items-center gap-3 rounded-xs py-1.5 text-left font-display text-xl leading-tight tracking-wide transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red ${
                   isLit ? `relative z-10 ${projectColor}` : "text-muted"
                 }`}
               >
                 <Port
                   id={`project:${title}`}
-                  color={isLit ? "" : "text-cream"}
+                  color={isLit ? "" : "text-bone"}
                   isLit={isLit}
                 />
                 <Name isLit={isLit}>{title}</Name>
@@ -237,7 +234,7 @@ export default function PatchPanel({ groups, projects }: PatchPanelProps) {
           return (
             <g key={`${skill}:${project}`} className={colorOf.get(skill)} fill="none">
               {[
-                { width: 7, className: "stroke-charcoal" },
+                { width: 7, className: "stroke-panel" },
                 { width: 3.5, className: "stroke-current" },
               ].map(({ width, className }) => (
                 <path
@@ -271,7 +268,7 @@ export default function PatchPanel({ groups, projects }: PatchPanelProps) {
 /** Names in use sit above the cables, so no cable crosses them out. */
 function Name({ isLit, children }: { isLit: boolean; children: string }) {
   return (
-    <span className={isLit ? "rounded-xs bg-charcoal px-1 -mx-1" : undefined}>
+    <span className={isLit ? "rounded-xs bg-panel px-1 -mx-1" : undefined}>
       {children}
     </span>
   );
@@ -293,7 +290,7 @@ function Port({
       className={`size-3.5 shrink-0 rounded-[3px] border-2 border-current ${color} ${
         isLit
           ? "bg-current"
-          : "bg-ink opacity-55 group-hover:bg-current group-hover:opacity-100"
+          : "bg-void opacity-55 group-hover:bg-current group-hover:opacity-100"
       }`}
     />
   );

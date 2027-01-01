@@ -2,20 +2,21 @@ import Image from "next/image";
 import HeroHeadline from "@/components/ui/HeroHeadline";
 import Signature from "@/components/ui/Signature";
 import Sticker from "@/components/ui/Sticker";
-import { HERO, STICKERS, type StickerColor } from "@/content/portfolio";
+import { HERO, STICKERS } from "@/content/portfolio";
+import type { Accent } from "@/lib/theme";
 
-const HIGHLIGHT_CLASSES: Record<StickerColor, string> = {
-  teal: "bg-sticker-teal text-ink",
-  pink: "bg-sticker-pink text-ink",
-  yellow: "bg-sticker-yellow text-ink",
-  orange: "bg-sticker-orange text-ink",
-  green: "bg-sticker-green text-ink",
+const HIGHLIGHT_CLASSES: Record<Accent, string> = {
+  cyan: "bg-cyan text-void",
+  red: "bg-red text-void",
+  brass: "bg-brass text-void",
+  bone: "bg-bone text-void",
+  violet: "bg-violet text-void",
 };
 
 export default function Hero() {
   return (
-    <section className="relative flex flex-col bg-ink md:min-h-svh">
-      {/* ── Top (ink) ── */}
+    <section className="relative flex flex-col bg-void md:min-h-svh">
+      {/* ── Top ── */}
       <div className="mx-auto w-full max-w-7xl px-6 pt-18 pb-3 md:pt-20 md:pb-5">
         <div className="relative">
           <HeroHeadline />
@@ -23,10 +24,10 @@ export default function Hero() {
         </div>
 
         <div className="mt-3 grid grid-cols-1 items-start gap-3 md:mt-5 md:grid-cols-12 md:gap-8 lg:mt-6">
-          <p className="font-serif text-base leading-snug font-semibold text-cream md:col-span-6 md:text-lg lg:text-xl">
+          <p className="font-serif text-base leading-snug font-semibold text-bone md:col-span-6 md:text-lg lg:text-xl">
             {HERO.intro[0]}
           </p>
-          <p className="font-sans text-sm leading-relaxed text-cream/85 md:col-span-6 md:text-base lg:text-lg">
+          <p className="font-sans text-sm leading-relaxed text-bone/85 md:col-span-6 md:text-base lg:text-lg">
             {HERO.intro[1].map((segment, index) =>
               segment.highlight ? (
                 <span
@@ -43,10 +44,10 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* ── Bottom (cream grid-paper panel + portrait + stickers) ── */}
+      {/* ── Bottom (bone grid-paper panel + portrait + stickers) ── */}
       <div className="relative flex h-[326px] pr-3 sm:pr-6 md:h-auto md:min-h-[240px] md:flex-1 md:pr-10 lg:pr-14">
         <div
-          className="relative min-h-full w-full flex-1 overflow-hidden rounded-r-[5rem] bg-cream md:rounded-r-full"
+          className="relative min-h-full w-full flex-1 overflow-hidden rounded-r-[5rem] bg-bone md:rounded-r-full"
           style={{
             backgroundImage:
               "linear-gradient(to right, rgba(0, 0, 0, 0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(0, 0, 0, 0.08) 1px, transparent 1px)",

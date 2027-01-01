@@ -43,7 +43,7 @@ export default function LogLines({ progress, simulation }: LogLinesProps) {
           key={index}
           visible={false}
           geometry={geometry.box}
-          material={material.cream}
+          material={material.bone}
           scale={[0.42, 0.3, 0.42]}
         />
       ))}

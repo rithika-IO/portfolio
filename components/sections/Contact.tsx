@@ -11,14 +11,14 @@ const CONTACT_SOCIALS = [
 export default function Contact() {
   return (
     <section id="contact" className="mx-auto max-w-7xl px-6">
-      <ContactCable className="border-t border-cream/15 pt-24 pb-20 md:pt-28 md:pb-28">
+      <ContactCable className="border-t border-bone/15 pt-24 pb-20 md:pt-28 md:pb-28">
         {/* The words sit above the cable, so it never crosses them out. */}
         <div data-cable-free="" className="relative z-20 w-fit">
-          <SectionLabel label="Contact" color="teal" />
-          <h3 className="mt-8 font-display text-[clamp(5rem,15vw,12rem)] leading-[0.85] tracking-wide text-cream">
+          <SectionLabel label="Contact" color="cyan" />
+          <h3 className="mt-8 font-display text-[clamp(5rem,15vw,12rem)] leading-[0.85] tracking-wide text-bone">
             LET&apos;S TALK
           </h3>
-          <p className="mt-6 max-w-[44ch] text-lg leading-relaxed text-cream/85 md:text-xl">
+          <p className="mt-6 max-w-[44ch] text-lg leading-relaxed text-bone/85 md:text-xl">
             I&apos;m open to internships, collaborations and interesting
             projects. The fastest way to reach me is email.
           </p>
@@ -35,14 +35,14 @@ export default function Contact() {
                 {...(social.external
                   ? { target: "_blank", rel: "noopener noreferrer" }
                   : {})}
-                className="relative flex min-h-36 items-end justify-between gap-4 rounded-xl border-2 border-coral bg-coral p-6 text-ink transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream md:min-h-44 pointer-fine:bg-ink pointer-fine:text-cream pointer-fine:hover:bg-coral pointer-fine:hover:text-ink pointer-fine:hover:delay-250 pointer-fine:focus-visible:bg-coral pointer-fine:focus-visible:text-ink pointer-fine:focus-visible:delay-250"
+                className="relative flex min-h-36 items-end justify-between gap-4 rounded-xl border-2 border-red bg-red p-6 text-void transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bone md:min-h-44 pointer-fine:bg-void pointer-fine:text-bone pointer-fine:hover:bg-red pointer-fine:hover:text-void pointer-fine:hover:delay-250 pointer-fine:focus-visible:bg-red pointer-fine:focus-visible:text-void pointer-fine:focus-visible:delay-250"
               >
                 <span
                   aria-hidden="true"
-                  className="absolute -top-0.5 left-1/2 flex h-4 w-14 -translate-x-1/2 justify-center gap-3 rounded-b-lg bg-charcoal pt-1"
+                  className="absolute -top-0.5 left-1/2 flex h-4 w-14 -translate-x-1/2 justify-center gap-3 rounded-b-lg bg-panel pt-1"
                 >
-                  <span className="h-2 w-1.5 rounded-full bg-cream/50" />
-                  <span className="h-2 w-1.5 rounded-full bg-cream/50" />
+                  <span className="h-2 w-1.5 rounded-full bg-bone/50" />
+                  <span className="h-2 w-1.5 rounded-full bg-bone/50" />
                 </span>
                 <span>
                   <span className="block font-display text-4xl leading-none tracking-wide uppercase md:text-5xl">

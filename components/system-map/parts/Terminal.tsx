@@ -20,7 +20,7 @@ interface TerminalProps {
   simulation: StackSimulation;
 }
 
-/** The merged output: a coloured prefix per service, stackrun in coral. */
+/** The merged output: a coloured prefix per service, stackrun in red. */
 export default function Terminal({ progress, simulation }: TerminalProps) {
   const groupRef = useRef<Group>(null);
   const rowsRef = useRef<Group>(null);
@@ -41,8 +41,8 @@ export default function Terminal({ progress, simulation }: TerminalProps) {
       const [prefix, text] = row.children as Mesh[];
       const { service, length } = entry;
       prefix.material =
-        service === -1 ? material.coral : material[SERVICES[service].color];
-      text.material = service === -1 ? material.coral : material.cream;
+        service === -1 ? material.red : material[SERVICES[service].color];
+      text.material = service === -1 ? material.red : material.bone;
       const room = TERMINAL.width - PADDING * 2 - PREFIX_WIDTH - 0.3;
       text.scale.x = room * length;
       text.position.x = PREFIX_WIDTH + 0.3 + (room * length) / 2;
@@ -75,13 +75,13 @@ export default function Terminal({ progress, simulation }: TerminalProps) {
           <group key={index} visible={false} position-y={-index * ROW_HEIGHT}>
             <mesh
               geometry={geometry.box}
-              material={material.cream}
+              material={material.bone}
               position-x={PREFIX_WIDTH / 2}
               scale={[PREFIX_WIDTH, 0.2, 0.04]}
             />
             <mesh
               geometry={geometry.box}
-              material={material.cream}
+              material={material.bone}
               scale={[1, 0.13, 0.04]}
             />
           </group>

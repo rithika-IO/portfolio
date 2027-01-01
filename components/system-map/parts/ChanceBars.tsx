@@ -45,7 +45,7 @@ export default function ChanceBars({ progress, chances }: ChanceBarsProps) {
           >
             <mesh
               geometry={geometry.cylinder}
-              material={index === 0 ? material.green : material.teal}
+              material={index === 0 ? material.brass : material.cyan}
             />
             <lineSegments
               geometry={geometry.cylinderEdges}

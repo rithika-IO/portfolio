@@ -4,6 +4,7 @@ import "./globals.css";
 import CursorLabel from "@/components/ui/CursorLabel";
 import SplashScreen from "@/components/ui/SplashScreen";
 import { SOCIALS } from "@/content/portfolio";
+import { THEME_VARIABLES } from "@/lib/theme";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -70,7 +71,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${dancingScript.variable} ${bebasNeue.variable} ${fraunces.variable} h-full antialiased`}>
+    <html
+      lang="en"
+      style={THEME_VARIABLES}
+      className={`${inter.variable} ${dancingScript.variable} ${bebasNeue.variable} ${fraunces.variable} h-full antialiased`}
+    >
       <body className="min-h-full flex flex-col font-[family-name:var(--font-inter)]">
         <script
           type="application/ld+json"

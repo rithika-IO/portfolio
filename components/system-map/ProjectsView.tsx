@@ -58,8 +58,8 @@ export default function ProjectsView({
 
   return (
     <section id="projects" className="scroll-mt-20">
-      <div className="mx-auto max-w-7xl border-t border-cream/15 px-6 pt-24 pb-12">
-        <SectionLabel label="Projects" color="pink" />
+      <div className="mx-auto max-w-7xl border-t border-bone/15 px-6 pt-24 pb-12">
+        <SectionLabel label="Projects" color="red" />
       </div>
 
       <SystemMap scenes={scenes} cards={cards} onFailure={handleFailure} />

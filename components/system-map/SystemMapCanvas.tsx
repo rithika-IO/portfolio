@@ -43,8 +43,8 @@ export default function SystemMapCanvas({
       // Fiber sets "auto" on its wrapper, which would block the page below.
       style={{ pointerEvents: "none" }}
     >
-      <color attach="background" args={[COLORS.ink]} />
-      <fog attach="fog" args={[COLORS.ink, 50, 100]} />
+      <color attach="background" args={[COLORS.void]} />
+      <fog attach="fog" args={[COLORS.void, 50, 100]} />
       <ambientLight intensity={0.9} />
       <directionalLight position={[-3, 8, 6]} intensity={1.7} />
       <ContextLossListener onContextLost={onContextLost} />

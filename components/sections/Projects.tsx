@@ -29,7 +29,7 @@ function ProjectRow({ project }: { project: Project }) {
 
 export default function Projects() {
   const plain = (
-    <Section id="projects" label="Projects" color="pink">
+    <Section id="projects" label="Projects" color="red">
       {PROJECTS.map((project) => (
         <ProjectRow key={project.title} project={project} />
       ))}

@@ -25,14 +25,14 @@ export default function F1Scene({ progress }: SceneProps) {
         range={HISTORY.range}
         position={[HISTORY.x, HISTORY.z]}
         size={14}
-        color="coral"
+        color="red"
       />
       <Glow
         progress={progress}
         range={FOREST.votes}
         position={[FOREST.x, FOREST.z]}
         size={13}
-        color="green"
+        color="cyan"
         opacity={0.28}
       />
       <ResultField progress={progress} />
