@@ -8,8 +8,8 @@ interface HistoryRowProps extends LaneProps {
 }
 
 /**
- * One row: the date, the lines and the content. The custom properties place
- * the lines, so the lines and the commits always agree with each other.
+ * One row: the date, the line and the content. The custom properties place the
+ * line, so it always agrees with the text beside it.
  */
 export default function HistoryRow({
   as: Tag = "li",
@@ -17,7 +17,7 @@ export default function HistoryRow({
   children,
   ...lane
 }: HistoryRowProps) {
-  // A branch needs room for the bend before and after its content.
+  // A strand needs room for the bend before and after its content.
   const space = lane.branch
     ? "pt-(--bend) pb-[calc(var(--bend)+1rem)]"
     : lane.isLast
@@ -25,7 +25,7 @@ export default function HistoryRow({
       : "pb-16 md:pb-24";
 
   return (
-    <Tag className="grid grid-cols-[4.5rem_1fr] [--bend:4rem] [--commit:0.75rem] [--gap:2rem] [--main:0.75rem] md:grid-cols-[9rem_11rem_1fr] md:[--bend:6rem] md:[--commit:1.5rem] lg:[--commit:1.875rem] md:[--gap:6rem] md:[--main:2.5rem]">
+    <Tag className="grid grid-cols-[4.5rem_1fr] [--bend:4rem] [--gap:2rem] [--main:0.5rem] [--point:0.75rem] md:grid-cols-[9rem_11rem_1fr] md:[--bend:6rem] md:[--gap:6rem] md:[--main:2.5rem] md:[--point:1.5rem] lg:[--point:1.875rem]">
       <div className="hidden md:block" />
       <Lane {...lane} />
       <div className={space}>

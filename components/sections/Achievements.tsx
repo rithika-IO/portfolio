@@ -1,13 +1,13 @@
-import HistoryRow, { HistoryEntry } from "@/components/git-history/HistoryRow";
-import { SectionLabel } from "@/components/ui/Section";
+import HistoryRow, { HistoryEntry } from "@/components/history/HistoryRow";
+import { SectionTitle } from "@/components/ui/Section";
 import { ACHIEVEMENTS } from "@/content/portfolio";
 
-/** Certificates are branches of the same history, merged back into main. */
+/** Certificates run beside the line, and then become a part of it. */
 export default function Achievements() {
   return (
-    <section id="achievements" className="scroll-mt-28">
-      <HistoryRow as="div" hasCommit={false}>
-        <SectionLabel label="Certificates" color="violet" />
+    <section id="achievements" className="relative scroll-mt-28">
+      <HistoryRow as="div" hasPoint={false}>
+        <SectionTitle size="small">Certificates</SectionTitle>
       </HistoryRow>
       <ol>
         {ACHIEVEMENTS.map((item) => (
@@ -26,8 +26,8 @@ export default function Achievements() {
           </HistoryRow>
         ))}
       </ol>
-      {/* Some more of main, so the last merge and HEAD stay apart. */}
-      <HistoryRow as="div" hasCommit={false}>
+      {/* Some more of the line, so the last strand can join before HEAD. */}
+      <HistoryRow as="div" hasPoint={false}>
         {null}
       </HistoryRow>
       <HistoryRow as="div" date="Now" isLast>

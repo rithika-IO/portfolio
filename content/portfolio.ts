@@ -290,6 +290,10 @@ export const PROJECTS: readonly Project[] = [
   },
 ] as const;
 
+/** Opens the history, as if someone found it much later. */
+export const RECORD =
+  "Record of an early engineer. Found in Colombo, Earth. 21st century.";
+
 export const EDUCATION: readonly EducationItem[] = [
   {
     title: "BEng (Hons) Software Engineering",

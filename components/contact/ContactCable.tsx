@@ -1,24 +1,36 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
+import { rgb } from "@/lib/dots/pen";
+import { PALETTE, type Accent } from "@/lib/theme";
 import { Cable, cablePath, type Point } from "./cable";
+import { createBeacon } from "./createBeacon";
 
-/** Where the cable leaves the wall, as a share of the width. */
-const ANCHOR_X = 0.84;
-/** Below this width the words need all the room beside the cable. */
-const NARROW = 768;
+/** The strands in the cable, in the colours that the line has collected. */
+const STRANDS = [
+  PALETTE.bone,
+  PALETTE.violet,
+  PALETTE.brass,
+  PALETTE.cyan,
+  PALETTE.red,
+];
+/** Length of one strand before the next one comes to the front, in pixels. */
+const STRAND_LENGTH = 9;
+/** Pixels per second that the power moves along a plugged cable. */
+const FLOW = 70;
 /** Length of the loose cable, as a share of the way down to the cards. */
-const FREE_LENGTH = 0.72;
+const FREE_LENGTH = 0.62;
 /** Height of the plug, from the end of the cable to the card. */
 const PLUG_HEIGHT = 34;
 /** Time to reach the next card before the cable lets go. */
 const UNPLUG_DELAY = 220;
 
 /**
- * Hangs a cable over the contact section and plugs it into the card that is
- * hovered or focused. Cards mark themselves with [data-socket]. On touch
- * screens nothing can hover, so the cable stays in the first card. On narrow
- * screens it starts below the element marked with [data-cable-free].
+ * Hangs a cable from the transmitter and plugs it into the card that is hovered
+ * or focused. The transmitter then sends in the colour of that card. Cards mark
+ * themselves with [data-socket] and their colour, and the transmitter with
+ * [data-beacon] and [data-cable-start]. On touch screens nothing can hover, so
+ * the cable stays in the first card.
  */
 export default function ContactCable({
   children,
@@ -38,7 +50,19 @@ export default function ContactCable({
     const cards = Array.from(
       area?.querySelectorAll<HTMLElement>("[data-socket]") ?? [],
     );
-    if (!area || !plug || !cables || cards.length === 0) return;
+    const beaconBox = area?.querySelector<HTMLElement>("[data-beacon]");
+    const beaconCanvas = beaconBox?.querySelector("canvas");
+
+    const beacon =
+      beaconBox && beaconCanvas ? createBeacon(beaconCanvas, beaconBox) : null;
+    // Without a transmitter, the cable goes on where the line ends.
+    const port = area?.querySelector(beacon ? "[data-cable-start]" : "[data-line-end]");
+    if (!area || !plug || !cables || !port || cards.length === 0) {
+      beacon?.dispose();
+      return;
+    }
+    // Hidden until now, because without JavaScript it has no place.
+    plug.style.visibility = "visible";
 
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const mouse = window.matchMedia("(hover: hover) and (pointer: fine)");
@@ -49,6 +73,15 @@ export default function ContactCable({
     let lastTime = 0;
     let unplugTimer = 0;
     let lastScroll = window.scrollY;
+    let isOnScreen = false;
+    let flow = 0;
+    let speed = 0;
+
+    const sendIn = (card: HTMLElement | null) => {
+      const color = card?.dataset.socket as Accent | undefined;
+      beacon?.power(color ? rgb(PALETTE[color]) : null);
+      plug.style.color = color ? PALETTE[color] : PALETTE.muted;
+    };
 
     const socketOf = (card: HTMLElement): Point => {
       const origin = area.getBoundingClientRect();
@@ -63,6 +96,11 @@ export default function ContactCable({
       const { points } = cable;
       const path = cablePath(points);
       for (const line of cables.children) line.setAttribute("d", path);
+
+      // Power runs down the cable while it is plugged in.
+      speed += ((active ? FLOW : 0) - speed) * (1 - Math.exp(-5 * seconds));
+      flow = (flow + speed * seconds) % (STRAND_LENGTH * STRANDS.length);
+      cables.setAttribute("stroke-dashoffset", String(-flow));
 
       const end = points[points.length - 1];
       const before = points[points.length - 3];
@@ -83,7 +121,8 @@ export default function ContactCable({
       cable.advance(seconds);
       draw(seconds);
       // Stops by itself once nothing moves any more.
-      rafId = cable.isStill ? 0 : requestAnimationFrame(frame);
+      const isBusy = !cable.isStill || speed > 0.5;
+      rafId = isBusy && isOnScreen ? requestAnimationFrame(frame) : 0;
     };
 
     const start = () => {
@@ -101,25 +140,24 @@ export default function ContactCable({
       window.clearTimeout(unplugTimer);
       if (card === active) return;
       active = card;
+      sendIn(card);
       cable.plugInto(card && socketOf(card));
       start();
     };
 
     const measure = () => {
-      const { width, top } = area.getBoundingClientRect();
+      const { left, top } = area.getBoundingClientRect();
       const cardTop = cards[0].getBoundingClientRect().top - top;
-      const words = area.querySelector("[data-cable-free]");
-      const anchor =
-        width < NARROW && words
-          ? // Comes in from the edge of the screen, below the words.
-            { x: width + 40, y: words.getBoundingClientRect().bottom - top }
-          : { x: width * ANCHOR_X, y: 0 };
+      const from = port.getBoundingClientRect();
+      const anchor = { x: from.left - left, y: from.top - top };
       cable.hang(anchor, (cardTop - anchor.y) * FREE_LENGTH);
       if (!mouse.matches) active = cards[0];
+      sendIn(active);
       if (active) cable.plugInto(socketOf(active));
       // No need to watch it fall into place after a resize.
       cable.settle();
       draw(1);
+      start();
     };
 
     const cardOf = (target: EventTarget | null) =>
@@ -143,8 +181,6 @@ export default function ContactCable({
     const handleScroll = () => {
       const moved = window.scrollY - lastScroll;
       lastScroll = window.scrollY;
-      const { top, bottom } = area.getBoundingClientRect();
-      const isOnScreen = top < window.innerHeight && bottom > 0;
       if (!isOnScreen || active || motion.matches) return;
       // Scrolling shakes the loose cable a little.
       cable.push(Math.max(Math.min(moved * 3, 160), -160));
@@ -153,6 +189,12 @@ export default function ContactCable({
 
     const observer = new ResizeObserver(measure);
     observer.observe(area);
+    const screenObserver = new IntersectionObserver((entries) => {
+      // Several entries can arrive at once. The last is current.
+      isOnScreen = entries[entries.length - 1].isIntersecting;
+      if (isOnScreen && active) start();
+    });
+    screenObserver.observe(area);
     area.addEventListener("pointerover", handleEnter);
     area.addEventListener("pointerout", handleLeave);
     area.addEventListener("focusin", handleEnter);
@@ -160,6 +202,8 @@ export default function ContactCable({
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => {
       observer.disconnect();
+      screenObserver.disconnect();
+      beacon?.dispose();
       area.removeEventListener("pointerover", handleEnter);
       area.removeEventListener("pointerout", handleLeave);
       area.removeEventListener("focusin", handleEnter);
@@ -176,11 +220,24 @@ export default function ContactCable({
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-10 h-full w-full overflow-visible"
       >
-        <g ref={cablesRef} fill="none" strokeLinecap="round">
-          <path strokeWidth={15} className="stroke-panel" />
-          <path strokeWidth={9} className="stroke-red" />
+        <g ref={cablesRef} fill="none">
+          <path strokeWidth={13} strokeDasharray="none" className="stroke-void" />
+          <path strokeWidth={9} strokeDasharray="none" className="stroke-bone/25" />
+          {STRANDS.map((color, index) => (
+            <path
+              key={color}
+              stroke={color}
+              strokeWidth={5.5}
+              strokeDasharray={[
+                0,
+                index * STRAND_LENGTH,
+                STRAND_LENGTH - 2,
+                (STRANDS.length - 1 - index) * STRAND_LENGTH + 2,
+              ].join(" ")}
+            />
+          ))}
         </g>
-        <g ref={plugRef}>
+        <g ref={plugRef} className="invisible">
           <path
             d="M-9 28V42M9 28V42"
             strokeWidth={6}
@@ -190,7 +247,8 @@ export default function ContactCable({
             d="M-7 -8H7L10 4H20V26Q20 34 12 34H-12Q-20 34 -20 26V4H-10Z"
             strokeWidth={4}
             strokeLinejoin="round"
-            className="fill-red stroke-panel"
+            fill="currentColor"
+            className="stroke-void transition-colors duration-200"
           />
         </g>
       </svg>

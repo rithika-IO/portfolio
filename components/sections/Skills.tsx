@@ -1,4 +1,5 @@
 import EnergyLevels, { type Level } from "@/components/skills/EnergyLevels";
+import { SectionTitle } from "@/components/ui/Section";
 import { PROJECTS, SKILLS } from "@/content/portfolio";
 
 /** Repeated over the categories in the order of SKILLS. */
@@ -15,9 +16,7 @@ export default function Skills() {
     <section id="skills" className="scroll-mt-16 bg-void">
       <div className="mx-auto max-w-7xl px-6 py-20 md:py-28">
         <div className="mb-12 md:mb-16 lg:flex lg:items-end lg:justify-between lg:gap-16">
-          <h2 className="font-display text-[clamp(4.5rem,13vw,11rem)] leading-[0.82] text-bone uppercase">
-            Skills
-          </h2>
+          <SectionTitle>Skills</SectionTitle>
           <p className="mt-6 max-w-[44ch] text-base leading-relaxed text-bone/85 md:text-lg lg:mt-0">
             Light lifts an electron to the next energy level. Choose a skill to
             see it jump, and which projects use it.

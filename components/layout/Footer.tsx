@@ -1,17 +1,17 @@
 import Signature from "@/components/ui/Signature";
 import ArrowIcon from "@/components/ui/ArrowIcon";
-import FooterLights from "./FooterLights";
+import FooterGalaxy from "./FooterGalaxy";
 
-/** Starts dark, with one sentence lit. Then the servers come on around it. */
+/** Starts dark, with one sentence lit. Then a galaxy comes on around it. */
 export default function Footer() {
   return (
     <footer className="relative flex min-h-svh flex-col bg-void">
-      <FooterLights />
+      <FooterGalaxy />
 
       <div className="relative flex grow items-center justify-center px-6 pt-20">
         <p
-          data-keep-clear=""
-          className="font-display text-[26vw] leading-[0.86] tracking-wide text-bone uppercase [text-shadow:0_0_0.5em_color-mix(in_srgb,var(--red)_45%,transparent)] md:text-[min(11.5vw,11rem)]"
+          data-words=""
+          className="font-display text-[26vw] leading-[0.86] tracking-wide text-bone uppercase [text-shadow:0_0_0.18em_var(--void),0_0_0.45em_var(--void)] md:text-[min(11.5vw,11rem)]"
         >
           <span className="block md:inline">Reliable</span>{" "}
           <span className="block md:inline">by</span>{" "}
@@ -21,7 +21,6 @@ export default function Footer() {
 
       <div className="relative mx-auto w-full max-w-7xl px-6 py-10">
         <div
-          data-keep-clear=""
           className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4"
         >
           <Signature className="inline-block -rotate-4 text-4xl leading-none select-none md:text-5xl" />

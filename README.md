@@ -33,6 +33,9 @@ Pages and sections are React Server Components by default. Client boundaries are
 - `components/tests/`: one light per automated test around a star. `swarm.ts` says where everything is, `createSwarm.ts` runs it, and the names come from `content/tests.ts`
 - `components/opening/`: the animated opening. `createOpening.ts` runs it, `cathedral.ts` and `shaders.ts` describe what is drawn, and `Opening.tsx` provides the layers
 - `components/skills/`: the skills as energy levels. `EnergyLevels.tsx` holds the text and buttons, and `levelsCanvas.ts` draws the levels and the light behind them
+- `components/history/`: one line through the history and Contact. `lineCanvas.ts` draws it, and `Lane.tsx` marks its places and shows a plain line without JavaScript
+- `components/contact/`: the transmitter (`beacon.ts`, `createBeacon.ts`) and the cable that plugs into the contact cards (`cable.ts`, `ContactCable.tsx`)
+- `components/layout/FooterGalaxy.tsx`: the galaxy in the footer, placed by `galaxy.ts`
 - `components/ui/TechText.tsx`: interactive HTML5 canvas particle and glyph-drag headline
 
 All structured portfolio copy, project entries, skills, education, certificates, and navigation links live in `content/portfolio.ts`.

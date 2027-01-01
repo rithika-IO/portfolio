@@ -1,26 +1,24 @@
 import type { ReactNode } from "react";
-import type { Accent } from "@/lib/theme";
 import Reveal from "@/components/ui/Reveal";
 
-const STICKER_BG: Record<Accent, string> = {
-  cyan: "bg-cyan",
-  red: "bg-red",
-  brass: "bg-brass",
-  bone: "bg-bone",
-  violet: "bg-violet",
+const TITLE_SIZE = {
+  large: "text-[clamp(4.5rem,13vw,11rem)]",
+  small: "text-[clamp(3.25rem,8vw,7rem)]",
 };
 
-interface SectionLabelProps {
-  label: string;
-  color: Accent;
-}
-
-export function SectionLabel({ label, color }: SectionLabelProps) {
+/** The large title of a section. */
+export function SectionTitle({
+  size = "large",
+  children,
+}: {
+  size?: keyof typeof TITLE_SIZE;
+  children: ReactNode;
+}) {
   return (
     <h2
-      className={`inline-block -rotate-2 rounded-lg px-4 py-1.5 font-display text-3xl tracking-wide text-void uppercase shadow-sm md:px-5 md:py-2 md:text-5xl ${STICKER_BG[color]}`}
+      className={`font-display leading-[0.82] text-bone uppercase ${TITLE_SIZE[size]}`}
     >
-      {label}
+      {children}
     </h2>
   );
 }
@@ -28,25 +26,19 @@ export function SectionLabel({ label, color }: SectionLabelProps) {
 interface SectionProps {
   id: string;
   label: string;
-  color: Accent;
   children: ReactNode;
 }
 
-export default function Section({ id, label, color, children }: SectionProps) {
+export default function Section({ id, label, children }: SectionProps) {
   return (
     <section
       id={id}
-      className="mx-auto max-w-7xl scroll-mt-20 border-t border-bone/15 px-6 py-16 md:py-24"
+      className="mx-auto max-w-7xl scroll-mt-20 px-6 py-16 md:py-24"
     >
-      <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-12">
-        <div className="md:col-span-3">
-          <SectionLabel label={label} color={color} />
-        </div>
-
-        <div className="md:col-span-9">
-          <Reveal>{children}</Reveal>
-        </div>
+      <div className="mb-12 md:mb-16">
+        <SectionTitle>{label}</SectionTitle>
       </div>
+      <Reveal>{children}</Reveal>
     </section>
   );
 }

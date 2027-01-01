@@ -9,24 +9,23 @@ import Projects from "@/components/sections/Projects";
 import Education from "@/components/sections/Education";
 import Achievements from "@/components/sections/Achievements";
 import Contact from "@/components/sections/Contact";
-import GitHistory from "@/components/git-history/GitHistory";
+import EvolvingLine from "@/components/history/EvolvingLine";
 
 export default function Home() {
   return (
-    <main className="relative min-h-svh overflow-x-clip bg-transparent text-bone">
-      {/* ── Background ── */}
-      <div className="grain fixed inset-0 -z-10 bg-panel" />
-
+    <main className="relative min-h-svh overflow-x-clip bg-void text-bone">
       <Navbar />
       <Opening hero={<Hero />} about={<About />} />
       <Skills />
       <Projects />
       <Quality />
-      <GitHistory>
-        <Education />
-        <Achievements />
-      </GitHistory>
-      <Contact />
+      <EvolvingLine>
+        <div className="mx-auto max-w-7xl px-6 pt-20 pb-44 md:pt-28 md:pb-56">
+          <Education />
+          <Achievements />
+        </div>
+        <Contact />
+      </EvolvingLine>
       <Footer />
     </main>
   );
