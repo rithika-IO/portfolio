@@ -8,7 +8,9 @@ Live site: https://rithikamandiv.me
 
 ## Design
 
-The site opens with a hydrogen atom that turns into a portrait made of dots, inside a cathedral of light. Scrolling flies through the "O" of the headline (`TechText`) into About, which sits inside the atom. Every colour comes from `lib/theme.ts`, and the accents follow the light that hydrogen gives off. Visitors who prefer less motion, and browsers without WebGL, get the same content as normal sections.
+The site is a journey from one particle to a galaxy. It opens with a hydrogen atom that turns into a portrait made of dots, inside a cathedral of light. Scrolling flies through the "O" of the headline (`TechText`) into About, which sits inside the atom. Skills are energy levels, the projects run inside machines, every automated test is a light around a star, one line grows from the first school into the cable that powers the transmitter in Contact, and the footer ends in a galaxy.
+
+Every colour comes from `lib/theme.ts`, and the accents follow the light that hydrogen gives off. Visitors who prefer less motion, and browsers without WebGL, get the same content as normal sections.
 
 ---
 
@@ -17,7 +19,8 @@ The site opens with a hydrogen atom that turns into a portrait made of dots, ins
 - Framework: Next.js (App Router) and React
 - Language: TypeScript
 - Styling: Tailwind CSS 4 (`@theme` design tokens)
-- Animations: Framer Motion (scroll reveals and mobile menu), GSAP (splash screen stroke draw)
+- 3D and dots: Three.js with React Three Fiber (project scenes), and a small WebGL engine in `lib/dots/` (everything else)
+- Animations: Framer Motion (scroll reveals and mobile menu), GSAP (splash screen)
 - Typography: Bebas Neue, Fraunces, Inter, and Dancing Script loaded via `next/font/google`
 - Deployment: Vercel with a Namecheap custom domain (`rithikamandiv.me`)
 
@@ -29,7 +32,7 @@ Pages and sections are React Server Components by default. Client boundaries are
 
 - `components/layout/Navbar.tsx`: scroll spy, active section tracking, and mobile navigation menu
 - `components/ui/Reveal.tsx`: scroll-triggered fade-up wrapper with `prefers-reduced-motion` support
-- `components/ui/SplashScreen.tsx` (with `StrokeText.tsx` and `useSplashVisibility.ts`): once-per-session SVG stroke-draw splash screen
+- `components/ui/SplashScreen.tsx` (with `useSplashVisibility.ts`): the logo draws itself once per session. Every icon and the pointer come from `lib/logo.ts` through `node scripts/make-icons.mjs`
 - `components/tests/`: one light per automated test around a star. `swarm.ts` says where everything is, `createSwarm.ts` runs it, and the names come from `content/tests.ts`
 - `components/opening/`: the animated opening. `createOpening.ts` runs it, `cathedral.ts` and `shaders.ts` describe what is drawn, and `Opening.tsx` provides the layers
 - `components/skills/`: the skills as energy levels. `EnergyLevels.tsx` holds the text and buttons, and `levelsCanvas.ts` draws the levels and the light behind them
@@ -81,40 +84,34 @@ rithika-portfolio/
 │   ├── icon.svg
 │   ├── layout.tsx
 │   ├── opengraph-image.alt.txt
-│   ├── opengraph-image.png
+│   ├── opengraph-image.jpg
 │   └── page.tsx
 ├── components/
-│   ├── layout/
-│   │   ├── Footer.tsx
-│   │   └── Navbar.tsx
-│   ├── sections/
-│   │   ├── About.tsx
-│   │   ├── Achievements.tsx
-│   │   ├── Contact.tsx
-│   │   ├── Education.tsx
-│   │   ├── Hero.tsx
-│   │   ├── Projects.tsx
-│   │   └── Skills.tsx
-│   └── ui/
-│       ├── HeroHeadline.tsx
-│       ├── MonogramLogo.tsx
-│       ├── Reveal.tsx
-│       ├── Row.tsx
-│       ├── Section.tsx
-│       ├── Signature.tsx
-│       ├── SplashScreen.tsx
-│       ├── StrokeText.tsx
-│       ├── TechText.tsx
-│       └── useSplashVisibility.ts
+│   ├── contact/               # transmitter and cable
+│   ├── history/               # the line through Education and Certificates
+│   ├── layout/                # menu and footer with the galaxy
+│   ├── opening/               # atom, portrait, cathedral and About
+│   ├── sections/              # one file per section of the page
+│   ├── skills/                # energy levels
+│   ├── system-map/            # project scenes in 3D
+│   ├── tests/                 # star with one light per test
+│   └── ui/                    # small shared parts
 ├── content/
-│   └── portfolio.ts
+│   ├── portfolio.ts           # all text
+│   └── tests.ts               # names of all automated tests
+├── lib/
+│   ├── dots/                  # shared WebGL dot engine
+│   ├── logo.ts                # shapes of the logo
+│   └── theme.ts               # every colour
 ├── public/
+│   ├── axon-mnist.bin         # trained network for the axon demo
+│   ├── cursor.svg, cursor.png # made by scripts/make-icons.mjs
 │   ├── portrait.webp          # source photo
 │   ├── portrait-bust.webp     # cropped by scripts/portrait-dots.py
 │   └── portrait-dots.bin      # made by scripts/portrait-dots.py
-├── lib/
-│   ├── dots/                  # shared WebGL dot engine
-│   └── theme.ts               # every colour
+├── scripts/
+│   ├── make-icons.mjs
+│   └── portrait-dots.py
 ├── eslint.config.mjs
 ├── next.config.ts
 ├── package.json

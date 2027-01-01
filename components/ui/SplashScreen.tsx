@@ -1,70 +1,78 @@
 "use client";
 
-import { useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { gsap } from "gsap";
+import { useEffect, useRef } from "react";
+import Logo from "./Logo";
 import { useSplashVisibility } from "./useSplashVisibility";
-import { PALETTE } from "@/lib/theme";
-import StrokeText from "./StrokeText";
+
+/** Longer than the animation. Only needed if it never reports its end. */
+const FAILSAFE_MS = 4000;
 
 /**
- * Full-screen splash overlay that draws "Rithika" in Dancing Script using
- * the React Bits StrokeText component, then fades out and unmounts.
- *
- * - Uses sessionStorage (via useSplashVisibility) so it only appears once per
- *   browser tab session.
- * - Dismissal is driven by StrokeText's onComplete callback, which fires when
- *   the draw + fill animation finishes (~3.5 s at current settings), or
- *   immediately if the user has prefers-reduced-motion enabled.
- * - A 6 s failsafe timeout guards against getBBox measurement failures inside
- *   StrokeText that would prevent onComplete from ever firing.
+ * The first visit of a session starts with the logo: the gear draws itself and
+ * turns, and one line writes the letters. The screen stays dark at the end,
+ * because the opening starts in the dark as well. A click or a key skips it,
+ * and visitors who prefer less motion never see it.
  */
 export default function SplashScreen() {
   const { shouldShow, dismiss } = useSplashVisibility();
+  const screenRef = useRef<HTMLDivElement>(null);
 
-  // Fallback only. Normal dismissal comes from StrokeText's onComplete.
-  // Guards against the animation never reporting completion.
   useEffect(() => {
-    if (!shouldShow) return;
-    const failsafe = setTimeout(dismiss, 6000);
-    return () => clearTimeout(failsafe);
+    const screen = screenRef.current;
+    if (!shouldShow || !screen) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      dismiss();
+      return;
+    }
+
+    // From here on this screen covers the page itself. See SPLASH_COVER.
+    delete document.documentElement.dataset.splash;
+
+    const find = gsap.utils.selector(screen);
+    const gear = find("[data-gear]");
+    const rim = find("[data-rim]");
+    const letters = find("[data-letters]");
+    const light = find("[data-light]")[0];
+    /** Turns the light back, so it stays red on the left while the gear turns. */
+    const holdLight = () =>
+      light?.setAttribute(
+        "gradientTransform",
+        `rotate(${-Number(gsap.getProperty(gear[0], "rotation"))} 50 50)`,
+      );
+    const timeline = gsap
+      .timeline({ onComplete: dismiss })
+      .set(screen.firstElementChild, { opacity: 1 })
+      .set(gear, { opacity: 0 })
+      .set(rim, { opacity: 1, strokeDasharray: 1, strokeDashoffset: 1 })
+      .set(letters, { strokeDasharray: 1, strokeDashoffset: 1 })
+      .to(rim, { strokeDashoffset: 0, duration: 0.8, ease: "power2.inOut" }, 0.1)
+      .to(gear, { opacity: 1, duration: 0.35 }, 0.7)
+      .to([gear, rim], { rotation: 60, svgOrigin: "50 50", duration: 1.6, ease: "power2.inOut", onUpdate: holdLight }, 0.5)
+      .to(letters, { strokeDashoffset: 0, duration: 0.85, ease: "power2.inOut" }, 0.65)
+      .to(screen.firstElementChild, { opacity: 0, scale: 1.25, duration: 0.45, ease: "power2.in" }, 1.95);
+
+    const failsafe = window.setTimeout(dismiss, FAILSAFE_MS);
+    window.addEventListener("keydown", dismiss, { once: true });
+    return () => {
+      timeline.kill();
+      window.clearTimeout(failsafe);
+      window.removeEventListener("keydown", dismiss);
+    };
   }, [shouldShow, dismiss]);
 
-  if (!shouldShow) {
-    return null;
-  }
+  if (!shouldShow) return null;
 
   return (
-    <AnimatePresence>
-      {shouldShow && (
-        <motion.div
-          key="splash"
-          initial={{ opacity: 1 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-[9999] flex items-center justify-center"
-          style={{ backgroundColor: PALETTE.void }}
-          aria-hidden="true"
-        >
-          <StrokeText
-            text="Rithika"
-            className="font-[family-name:var(--font-dancing-script)]"
-            strokeColor={PALETTE.bone}
-            fillColor={PALETTE.bone}
-            strokeWidth={1}
-            fontSize={128}
-            fontWeight={700}
-            letterSpacing={0}
-            drawDuration={2.2}
-            fillDelay={0.2}
-            stagger={0.04}
-            ease="power2.out"
-            trigger="mount"
-            fillMode="wipe"
-            onComplete={dismiss}
-          />
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <div
+      ref={screenRef}
+      aria-hidden="true"
+      onClick={dismiss}
+      className="fixed inset-0 z-[9999] flex items-center justify-center bg-void"
+    >
+      <div className="size-44 opacity-0 md:size-56">
+        <Logo className="size-full overflow-visible" />
+      </div>
+    </div>
   );
 }

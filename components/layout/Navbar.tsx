@@ -2,7 +2,7 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
-import MonogramLogo from "@/components/ui/MonogramLogo";
+import Logo from "@/components/ui/Logo";
 import { NAV_LINKS } from "@/content/portfolio";
 
 const SECTION_IDS = [
@@ -126,16 +126,14 @@ export default function Navbar() {
           : "border-b border-bone/10 bg-void/85 backdrop-blur-md"
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3">
         {/* Logo */}
         <a
           href="#home"
           className="flex items-center gap-3 rounded-xs focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red"
           aria-label="Rithika Mandiv, home"
         >
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-bone font-bold text-void">
-            <MonogramLogo className="h-[26px] w-[26px]" />
-          </div>
+          <Logo className="size-12" />
           <span className="flex flex-col font-serif text-sm leading-tight font-semibold text-bone">
             <span>Rithika</span> <span>Mandiv</span>
           </span>

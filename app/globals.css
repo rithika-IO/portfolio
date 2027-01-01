@@ -52,3 +52,22 @@ body {
     cursor: url("/cursor.svg") 3 3, url("/cursor.png") 3 3, pointer;
   }
 }
+
+/* ── Covers the page on a first visit, until the splash screen takes over ── */
+
+html[data-splash] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  background: var(--void);
+  /* Goes away by itself if the scripts never arrive. */
+  animation: uncover 0.3s 5s forwards;
+}
+
+@keyframes uncover {
+  to {
+    visibility: hidden;
+    opacity: 0;
+  }
+}

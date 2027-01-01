@@ -31,6 +31,7 @@ export function useSplashVisibility() {
 
   const dismiss = useCallback(() => {
     sessionStorage.setItem(SESSION_KEY, "true");
+    delete document.documentElement.dataset.splash;
     setDismissed(true);
     window.dispatchEvent(new Event(DISMISSED_EVENT));
   }, []);
