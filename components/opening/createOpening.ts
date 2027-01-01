@@ -4,11 +4,13 @@ import { createQualityGuard } from "@/lib/dots/quality";
 import { createDotRenderer } from "@/lib/dots/renderer";
 import { PALETTE } from "@/lib/theme";
 import { buildCathedral } from "./cathedral";
+import { buildInstrument } from "./instrument";
 import { drawLetters, drawWall, measureHeadline, type Headline } from "./headline";
 import { PORTRAIT, type PortraitDots } from "./portraitDots";
 import {
   ATOM_SHADER,
   CATHEDRAL_SHADER,
+  INSTRUMENT_SHADER,
   PORTRAIT_SHADER,
 } from "./shaders";
 
@@ -21,6 +23,8 @@ const DAMPING = 13;
 /** Seconds after the start: the atom becomes the portrait, then light spreads. */
 const SETTLE = [0.35, 2.3] as const;
 const LIGHT_UP = [1.75, 3.4] as const;
+/** Size of the atom compared with the machine around it. */
+const ATOM_SIZE = 1.75;
 const NOWHERE = [-999, -999] as const;
 
 type Pair = readonly [number, number];
@@ -32,7 +36,7 @@ export interface OpeningElements {
   about: HTMLElement;
   /** From back to front. The wall is black, with a hole where the "O" is. */
   canvas: Record<
-    "atom" | "wall" | "cathedral" | "letters" | "portrait",
+    "atom" | "instrument" | "wall" | "cathedral" | "letters" | "portrait",
     HTMLCanvasElement
   >;
 }
@@ -94,8 +98,12 @@ export function createOpening(
     vertexShader: ATOM_SHADER,
     attributes: { aCloud: sampleOrbital(startsOnPhone ? 24_000 : 42_000) },
   });
-  const renderers = [portrait, cathedral, atom];
-  if (!portrait || !cathedral || !atom) {
+  const instrument = createDotRenderer(canvas.instrument, {
+    vertexShader: INSTRUMENT_SHADER,
+    attributes: buildInstrument(startsOnPhone ? 0.4 : 1, !startsOnPhone),
+  });
+  const renderers = [portrait, cathedral, atom, instrument];
+  if (!portrait || !cathedral || !atom || !instrument) {
     for (const renderer of renderers) renderer?.dispose();
     return null;
   }
@@ -162,7 +170,7 @@ export function createOpening(
       flat.width = Math.round(width * pixelRatio);
       flat.height = Math.round(height * pixelRatio);
     }
-    for (const renderer of [portrait, cathedral, atom]) {
+    for (const renderer of [portrait, cathedral, atom, instrument]) {
       renderer.resize(width, height, layout.dotRatio);
     }
     drawnFlight = -1;
@@ -269,26 +277,41 @@ export function createOpening(
       );
     } else portrait.clear();
 
-    // The atom fits in the "O" at first, and fills the screen at the end.
+    // The atom fits in the "O" at first. At the end it fits in the machine.
     const growth = smooth(within(flight, [0.25, 1]));
     const aside = smooth(within(flight, [0.55, 1]));
-    const small = hole.width * 1.6;
+    const middle = [
+      centerX + (isPhone ? 0 : width * 0.25) * aside,
+      centerY + (isPhone ? height * 0.2 : height * 0.005) * aside,
+    ];
+    const first = hole.width * 0.84;
+    const last = isPhone
+      ? Math.min(width * 0.36, height * 0.19)
+      : Math.min(height * 0.37, width * 0.212);
+    const radius = first * (last / first) ** growth;
     const isFar = flight < 0.02;
     atom.draw(
       {
         ...shared,
-        uMiddle: [
-          centerX + (isPhone ? 0 : width * 0.24) * aside,
-          centerY + (isPhone ? height * 0.2 : 0) * aside,
-        ],
-        uScale: small * ((span * (isPhone ? 1.25 : 1.02)) / small) ** growth,
-        uAlpha:
-          (isFar ? 0.3 : 0.05) +
-          0.75 * growth -
-          (isPhone ? 0.4 * within(flight, [0.75, 1]) : 0),
+        uMiddle: middle,
+        uScale: radius * ATOM_SIZE,
+        uAlpha: (isFar ? 0.3 : 0.05) + (isPhone ? 0.34 : 0.42) * growth,
       },
       quality.share * (isFar ? 0.12 : 1),
     );
+    const builtUp = within(flight, [0.3, 0.8]);
+    if (builtUp > 0) {
+      instrument.draw(
+        {
+          ...shared,
+          uMiddle: middle,
+          uEye: eye,
+          uScale: radius,
+          uAlpha: smooth(builtUp),
+        },
+        1,
+      );
+    } else instrument.clear();
   };
 
   const tick = (now: number) => {

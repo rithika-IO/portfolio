@@ -49,6 +49,7 @@ export default function Opening({ hero, about }: OpeningProps) {
   const heroRef = useRef<HTMLDivElement>(null);
   const aboutRef = useRef<HTMLDivElement>(null);
   const atomRef = useRef<HTMLCanvasElement>(null);
+  const instrumentRef = useRef<HTMLCanvasElement>(null);
   const wallRef = useRef<HTMLCanvasElement>(null);
   const cathedralRef = useRef<HTMLCanvasElement>(null);
   const lettersRef = useRef<HTMLCanvasElement>(null);
@@ -62,12 +63,13 @@ export default function Opening({ hero, about }: OpeningProps) {
     const heroLayer = heroRef.current;
     const aboutLayer = aboutRef.current;
     const atom = atomRef.current;
+    const instrument = instrumentRef.current;
     const wall = wallRef.current;
     const cathedral = cathedralRef.current;
     const letters = lettersRef.current;
     const portrait = portraitRef.current;
     if (!track || !stage || !heroLayer || !aboutLayer) return;
-    if (!atom || !wall || !cathedral || !letters || !portrait) return;
+    if (!atom || !instrument || !wall || !cathedral || !letters || !portrait) return;
 
     const abort = new AbortController();
     const fail = () => {
@@ -86,7 +88,7 @@ export default function Opening({ hero, about }: OpeningProps) {
               stage,
               hero: heroLayer,
               about: aboutLayer,
-              canvas: { atom, wall, cathedral, letters, portrait },
+              canvas: { atom, instrument, wall, cathedral, letters, portrait },
             },
             dots,
             fail,
@@ -123,6 +125,7 @@ export default function Opening({ hero, about }: OpeningProps) {
         className="live:sticky live:top-0 live:h-svh live:overflow-hidden"
       >
         <canvas ref={atomRef} aria-hidden="true" className={CANVAS} />
+        <canvas ref={instrumentRef} aria-hidden="true" className={CANVAS} />
         <canvas ref={wallRef} aria-hidden="true" className={`${CANVAS} z-20`} />
         <canvas
           ref={cathedralRef}

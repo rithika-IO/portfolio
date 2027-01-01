@@ -24,7 +24,7 @@ export default function About() {
           {ABOUT.range}
         </p>
       </div>
-      <p className="absolute right-[max(1.5rem,5vw)] bottom-[5svh] hidden w-[min(36%,20rem)] text-sm leading-relaxed text-muted live:block max-md:live:left-6 max-md:live:w-auto">
+      <p className="absolute bottom-[5svh] left-[6vw] hidden w-[min(36%,20rem)] text-sm leading-relaxed text-muted live:block max-md:live:left-6 max-md:live:w-auto">
         {ABOUT.atom}
       </p>
     </section>
