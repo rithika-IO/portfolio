@@ -50,7 +50,6 @@ export default function Opening({ hero, about }: OpeningProps) {
   const aboutRef = useRef<HTMLDivElement>(null);
   const atomRef = useRef<HTMLCanvasElement>(null);
   const instrumentRef = useRef<HTMLCanvasElement>(null);
-  const wallRef = useRef<HTMLCanvasElement>(null);
   const cathedralRef = useRef<HTMLCanvasElement>(null);
   const lettersRef = useRef<HTMLCanvasElement>(null);
   const portraitRef = useRef<HTMLCanvasElement>(null);
@@ -63,12 +62,11 @@ export default function Opening({ hero, about }: OpeningProps) {
     const aboutLayer = aboutRef.current;
     const atom = atomRef.current;
     const instrument = instrumentRef.current;
-    const wall = wallRef.current;
     const cathedral = cathedralRef.current;
     const letters = lettersRef.current;
     const portrait = portraitRef.current;
     if (!track || !stage || !heroLayer || !aboutLayer) return;
-    if (!atom || !instrument || !wall || !cathedral || !letters || !portrait) return;
+    if (!atom || !instrument || !cathedral || !letters || !portrait) return;
 
     let engine: Engine | null = null;
     const abort = new AbortController();
@@ -88,7 +86,7 @@ export default function Opening({ hero, about }: OpeningProps) {
               stage,
               hero: heroLayer,
               about: aboutLayer,
-              canvas: { atom, instrument, wall, cathedral, letters, portrait },
+              canvas: { atom, instrument, cathedral, letters, portrait },
             },
             dots,
             fail,
@@ -125,7 +123,6 @@ export default function Opening({ hero, about }: OpeningProps) {
       >
         <canvas ref={atomRef} aria-hidden="true" className={CANVAS} />
         <canvas ref={instrumentRef} aria-hidden="true" className={CANVAS} />
-        <canvas ref={wallRef} aria-hidden="true" className={`${CANVAS} z-20`} />
         <canvas
           ref={cathedralRef}
           aria-hidden="true"

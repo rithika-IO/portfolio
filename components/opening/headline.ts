@@ -126,50 +126,36 @@ interface View {
   pixelRatio: number;
 }
 
-function prepare(
-  context: CanvasRenderingContext2D,
-  { scale, moveX, moveY, pixelRatio }: View,
-) {
-  context.setTransform(1, 0, 0, 1, 0, 0);
-  context.clearRect(0, 0, context.canvas.width, context.canvas.height);
-  return () =>
-    context.setTransform(
-      scale * pixelRatio,
-      0,
-      0,
-      scale * pixelRatio,
-      moveX * pixelRatio,
-      moveY * pixelRatio,
-    );
+interface LetterColors {
+  text: string;
+  hole: string;
+  holeOpacity: number;
 }
 
-/** A solid wall with a hole where the "O" is. Without a headline: no wall. */
-export function drawWall(
-  context: CanvasRenderingContext2D,
-  headline: Headline | null,
-  view: View,
-  color: string,
-) {
-  const zoom = prepare(context, view);
-  if (!headline) return;
-  context.fillStyle = color;
-  context.fillRect(0, 0, context.canvas.width, context.canvas.height);
-  zoom();
-  context.globalCompositeOperation = "destination-out";
-  context.fill(headline.hole.path);
-  context.globalCompositeOperation = "source-over";
-}
-
+/** Draws the letters with a closed "O". Without a headline: nothing. */
 export function drawLetters(
   context: CanvasRenderingContext2D,
   headline: Headline | null,
-  view: View,
-  color: string,
+  { scale, moveX, moveY, pixelRatio }: View,
+  colors: LetterColors,
 ) {
-  const zoom = prepare(context, view);
+  context.setTransform(1, 0, 0, 1, 0, 0);
+  context.clearRect(0, 0, context.canvas.width, context.canvas.height);
   if (!headline) return;
-  zoom();
-  context.fillStyle = color;
+
+  context.setTransform(
+    scale * pixelRatio,
+    0,
+    0,
+    scale * pixelRatio,
+    moveX * pixelRatio,
+    moveY * pixelRatio,
+  );
+  context.globalAlpha = colors.holeOpacity;
+  context.fillStyle = colors.hole;
+  context.fill(headline.hole.path);
+  context.globalAlpha = 1;
+  context.fillStyle = colors.text;
   for (const { font, text, x, baseline } of headline.lines) {
     context.font = font;
     context.fillText(text, x, baseline);

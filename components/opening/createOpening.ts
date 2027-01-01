@@ -5,7 +5,7 @@ import { createDotRenderer } from "@/lib/dots/renderer";
 import { PALETTE } from "@/lib/theme";
 import { buildCathedral } from "./cathedral";
 import { buildInstrument } from "./instrument";
-import { drawLetters, drawWall, measureHeadline, type Headline } from "./headline";
+import { drawLetters, measureHeadline, type Headline } from "./headline";
 import { PORTRAIT, type PortraitDots } from "./portraitDots";
 import {
   ATOM_SHADER,
@@ -18,6 +18,12 @@ import {
 const PHONE = 768;
 /** Share of the scroll spent flying. The rest holds About still for reading. */
 const FLIGHT_END = 0.82;
+/**
+ * Share of the flight in which About appears. The "O" fills more than half of
+ * the screen by then, and its edges are still visible at the end, so there is
+ * never an empty screen.
+ */
+const ARRIVAL = [0.86, 0.95] as const;
 /** Higher follows the scrollbar more tightly. */
 const DAMPING = 13;
 /** Seconds after the start: the atom becomes the portrait, then light spreads. */
@@ -34,9 +40,9 @@ export interface OpeningElements {
   stage: HTMLElement;
   hero: HTMLElement;
   about: HTMLElement;
-  /** From back to front. The wall is black, with a hole where the "O" is. */
+  /** From back to front. */
   canvas: Record<
-    "atom" | "instrument" | "wall" | "cathedral" | "letters" | "portrait",
+    "atom" | "instrument" | "cathedral" | "letters" | "portrait",
     HTMLCanvasElement
   >;
 }
@@ -74,10 +80,9 @@ export function createOpening(
   const shade = find("shade");
   const headlineBox = find("headline-group");
   const aboutContent = about.querySelector<HTMLElement>("[data-about-content]");
-  const wall = canvas.wall.getContext("2d");
   const letters = canvas.letters.getContext("2d");
   if (!photo || !shade || !headlineBox || !aboutContent) return null;
-  if (!wall || !letters) return null;
+  if (!letters) return null;
 
   const startsOnPhone = stage.clientWidth < PHONE;
   const portrait = createDotRenderer(canvas.portrait, {
@@ -109,6 +114,7 @@ export function createOpening(
   let layout: Layout;
   let progress = 0;
   let drawnFlight = -1;
+  let drawnArrival = -1;
   let lastLens = "";
   let mouse: Pair = NOWHERE;
   const eye = [0, 0];
@@ -130,7 +136,7 @@ export function createOpening(
     const height = stage.clientHeight;
     const isPhone = width < PHONE;
     const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-    const headline = measureHeadline(wall, headlineBox, { left, top });
+    const headline = measureHeadline(letters, headlineBox, { left, top });
 
     const ratio = PORTRAIT.width / PORTRAIT.height;
     const room = height - headline.bottom;
@@ -164,10 +170,8 @@ export function createOpening(
       headline,
       box,
     };
-    for (const flat of [canvas.wall, canvas.letters]) {
-      flat.width = Math.round(width * pixelRatio);
-      flat.height = Math.round(height * pixelRatio);
-    }
+    canvas.letters.width = Math.round(width * pixelRatio);
+    canvas.letters.height = Math.round(height * pixelRatio);
     for (const renderer of [portrait, cathedral, atom, instrument]) {
       renderer.resize(width, height, layout.dotRatio);
     }
@@ -189,13 +193,18 @@ export function createOpening(
     const moveX = centerX - hole.x * scale;
     const moveY = centerY - hole.y * scale;
 
-    // The wall and the letters only change while flying.
+    // The letters only change while flying.
     if (flight !== drawnFlight) {
       drawnFlight = flight;
       const view = { scale, moveX, moveY, pixelRatio };
-      drawWall(wall, flight < 1 ? headline : null, view, PALETTE.void);
       const isFlying = flight > 0 && flight < 1;
-      drawLetters(letters, isFlying ? headline : null, view, PALETTE.bone);
+      drawLetters(letters, isFlying ? headline : null, view, {
+        text: PALETTE.bone,
+        hole: PALETTE.void,
+        // Fades in, so the dots behind the "O" do not vanish at once. It opens
+        // again for About, when the cathedral is no longer drawn.
+        holeOpacity: flight < ARRIVAL[0] ? within(flight, [0, 0.12]) : 0,
+      });
 
       // The canvas takes over the headline, because it stays sharp up close.
       headlineBox.style.visibility = flight > 0 ? "hidden" : "";
@@ -206,11 +215,14 @@ export function createOpening(
           : "";
       hero.style.opacity = String(opacity);
       hero.style.visibility = opacity > 0 ? "" : "hidden";
+    }
 
-      const arrival = within(flight, [0.72, 1]);
+    const arrival = smooth(within(flight, ARRIVAL));
+    if (arrival !== drawnArrival) {
+      drawnArrival = arrival;
       about.style.opacity = String(arrival);
       about.style.visibility = arrival > 0 ? "visible" : "hidden";
-      aboutContent.style.transform = `scale(${0.85 + 0.15 * smooth(arrival)})`;
+      aboutContent.style.transform = `scale(${0.94 + 0.06 * arrival})`;
     }
 
     const shared = {
@@ -275,44 +287,40 @@ export function createOpening(
       );
     } else portrait.clear();
 
-    // The atom fits in the "O" at first. At the end it fits in the machine. The
-    // "O" is empty until the visitor scrolls.
-    const reveal = smooth(within(flight, [0.03, 0.22]));
-    const growth = smooth(within(flight, [0.25, 1]));
-    const aside = smooth(within(flight, [0.55, 1]));
-    const middle = [
-      centerX + (isPhone ? 0 : width * 0.25) * aside,
-      centerY + (isPhone ? height * 0.2 : height * 0.005) * aside,
-    ];
-    const first = hole.width * 0.84;
-    const last = isPhone
-      ? Math.min(width * 0.36, height * 0.19)
-      : Math.min(height * 0.37, width * 0.212);
-    const radius = first * (last / first) ** growth;
-    if (reveal > 0) {
+    // The atom and its machine arrive together with the text.
+    if (arrival > 0) {
+      const middle = [
+        width * (isPhone ? 0.5 : 0.75),
+        height * (isPhone ? 0.7 : 0.505),
+      ];
+      const radius =
+        (0.88 + 0.12 * arrival) *
+        (isPhone
+          ? Math.min(width * 0.36, height * 0.19)
+          : Math.min(height * 0.37, width * 0.212));
       atom.draw(
         {
           ...shared,
           uMiddle: middle,
           uScale: radius * ATOM_SIZE,
-          uAlpha: reveal * (0.05 + (isPhone ? 0.34 : 0.42) * growth),
+          uAlpha: (isPhone ? 0.39 : 0.47) * arrival,
         },
         quality.share,
       );
-    } else atom.clear();
-    const builtUp = within(flight, [0.3, 0.8]);
-    if (builtUp > 0) {
       instrument.draw(
         {
           ...shared,
           uMiddle: middle,
           uEye: eye,
           uScale: radius,
-          uAlpha: smooth(builtUp),
+          uAlpha: arrival,
         },
         1,
       );
-    } else instrument.clear();
+    } else {
+      atom.clear();
+      instrument.clear();
+    }
   };
 
   const tick = (now: number) => {
