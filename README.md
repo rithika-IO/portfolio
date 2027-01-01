@@ -31,6 +31,7 @@ Pages and sections are React Server Components by default. Client boundaries are
 - `components/ui/Reveal.tsx`: scroll-triggered fade-up wrapper with `prefers-reduced-motion` support
 - `components/ui/SplashScreen.tsx` (with `StrokeText.tsx` and `useSplashVisibility.ts`): once-per-session SVG stroke-draw splash screen
 - `components/opening/`: the animated opening. `createOpening.ts` runs it, `cathedral.ts` and `shaders.ts` describe what is drawn, and `Opening.tsx` provides the layers
+- `components/skills/`: the skills as energy levels. `EnergyLevels.tsx` holds the text and buttons, and `levelsCanvas.ts` draws the levels and the light behind them
 - `components/ui/TechText.tsx`: interactive HTML5 canvas particle and glyph-drag headline
 
 All structured portfolio copy, project entries, skills, education, certificates, and navigation links live in `content/portfolio.ts`.

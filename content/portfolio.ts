@@ -20,7 +20,7 @@ export interface Project {
   points: readonly string[];
   tags: readonly string[];
   github: string;
-  /** Skills this repository really contains. Drives the patch panel. */
+  /** Skills this repository really contains. Drives the beams in Skills. */
   uses: readonly SkillName[];
   scene?: SceneId;
 }
@@ -114,15 +114,16 @@ export const SOCIALS: readonly SocialLink[] = [
   },
 ] as const;
 
+/** From the highest energy level to the lowest, which carries the others. */
 export const SKILLS = [
-  { title: "Frontend", items: ["HTML", "CSS", "React", "Next.js", "Tailwind CSS", "Vite", "TanStack Query", "React Router", "GSAP", "Three.js", "shadcn/ui", "Leaflet"] },
-  { title: "Backend & Frameworks", items: ["Node.js", "Express", "PHP", ".NET", "ASP.NET Core", "Spring Boot", "Entity Framework Core", "Hibernate", "Prisma", "BullMQ", "FastAPI"] },
-  { title: "Data & Machine Learning", items: ["Pandas", "NumPy", "Scikit-learn", "FastF1", "Data Analysis", "Classification", "Regression", "Clustering", "Ensemble Methods", "Neural Networks", "MLOps", "Cloud ML"] },
   { title: "LLM Applications", items: ["Prompt Engineering", "RAG Systems", "LangChain", "LangGraph", "Pydantic", "Structured Output", "Tool Calling", "AI Agents", "OpenAI API", "NVIDIA NIM", "Gradio"] },
-  { title: "Programming Languages", items: ["Java", "Python", "JavaScript", "TypeScript", "C#", "Go", "C++"] },
-  { title: "Databases", items: ["PostgreSQL", "MySQL", "SQLite", "Redis"] },
-  { title: "Tools", items: ["Git", "GitHub", "VS Code", "IntelliJ IDEA", "Figma", "Maven", "Vercel", "Docker", "GitHub Actions", "ESLint", "Semgrep", "Railway", "Rider", "Ruff", "golangci-lint", "SonarQube Cloud", "CMake", "Jupyter Notebook"] },
+  { title: "Data & Machine Learning", items: ["Pandas", "NumPy", "Scikit-learn", "FastF1", "Data Analysis", "Classification", "Regression", "Clustering", "Ensemble Methods", "Neural Networks", "MLOps", "Cloud ML"] },
+  { title: "Backend & Frameworks", items: ["Node.js", "Express", "PHP", ".NET", "ASP.NET Core", "Spring Boot", "Entity Framework Core", "Hibernate", "Prisma", "BullMQ", "FastAPI"] },
+  { title: "Frontend", items: ["HTML", "CSS", "React", "Next.js", "Tailwind CSS", "Vite", "TanStack Query", "React Router", "GSAP", "Three.js", "shadcn/ui", "Leaflet"] },
   { title: "Testing", items: ["JUnit", "Mockito", "xUnit", "Testcontainers", "pytest", "Vitest", "GoogleTest"] },
+  { title: "Tools", items: ["Git", "GitHub", "VS Code", "IntelliJ IDEA", "Figma", "Maven", "Vercel", "Docker", "GitHub Actions", "ESLint", "Semgrep", "Railway", "Rider", "Ruff", "golangci-lint", "SonarQube Cloud", "CMake", "Jupyter Notebook"] },
+  { title: "Databases", items: ["PostgreSQL", "MySQL", "SQLite", "Redis"] },
+  { title: "Programming Languages", items: ["Java", "Python", "JavaScript", "TypeScript", "C#", "Go", "C++"] },
 ] as const satisfies readonly SkillCategory[];
 
 /** Every skill above, so a typo in a project's `uses` does not compile. */

@@ -52,14 +52,6 @@ body {
   }
 }
 
-/* ── Skills patch panel ── */
-
-@keyframes cable-draw {
-  from {
-    stroke-dashoffset: 1;
-  }
-}
-
 /* ── Static film grain overlay ── */
 
 .grain::after {
