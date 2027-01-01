@@ -50,26 +50,9 @@ interface SocialLink {
   external?: boolean;
 }
 
-type StickerShape = "tag" | "circle";
-
-interface HeroIntroSegment {
-  text: string;
-  highlight?: Accent;
-}
-
 interface HeroContent {
   headline: string;
-  intro: readonly [string, readonly HeroIntroSegment[]];
-}
-
-export interface StickerItem {
-  label: string;
-  color: Accent;
-  shape: StickerShape;
-  x: number;
-  y: number;
-  rotate: number;
-  mobile: boolean;
+  intro: readonly [who: string, what: string];
 }
 
 /** About is shown in parts, but reads as one text from top to bottom. */
@@ -78,32 +61,17 @@ interface AboutContent {
   range: string;
   quality: string;
   community: string;
+  /** Caption of the atom that About is shown inside of. */
+  atom: string;
 }
 
 export const HERO: HeroContent = {
   headline: "SOFTWARE ENGINEER",
   intro: [
     "I'm a Software Engineering undergraduate at Informatics Institute of Technology, affiliated with the University of Westminster, based in Colombo, Sri Lanka.",
-    [
-      { text: "I build " },
-      { text: "reliable backend systems", highlight: "cyan" },
-      { text: " and " },
-      { text: "AI and machine learning applications", highlight: "red" },
-      { text: ", with a focus on " },
-      { text: "clean architecture, testing and security", highlight: "brass" },
-      { text: "." },
-    ],
+    "I build reliable backend systems and AI and machine learning applications, with a focus on clean architecture, testing and security.",
   ],
-} as const;
-
-export const STICKERS: readonly StickerItem[] = [
-  { label: "Backend Systems", color: "cyan", shape: "circle", x: 5, y: 10, rotate: -8, mobile: true },
-  { label: "AI/ML", color: "brass", shape: "circle", x: 74, y: 10, rotate: 6, mobile: true },
-  { label: "Testing & CI", color: "violet", shape: "tag", x: 4, y: 74, rotate: -5, mobile: true },
-  { label: "REST APIs", color: "red", shape: "tag", x: 13, y: 44, rotate: 7, mobile: false },
-  { label: "Security", color: "violet", shape: "circle", x: 76, y: 40, rotate: -9, mobile: false },
-  { label: "Full-Stack Enterprise Apps", color: "cyan", shape: "tag", x: 62, y: 74, rotate: 4, mobile: false },
-] as const;
+};
 
 export const ABOUT: AboutContent = {
   focus:
@@ -114,6 +82,8 @@ export const ABOUT: AboutContent = {
     "I place a strong emphasis on software quality and testing, with over 650 automated tests written across my projects.",
   community:
     "I have volunteered on projects with the Rotaract Club of IIT and attended hackathons with IEEE.",
+  atom:
+    "A hydrogen atom in its 3d state. Each dot is a place the electron could be found if you looked.",
 };
 
 export const NAV_LINKS: readonly NavLink[] = [

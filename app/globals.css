@@ -18,6 +18,16 @@
   --font-script: var(--font-dancing-script);
 }
 
+/* The animated opening. Without it, the hero and About simply follow each other.
+   Keep the query the same as OPENING_QUERY in components/opening/Opening.tsx. */
+@custom-variant live {
+  @media (scripting: enabled) and (min-width: 300px) and (min-height: 480px) and (prefers-reduced-motion: no-preference) {
+    html:not([data-opening="still"]) & {
+      @slot;
+    }
+  }
+}
+
 html {
   scroll-behavior: smooth;
 }

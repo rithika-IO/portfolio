@@ -1,6 +1,6 @@
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import HeroFlight from "@/components/hero-flight/HeroFlight";
+import Opening from "@/components/opening/Opening";
 import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
 import Quality from "@/components/sections/Quality";
@@ -10,7 +10,6 @@ import Education from "@/components/sections/Education";
 import Achievements from "@/components/sections/Achievements";
 import Contact from "@/components/sections/Contact";
 import GitHistory from "@/components/git-history/GitHistory";
-import { HERO } from "@/content/portfolio";
 
 export default function Home() {
   return (
@@ -19,7 +18,7 @@ export default function Home() {
       <div className="grain fixed inset-0 -z-10 bg-panel" />
 
       <Navbar />
-      <HeroFlight hero={<Hero />} about={<About />} headline={HERO.headline} />
+      <Opening hero={<Hero />} about={<About />} />
       <Skills />
       <Projects />
       <Quality />

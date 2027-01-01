@@ -1,32 +1,32 @@
 import { ABOUT } from "@/content/portfolio";
 
 /**
- * The first half of About: one full screen, reached through the headline. It
- * has no id, because HeroFlight owns the #about anchor.
+ * One full screen inside the atom, reached through the headline. It has no id,
+ * because Opening owns the #about anchor.
  */
 export default function About() {
   return (
     <section
       aria-labelledby="about-title"
-      className="flex flex-col justify-center bg-void text-bone lg:min-h-svh"
+      className="relative px-6 py-20 text-bone live:flex live:h-full live:pt-[12svh] live:pb-0 live:md:items-center live:md:px-[6vw] live:md:pt-16"
     >
+      <h2 id="about-title" className="sr-only">
+        About
+      </h2>
       <div
-        data-flight-content=""
-        className="mx-auto w-full max-w-7xl px-6 py-20 lg:pt-28 lg:pb-12"
+        data-about-content=""
+        className="max-w-2xl origin-left live:md:w-[52%] live:md:max-w-4xl"
       >
-        <h2
-          id="about-title"
-          className="inline-block -rotate-2 rounded-lg bg-red px-4 py-1.5 font-display text-3xl tracking-wide text-void uppercase md:px-5 md:py-2 md:text-5xl"
-        >
-          About
-        </h2>
-        <p className="mt-8 font-serif text-[clamp(2rem,4.7vw,4.75rem)] leading-[1.08] font-semibold tracking-tight text-pretty lg:mt-10">
+        <p className="font-serif text-[clamp(1.7rem,3.3vw,3.5rem)] leading-[1.14] tracking-tight text-balance">
           {ABOUT.focus}
         </p>
-        <p className="mt-8 max-w-[38ch] text-lg leading-relaxed md:text-2xl lg:mt-10 lg:ml-auto">
+        <p className="mt-6 max-w-[44ch] text-base leading-relaxed text-bone/85 md:mt-8 md:text-xl">
           {ABOUT.range}
         </p>
       </div>
+      <p className="absolute right-[max(1.5rem,5vw)] bottom-[5svh] hidden w-[min(36%,20rem)] text-sm leading-relaxed text-muted live:block max-md:live:left-6 max-md:live:w-auto">
+        {ABOUT.atom}
+      </p>
     </section>
   );
 }

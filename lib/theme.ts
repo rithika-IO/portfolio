@@ -25,6 +25,7 @@ export type Accent = "cyan" | "red" | "brass" | "bone" | "violet";
 export const SCENE_COLORS = {
   ...PALETTE,
   ember: "#E8854A",
+  brassLit: "#F2AD4D",
   steel: "#27241F",
   rack: "#1C1916",
   gridLine: "#2A2115",

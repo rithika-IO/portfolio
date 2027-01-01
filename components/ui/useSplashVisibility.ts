@@ -3,6 +3,15 @@
 import { useSyncExternalStore, useCallback, useState } from "react";
 
 const SESSION_KEY = "hasVisitedPortfolio";
+const DISMISSED_EVENT = "splash-dismissed";
+
+/** Calls back once the splash screen is gone, or right away without one. */
+export function afterSplash(callback: () => void, signal: AbortSignal) {
+  if (sessionStorage.getItem(SESSION_KEY) !== null) callback();
+  else {
+    window.addEventListener(DISMISSED_EVENT, callback, { once: true, signal });
+  }
+}
 
 export function useSplashVisibility() {
   const [dismissed, setDismissed] = useState(false);
@@ -23,6 +32,7 @@ export function useSplashVisibility() {
   const dismiss = useCallback(() => {
     sessionStorage.setItem(SESSION_KEY, "true");
     setDismissed(true);
+    window.dispatchEvent(new Event(DISMISSED_EVENT));
   }, []);
 
   return { shouldShow: !hasVisited && !dismissed, dismiss } as const;
