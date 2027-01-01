@@ -54,7 +54,6 @@ export default function Opening({ hero, about }: OpeningProps) {
   const cathedralRef = useRef<HTMLCanvasElement>(null);
   const lettersRef = useRef<HTMLCanvasElement>(null);
   const portraitRef = useRef<HTMLCanvasElement>(null);
-  const engineRef = useRef<Engine>(null);
 
   useEffect(() => {
     if (!isLive) return;
@@ -71,6 +70,7 @@ export default function Opening({ hero, about }: OpeningProps) {
     if (!track || !stage || !heroLayer || !aboutLayer) return;
     if (!atom || !instrument || !wall || !cathedral || !letters || !portrait) return;
 
+    let engine: Engine | null = null;
     const abort = new AbortController();
     const fail = () => {
       if (abort.signal.aborted) return;
@@ -82,7 +82,7 @@ export default function Opening({ hero, about }: OpeningProps) {
       .then(([dots]) => {
         afterSplash(() => {
           if (abort.signal.aborted) return;
-          engineRef.current = createOpening(
+          engine = createOpening(
             {
               track,
               stage,
@@ -93,15 +93,14 @@ export default function Opening({ hero, about }: OpeningProps) {
             dots,
             fail,
           );
-          if (!engineRef.current) fail();
+          if (!engine) fail();
         }, abort.signal);
       })
       .catch(fail);
 
     return () => {
       abort.abort();
-      engineRef.current?.dispose();
-      engineRef.current = null;
+      engine?.dispose();
     };
   }, [isLive]);
 
@@ -147,14 +146,6 @@ export default function Opening({ hero, about }: OpeningProps) {
             aria-hidden="true"
             className={`${CANVAS} z-10`}
           />
-          {/* On phones it is invisible and covers the portrait: tap to scatter. */}
-          <button
-            type="button"
-            onClick={() => engineRef.current?.scatter()}
-            className="absolute bottom-[2.5svh] left-1/2 z-30 hidden min-h-11 -translate-x-1/2 border border-brass bg-void/85 px-4 text-sm font-medium text-bone transition-colors hover:bg-brass hover:text-void focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan live:block max-md:live:inset-x-0 max-md:live:top-[40svh] max-md:live:bottom-56 max-md:live:translate-x-0 max-md:live:opacity-0"
-          >
-            Scatter and look again
-          </button>
         </div>
         <div
           ref={aboutRef}

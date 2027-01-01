@@ -55,8 +55,6 @@ interface Layout {
 }
 
 export interface Opening {
-  /** Turns the portrait back into an atom, and forms it again. */
-  scatter: () => void;
   dispose: () => void;
 }
 
@@ -277,7 +275,9 @@ export function createOpening(
       );
     } else portrait.clear();
 
-    // The atom fits in the "O" at first. At the end it fits in the machine.
+    // The atom fits in the "O" at first. At the end it fits in the machine. The
+    // "O" is empty until the visitor scrolls.
+    const reveal = smooth(within(flight, [0.03, 0.22]));
     const growth = smooth(within(flight, [0.25, 1]));
     const aside = smooth(within(flight, [0.55, 1]));
     const middle = [
@@ -289,16 +289,17 @@ export function createOpening(
       ? Math.min(width * 0.36, height * 0.19)
       : Math.min(height * 0.37, width * 0.212);
     const radius = first * (last / first) ** growth;
-    const isFar = flight < 0.02;
-    atom.draw(
-      {
-        ...shared,
-        uMiddle: middle,
-        uScale: radius * ATOM_SIZE,
-        uAlpha: (isFar ? 0.3 : 0.05) + (isPhone ? 0.34 : 0.42) * growth,
-      },
-      quality.share * (isFar ? 0.12 : 1),
-    );
+    if (reveal > 0) {
+      atom.draw(
+        {
+          ...shared,
+          uMiddle: middle,
+          uScale: radius * ATOM_SIZE,
+          uAlpha: reveal * (0.05 + (isPhone ? 0.34 : 0.42) * growth),
+        },
+        quality.share,
+      );
+    } else atom.clear();
     const builtUp = within(flight, [0.3, 0.8]);
     if (builtUp > 0) {
       instrument.draw(
@@ -337,11 +338,6 @@ export function createOpening(
     lastFrame = performance.now();
     rafId = requestAnimationFrame(tick);
   };
-  const scatter = () => {
-    bornAt = performance.now();
-    wake();
-  };
-
   const abort = new AbortController();
   const { signal } = abort;
   const look = ({ clientX, clientY }: PointerEvent) => {
@@ -377,10 +373,11 @@ export function createOpening(
   measure();
   progress = readProgress();
   observer.observe(stage);
-  scatter();
+  // The atom becomes the portrait once, when the page loads.
+  bornAt = performance.now();
+  wake();
 
   return {
-    scatter,
     dispose() {
       abort.abort();
       observer.disconnect();
