@@ -9,15 +9,15 @@ import { COLORS, useKit } from "./kit";
 const SIDE = RESULT_COUNTS.length;
 const PITCH = HISTORY.size / SIDE;
 const HIGHEST = Math.max(...RESULT_COUNTS.flat());
-/** Where the colours pass coral on their way from dark to yellow. */
+/** Where the colours pass red on their way from dark to brass. */
 const MIDDLE_SHARE = 0.55;
 /** Part of the time a single bar needs. The rest is the wave across the field. */
 const BAR_SHARE = 0.35;
 
 function createBars() {
-  const low = new THREE.Color("#3B1A1C");
-  const middle = new THREE.Color(COLORS.coral);
-  const high = new THREE.Color(COLORS.yellow);
+  const low = new THREE.Color(COLORS.resultLow);
+  const middle = new THREE.Color(COLORS.red);
+  const high = new THREE.Color(COLORS.brass);
 
   return RESULT_COUNTS.flatMap((row, finish) =>
     row.flatMap((count, start) => {

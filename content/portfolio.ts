@@ -1,3 +1,5 @@
+import type { Accent } from "@/lib/theme";
+
 interface NavLink {
   href: string;
   label: string;
@@ -18,7 +20,7 @@ export interface Project {
   points: readonly string[];
   tags: readonly string[];
   github: string;
-  /** Skills this repository really contains. Drives the patch panel. */
+  /** Skills this repository really contains. Drives the beams in Skills. */
   uses: readonly SkillName[];
   scene?: SceneId;
 }
@@ -36,7 +38,7 @@ interface Achievement {
   /** When it was completed. */
   date?: string;
   /** Colour of its branch in the Git history. */
-  color: StickerColor;
+  color: Accent;
   status: string;
   desc: string;
 }
@@ -48,27 +50,9 @@ interface SocialLink {
   external?: boolean;
 }
 
-export type StickerColor = "teal" | "pink" | "yellow" | "orange" | "green";
-type StickerShape = "tag" | "circle";
-
-interface HeroIntroSegment {
-  text: string;
-  highlight?: StickerColor;
-}
-
 interface HeroContent {
   headline: string;
-  intro: readonly [string, readonly HeroIntroSegment[]];
-}
-
-export interface StickerItem {
-  label: string;
-  color: StickerColor;
-  shape: StickerShape;
-  x: number;
-  y: number;
-  rotate: number;
-  mobile: boolean;
+  intro: readonly [who: string, what: string];
 }
 
 /** About is shown in parts, but reads as one text from top to bottom. */
@@ -77,32 +61,17 @@ interface AboutContent {
   range: string;
   quality: string;
   community: string;
+  /** Caption of the atom that About is shown inside of. */
+  atom: string;
 }
 
 export const HERO: HeroContent = {
   headline: "SOFTWARE ENGINEER",
   intro: [
     "I'm a Software Engineering undergraduate at Informatics Institute of Technology, affiliated with the University of Westminster, based in Colombo, Sri Lanka.",
-    [
-      { text: "I build " },
-      { text: "reliable backend systems", highlight: "teal" },
-      { text: " and " },
-      { text: "AI and machine learning applications", highlight: "pink" },
-      { text: ", with a focus on " },
-      { text: "clean architecture, testing and security", highlight: "yellow" },
-      { text: "." },
-    ],
+    "I build reliable backend systems and AI and machine learning applications, with a focus on clean architecture, testing and security.",
   ],
-} as const;
-
-export const STICKERS: readonly StickerItem[] = [
-  { label: "Backend Systems", color: "teal", shape: "circle", x: 5, y: 10, rotate: -8, mobile: true },
-  { label: "AI/ML", color: "yellow", shape: "circle", x: 74, y: 10, rotate: 6, mobile: true },
-  { label: "Testing & CI", color: "orange", shape: "tag", x: 4, y: 74, rotate: -5, mobile: true },
-  { label: "REST APIs", color: "pink", shape: "tag", x: 13, y: 44, rotate: 7, mobile: false },
-  { label: "Security", color: "green", shape: "circle", x: 76, y: 40, rotate: -9, mobile: false },
-  { label: "Full-Stack Enterprise Apps", color: "teal", shape: "tag", x: 62, y: 74, rotate: 4, mobile: false },
-] as const;
+};
 
 export const ABOUT: AboutContent = {
   focus:
@@ -113,12 +82,14 @@ export const ABOUT: AboutContent = {
     "I place a strong emphasis on software quality and testing, with over 650 automated tests written across my projects.",
   community:
     "I have volunteered on projects with the Rotaract Club of IIT and attended hackathons with IEEE.",
+  atom:
+    "A hydrogen atom in its 3d state. Each dot is a place the electron could be found if you looked.",
 };
 
 export const NAV_LINKS: readonly NavLink[] = [
   { href: "#about", label: "About" },
-  { href: "#projects", label: "Projects" },
   { href: "#skills", label: "Skills" },
+  { href: "#projects", label: "Projects" },
   { href: "#education", label: "Education" },
   { href: "#achievements", label: "Certificates" },
   { href: "#contact", label: "Contact" },
@@ -143,15 +114,16 @@ export const SOCIALS: readonly SocialLink[] = [
   },
 ] as const;
 
+/** Shown from top to bottom in this order. */
 export const SKILLS = [
-  { title: "Frontend", items: ["HTML", "CSS", "React", "Next.js", "Tailwind CSS", "Vite", "TanStack Query", "React Router", "GSAP", "Three.js", "shadcn/ui", "Leaflet"] },
+  { title: "Programming Languages", items: ["Java", "Python", "JavaScript", "TypeScript", "C#", "Go", "C++"] },
   { title: "Backend & Frameworks", items: ["Node.js", "Express", "PHP", ".NET", "ASP.NET Core", "Spring Boot", "Entity Framework Core", "Hibernate", "Prisma", "BullMQ", "FastAPI"] },
+  { title: "Frontend", items: ["HTML", "CSS", "React", "Next.js", "Tailwind CSS", "Vite", "TanStack Query", "React Router", "GSAP", "Three.js", "shadcn/ui", "Leaflet"] },
   { title: "Data & Machine Learning", items: ["Pandas", "NumPy", "Scikit-learn", "FastF1", "Data Analysis", "Classification", "Regression", "Clustering", "Ensemble Methods", "Neural Networks", "MLOps", "Cloud ML"] },
   { title: "LLM Applications", items: ["Prompt Engineering", "RAG Systems", "LangChain", "LangGraph", "Pydantic", "Structured Output", "Tool Calling", "AI Agents", "OpenAI API", "NVIDIA NIM", "Gradio"] },
-  { title: "Programming Languages", items: ["Java", "Python", "JavaScript", "TypeScript", "C#", "Go", "C++"] },
-  { title: "Databases", items: ["PostgreSQL", "MySQL", "SQLite", "Redis"] },
-  { title: "Tools", items: ["Git", "GitHub", "VS Code", "IntelliJ IDEA", "Figma", "Maven", "Vercel", "Docker", "GitHub Actions", "ESLint", "Semgrep", "Railway", "Rider", "Ruff", "golangci-lint", "SonarQube Cloud", "CMake", "Jupyter Notebook"] },
+  { title: "Databases", items: ["PostgreSQL", "MySQL", "MariaDB", "SQLite", "MongoDB", "Redis"] },
   { title: "Testing", items: ["JUnit", "Mockito", "xUnit", "Testcontainers", "pytest", "Vitest", "GoogleTest"] },
+  { title: "Tools", items: ["Git", "GitHub", "VS Code", "IntelliJ IDEA", "Figma", "Maven", "Vercel", "Docker", "GitHub Actions", "ESLint", "Semgrep", "Railway", "Rider", "Ruff", "golangci-lint", "SonarQube Cloud", "CMake", "Jupyter Notebook"] },
 ] as const satisfies readonly SkillCategory[];
 
 /** Every skill above, so a typo in a project's `uses` does not compile. */
@@ -305,18 +277,22 @@ export const PROJECTS: readonly Project[] = [
   {
     title: "Portfolio Website",
     year: "2026",
-    desc: "This portfolio: a single-page Next.js site with a full-screen hero, an interactive canvas headline, a black-and-white cutout portrait with skill stickers, and list-based sections built from reusable server components.",
+    desc: "This site: a journey from one particle to a galaxy. A hydrogen atom turns into my portrait, five projects run as live 3D machines, and every automated test I have written is a light around a star.",
     points: [
-      "Built with the Next.js App Router and TypeScript, using server components by default and client components only for the navbar, splash screen and animations.",
-      "Created a token-based theme with Tailwind CSS 4 (@theme), defining colours and fonts once and reusing them across the site.",
-      "Built reusable Section and Row layout components, so every content section shares one consistent structure.",
-      "Kept all content in one typed data file, separating what the site says from how it is laid out.",
+      "Wrote a small WebGL engine that draws up to hundreds of thousands of dots, so the hero, the tests and the galaxy work without a 3D library.",
+      "Built five project scenes in Three.js that visitors can use, including axon's trained network, which reads digits they draw in the browser.",
+      "Used real physics: the atom is sampled from the wave function of hydrogen, and the lights around the star follow Kepler's third law.",
+      "Made every section readable without WebGL or animation, and lowered the drawing quality by itself on devices that cannot keep up.",
     ],
-    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
+    tags: ["Next.js", "TypeScript", "WebGL", "Three.js", "GSAP", "Tailwind CSS"],
     github: "https://github.com/rithika-IO/portfolio",
     uses: ["React", "Next.js", "Tailwind CSS", "GSAP", "Three.js", "TypeScript", "Vercel", "ESLint", "Git", "GitHub"],
   },
 ] as const;
+
+/** Opens the history, as if someone found it much later. */
+export const RECORD =
+  "Record of an early engineer. Found in Colombo, Earth. 21st century.";
 
 export const EDUCATION: readonly EducationItem[] = [
   {
@@ -344,7 +320,7 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
     title: "Professional Certificate in Web Development",
     place: "Informatics Institute of Technology (IIT)",
     date: "Oct 2025",
-    color: "green",
+    color: "violet",
     status: "Distinction",
     desc: "Achieved Distinction while learning core web development concepts including HTML, CSS, and JavaScript.",
   },
@@ -352,7 +328,7 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
     title: "Professional Certificate in Python Programming",
     place: "Informatics Institute of Technology (IIT)",
     date: "Nov 2025",
-    color: "yellow",
+    color: "brass",
     status: "Completed",
     desc: "Gained a strong foundation in Python including logic building, functions, and problem-solving.",
   },
@@ -360,7 +336,7 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
     title: "Professional Certificate in Machine Learning",
     place: "Informatics Institute of Technology (IIT)",
     date: "Sep 2026",
-    color: "teal",
+    color: "cyan",
     status: "Completed",
     desc: "Gained a strong foundation in machine learning including regression, classification, clustering, neural networks, and MLOps fundamentals.",
   },
@@ -368,7 +344,7 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
     title: "Building LLM Applications With Prompt Engineering",
     place: "NVIDIA Deep Learning Institute",
     date: "Dec 2026",
-    color: "pink",
+    color: "red",
     status: "Completed",
     desc: "A hands-on course in Jupyter notebooks on prompt design, LangChain chains, chat messages, structured output with Pydantic, and tools and agents.",
   },

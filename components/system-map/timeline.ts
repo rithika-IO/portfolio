@@ -16,3 +16,8 @@ export function overshoot(t: number) {
   const u = t - 1;
   return 1 + (strength + 1) * u * u * u + strength * u * u;
 }
+
+/** 1 halfway through, and 0 at both ends. */
+export function pulse(t: number) {
+  return Math.sin(Math.min(Math.max(t, 0), 1) * Math.PI);
+}

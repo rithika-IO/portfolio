@@ -2,14 +2,14 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
-import MonogramLogo from "@/components/ui/MonogramLogo";
+import Logo from "@/components/ui/Logo";
 import { NAV_LINKS } from "@/content/portfolio";
 
 const SECTION_IDS = [
   "home",
   "about",
-  "projects",
   "skills",
+  "projects",
   "education",
   "achievements",
   "contact",
@@ -93,12 +93,12 @@ export default function Navbar() {
     const isActive = activeSection === section;
     const isContact = href === "#contact";
 
-    return `rounded-xs font-display text-base tracking-wider uppercase transition focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-coral ${
+    return `rounded-xs font-display text-base tracking-wider uppercase transition focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red ${
       isActive
-        ? "text-coral underline decoration-coral underline-offset-4"
+        ? "text-red underline decoration-red underline-offset-4"
         : isContact
-          ? "text-coral"
-          : "text-cream/70 hover:text-coral"
+          ? "text-red"
+          : "text-bone/70 hover:text-red"
     }`;
   };
 
@@ -107,14 +107,14 @@ export default function Navbar() {
     const isActive = activeSection === section;
     const isContact = href === "#contact";
 
-    return `w-fit rounded-xs font-display text-2xl tracking-wider uppercase transition focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-coral ${
+    return `w-fit rounded-xs font-display text-2xl tracking-wider uppercase transition focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red ${
       isContact
         ? isActive
-          ? "text-coral underline decoration-coral underline-offset-4"
-          : "text-coral"
+          ? "text-red underline decoration-red underline-offset-4"
+          : "text-red"
         : isActive
-          ? "text-coral"
-          : "text-cream/80 hover:text-coral"
+          ? "text-red"
+          : "text-bone/80 hover:text-red"
     }`;
   };
 
@@ -123,20 +123,18 @@ export default function Navbar() {
       className={`fixed top-0 left-0 z-50 w-full transition-colors duration-200 ${
         isOverHero
           ? "border-b border-transparent bg-transparent"
-          : "border-b border-cream/10 bg-ink/85 backdrop-blur-md"
+          : "border-b border-bone/10 bg-void/85 backdrop-blur-md"
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3">
         {/* Logo */}
         <a
           href="#home"
-          className="flex items-center gap-3 rounded-xs focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-coral"
+          className="flex items-center gap-3 rounded-xs focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red"
           aria-label="Rithika Mandiv, home"
         >
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-cream font-bold text-ink">
-            <MonogramLogo className="h-[26px] w-[26px]" />
-          </div>
-          <span className="flex flex-col font-serif text-sm leading-tight font-semibold text-cream">
+          <Logo className="size-12" />
+          <span className="flex flex-col font-serif text-sm leading-tight font-semibold text-bone">
             <span>Rithika</span> <span>Mandiv</span>
           </span>
         </a>
@@ -161,7 +159,7 @@ export default function Navbar() {
           aria-label="Toggle navigation menu"
           aria-expanded={isMenuOpen}
           aria-controls={MOBILE_MENU_ID}
-          className="flex h-10 w-11 items-center justify-center rounded-lg border border-cream/15 text-cream transition hover:border-cream/35 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-coral lg:hidden"
+          className="flex h-10 w-11 items-center justify-center rounded-lg border border-bone/15 text-bone transition hover:border-bone/35 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red lg:hidden"
         >
           <AnimatePresence mode="wait" initial={false}>
             <motion.span
@@ -188,7 +186,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className="border-t border-cream/10 bg-ink/95 px-6 py-5 backdrop-blur-md lg:hidden"
+            className="border-t border-bone/10 bg-void/95 px-6 py-5 backdrop-blur-md lg:hidden"
           >
             <div className="flex flex-col gap-4">
               {NAV_LINKS.map((link, i) => (

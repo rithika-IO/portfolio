@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type PointerEvent } from "react";
+import { PALETTE } from "@/lib/theme";
 import { axonDemo } from "./axonDemo";
 import {
   loadNetwork,
@@ -16,7 +17,7 @@ import { showRunning } from "./showRunning";
 const PAD = 168;
 const PEN = 15;
 const BUTTON =
-  "rounded-lg px-3 py-1.5 font-display text-base tracking-wide transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream";
+  "rounded-lg px-3 py-1.5 font-display text-base tracking-wide transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bone";
 
 function percent(chance: number) {
   // Rounding to 100% would claim that the network is never wrong.
@@ -67,7 +68,7 @@ export default function AxonControls() {
     const from = lastPoint.current ?? point;
     pen.lineCap = "round";
     pen.lineWidth = PEN;
-    pen.strokeStyle = "#ECE7E0";
+    pen.strokeStyle = PALETTE.bone;
     pen.beginPath();
     pen.moveTo(from.x, from.y);
     pen.lineTo(point.x, point.y);
@@ -127,8 +128,9 @@ export default function AxonControls() {
       if (pen) {
         clear();
         const cell = PAD / SIDE;
+        pen.fillStyle = PALETTE.bone;
         image.forEach((value, index) => {
-          pen.fillStyle = `rgb(236 231 224 / ${value})`;
+          pen.globalAlpha = value;
           pen.fillRect(
             (index % SIDE) * cell,
             Math.floor(index / SIDE) * cell,
@@ -136,6 +138,7 @@ export default function AxonControls() {
             cell,
           );
         });
+        pen.globalAlpha = 1;
       }
       const prediction = predict(network, image);
       axonDemo.publish(prediction);
@@ -146,7 +149,7 @@ export default function AxonControls() {
   };
 
   return (
-    <div className="mt-6 flex gap-5 border-t border-dashed border-cream/25 pt-5">
+    <div className="mt-6 flex gap-5 border-t border-dashed border-bone/25 pt-5">
       <canvas
         ref={padRef}
         width={PAD}
@@ -158,12 +161,12 @@ export default function AxonControls() {
         onPointerMove={handleMove}
         onPointerUp={handleUp}
         onPointerCancel={handleUp}
-        className="size-36 shrink-0 touch-none rounded-lg border border-cream/40 bg-charcoal select-none"
+        className="size-36 shrink-0 touch-none rounded-lg border border-bone/40 bg-panel select-none"
       />
       <div className="min-w-0">
         <p
           aria-live="polite"
-          className="min-h-[5.5rem] text-sm leading-relaxed text-cream/80"
+          className="min-h-[5.5rem] text-sm leading-relaxed text-bone/80"
         >
           {status}
         </p>
@@ -171,14 +174,14 @@ export default function AxonControls() {
           <button
             type="button"
             onClick={showTestDigit}
-            className={`${BUTTON} bg-coral text-ink`}
+            className={`${BUTTON} bg-red text-void`}
           >
             Show a test digit
           </button>
           <button
             type="button"
             onClick={clear}
-            className={`${BUTTON} bg-cream/15 text-cream`}
+            className={`${BUTTON} bg-bone/15 text-bone`}
           >
             Clear
           </button>

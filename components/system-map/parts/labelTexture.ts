@@ -47,7 +47,7 @@ export function createLabelTexture(
 
   // Resizing a canvas resets its state, so the font is set again.
   context.font = font;
-  context.fillStyle = COLORS.cream;
+  context.fillStyle = COLORS.bone;
   context.textAlign = align;
   context.textBaseline = "middle";
   const x = align === "left" ? PADDING_PX : canvas.width / 2;

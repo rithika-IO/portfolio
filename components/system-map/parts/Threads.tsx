@@ -135,8 +135,8 @@ export default function Threads({
       uShown: { value: 0 },
       uForward: { value: 0 },
       uBackward: { value: 0 },
-      uSignal: { value: new THREE.Color(COLORS.teal) },
-      uLearning: { value: new THREE.Color(COLORS.coral) },
+      uSignal: { value: new THREE.Color(COLORS.cyan) },
+      uLearning: { value: new THREE.Color(COLORS.red) },
     }),
     [],
   );

@@ -116,7 +116,7 @@ export default function CursorLabel() {
     <div
       ref={labelRef}
       aria-hidden="true"
-      className={`pointer-events-none fixed top-0 left-0 z-60 rounded-md border border-ink bg-cream px-2.5 py-1 text-xs font-medium whitespace-nowrap text-ink transition-opacity duration-150 select-none ${
+      className={`pointer-events-none fixed top-0 left-0 z-60 rounded-md border border-void bg-bone px-2.5 py-1 text-xs font-medium whitespace-nowrap text-void transition-opacity duration-150 select-none ${
         isVisible ? "opacity-100" : "opacity-0"
       }`}
     >

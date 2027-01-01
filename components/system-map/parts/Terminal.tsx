@@ -1,7 +1,11 @@
 import { useFrame } from "@react-three/fiber";
 import { useRef, type RefObject } from "react";
 import type { Group, Mesh } from "three";
-import { SERVICES, TERMINAL } from "../scenes/stackrunLayout";
+import {
+  SERVICES,
+  TERMINAL,
+  TERMINAL_LEAN,
+} from "../scenes/stackrunLayout";
 import {
   VISIBLE_ROWS,
   type StackSimulation,
@@ -9,8 +13,6 @@ import {
 import { overshoot, within } from "../timeline";
 import { useKit } from "./kit";
 
-/** Leans back, so the rows are easy to read from above. */
-const LEAN = -0.75;
 const PADDING = 0.5;
 const PREFIX_WIDTH = 1.1;
 const ROW_HEIGHT = (TERMINAL.height - PADDING * 2) / VISIBLE_ROWS;
@@ -20,7 +22,7 @@ interface TerminalProps {
   simulation: StackSimulation;
 }
 
-/** The merged output: a coloured prefix per service, stackrun in coral. */
+/** The merged output: a coloured prefix per service, stackrun in red. */
 export default function Terminal({ progress, simulation }: TerminalProps) {
   const groupRef = useRef<Group>(null);
   const rowsRef = useRef<Group>(null);
@@ -41,8 +43,8 @@ export default function Terminal({ progress, simulation }: TerminalProps) {
       const [prefix, text] = row.children as Mesh[];
       const { service, length } = entry;
       prefix.material =
-        service === -1 ? material.coral : material[SERVICES[service].color];
-      text.material = service === -1 ? material.coral : material.cream;
+        service === -1 ? material.red : material[SERVICES[service].color];
+      text.material = service === -1 ? material.red : material.bone;
       const room = TERMINAL.width - PADDING * 2 - PREFIX_WIDTH - 0.3;
       text.scale.x = room * length;
       text.position.x = PREFIX_WIDTH + 0.3 + (room * length) / 2;
@@ -54,7 +56,7 @@ export default function Terminal({ progress, simulation }: TerminalProps) {
       ref={groupRef}
       visible={false}
       position={[TERMINAL.x, 0, TERMINAL.z]}
-      rotation-x={LEAN}
+      rotation-x={TERMINAL_LEAN}
     >
       <group scale={[TERMINAL.width, TERMINAL.height, 0.25]}>
         <mesh geometry={geometry.box} material={material.steel} />
@@ -75,13 +77,13 @@ export default function Terminal({ progress, simulation }: TerminalProps) {
           <group key={index} visible={false} position-y={-index * ROW_HEIGHT}>
             <mesh
               geometry={geometry.box}
-              material={material.cream}
+              material={material.bone}
               position-x={PREFIX_WIDTH / 2}
               scale={[PREFIX_WIDTH, 0.2, 0.04]}
             />
             <mesh
               geometry={geometry.box}
-              material={material.cream}
+              material={material.bone}
               scale={[1, 0.13, 0.04]}
             />
           </group>

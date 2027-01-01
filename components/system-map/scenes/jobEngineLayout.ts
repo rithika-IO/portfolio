@@ -30,24 +30,24 @@ const TABLE_X = (TABLE.left + TABLE.right) / 2;
 const TABLE_WIDTH = TABLE.right - TABLE.left;
 
 export const BLOCKS: readonly Timed<BlockProps>[] = [
-  { range: [0.04, 0.1], position: [API.x, API.z], size: [2, 1.4, 2], color: "teal" },
+  { range: [0.04, 0.1], position: [API.x, API.z], size: [2, 1.4, 2], color: "cyan" },
   { range: [0.18, 0.24], position: [TABLE_X, TABLE.z], size: [TABLE_WIDTH, PLATE, 2.4], color: "steel" },
   { range: [0.6, 0.66], position: [TABLE_X, DONE.z], size: [TABLE_WIDTH, PLATE, 2], color: "steel" },
 ];
 
 export const LABELS: readonly Timed<LabelProps>[] = [
-  { range: [0.07, 0.1], text: "API", position: [API.x, 7.95] },
-  { range: [0.21, 0.24], text: "POSTGRESQL QUEUE", position: [-0.9, 4.1], align: "left" },
+  { range: [0.07, 0.1], text: "API", position: [API.x, 8.7] },
+  { range: [0.21, 0.24], text: "POSTGRESQL QUEUE", position: [-0.9, 4.35], align: "left" },
   ...WORKERS.map(
     ({ x, z, range }, index): Timed<LabelProps> => ({
       range: [range[1] - 0.03, range[1]],
       text: `WORKER ${index + 1}`,
-      position: [x + 0.25, z + 1.6],
+      position: [x + 0.4, z + 2.35],
       align: "left",
       size: 0.6,
     }),
   ),
-  { range: [0.63, 0.66], text: "SUCCEEDED", position: [7.3, DONE.z], align: "left", size: 0.65 },
+  { range: [0.63, 0.66], text: "SUCCEEDED", position: [8.45, DONE.z + 0.1], align: "left", size: 0.65 },
 ];
 
 export const PIPES: readonly Timed<PipeProps>[] = [

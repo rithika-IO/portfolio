@@ -7,34 +7,34 @@ import type { Range } from "../timeline";
 type Timed<Props> = Omit<Props, "progress">;
 
 /** Height of the worker plate, and of the pipes above their surface. */
-const PLATE = 0.16;
+export const PLATE = 0.16;
 const LIFT = 0.02;
 
 /** Negative progress is the journey here from the previous bay. */
 export const LIGHTS_ON: Range = [-0.6, -0.1];
 
 export const BLOCKS: readonly Timed<BlockProps>[] = [
-  { range: [0.14, 0.19], position: [-3.2, 5], size: [2.2, 1.8, 2.2], color: "teal" },
-  { range: [0.25, 0.3], position: [3.4, 5], size: [2.6, 1.3, 1.6], color: "yellow" },
+  { range: [0.14, 0.19], position: [-3.2, 5], size: [2.2, 1.8, 2.2], color: "cyan" },
+  { range: [0.25, 0.3], position: [3.4, 5], size: [2.6, 1.3, 1.6], color: "brass" },
   // Analysis worker plate with the two analysers on it.
   { range: [0.35, 0.4], position: [2.5, 0], size: [7, PLATE, 4.4], color: "steel" },
-  { range: [0.4, 0.47], position: [0.8, -0.5], size: [1.9, 1.5, 1.7], color: "pink", base: PLATE },
-  { range: [0.46, 0.53], position: [4.2, -0.5], size: [1.9, 1.5, 1.7], color: "orange", base: PLATE },
-  { range: [0.62, 0.69], position: [2.5, -5.6], size: [2.8, 1.6, 2], color: "green" },
-  { range: [0.75, 0.81], position: [2.5, -10.5], size: [2.4, 2, 2.4], color: "teal", shape: "cylinder" },
+  { range: [0.4, 0.47], position: [0.8, -0.5], size: [1.9, 1.5, 1.7], color: "violet", base: PLATE },
+  { range: [0.46, 0.53], position: [4.2, -0.5], size: [1.9, 1.5, 1.7], color: "ember", base: PLATE },
+  { range: [0.62, 0.69], position: [2.5, -5.6], size: [2.8, 1.6, 2], color: "bone" },
+  { range: [0.75, 0.81], position: [2.5, -10.5], size: [2.4, 2, 2.4], color: "cyan", shape: "cylinder" },
   // Smaller and off the main line: AI only explains findings already stored.
-  { range: [0.87, 0.91], position: [-2.6, -10.5], size: [1.4, 1, 1.4], color: "coral" },
+  { range: [0.87, 0.91], position: [-2.6, -10.5], size: [1.4, 1, 1.4], color: "red" },
 ];
 
 export const LABELS: readonly Timed<LabelProps>[] = [
-  { range: [0.16, 0.19], text: "REPOSITORY", position: [-3.2, 6.65] },
-  { range: [0.27, 0.3], text: "BULLMQ QUEUE", position: [3.4, 6.35] },
-  { range: [0.37, 0.4], text: "ANALYSIS WORKER", position: [-1, 2.7], align: "left", size: 0.65 },
-  { range: [0.44, 0.47], text: "ESLINT", position: [0.8, 0.9], base: PLATE },
-  { range: [0.5, 0.53], text: "SEMGREP", position: [4.2, 0.9], base: PLATE },
-  { range: [0.66, 0.69], text: "NORMALIZED\nFINDINGS", position: [4.8, -5.6], align: "left" },
-  { range: [0.78, 0.81], text: "POSTGRESQL", position: [4.2, -10.5], align: "left" },
-  { range: [0.89, 0.91], text: "AI EXPLANATION", position: [-2.6, -9.3], size: 0.6 },
+  { range: [0.16, 0.19], text: "REPOSITORY", position: [-3.2, 7] },
+  { range: [0.27, 0.3], text: "BULLMQ QUEUE", position: [3.4, 7.8] },
+  { range: [0.37, 0.4], text: "ANALYSIS WORKER", position: [-1.35, 2.95], align: "left", size: 0.65 },
+  { range: [0.44, 0.47], text: "ESLINT", position: [0.8, 1.45], base: PLATE },
+  { range: [0.5, 0.53], text: "SEMGREP", position: [4.2, 1.45], base: PLATE },
+  { range: [0.66, 0.69], text: "NORMALIZED\nFINDINGS", position: [4.75, -5.6], align: "left" },
+  { range: [0.78, 0.81], text: "POSTGRESQL", position: [4.9, -10.5], align: "left" },
+  { range: [0.89, 0.91], text: "AI EXPLANATION", position: [-2.6, -8.7], size: 0.6 },
 ];
 
 export const PIPES: readonly Timed<PipeProps>[] = [
@@ -82,5 +82,5 @@ export const CAMERA_KEYS: readonly CameraKey[] = [
   { at: 0.69, target: [1.5, -1], distance: 19.5, ...VIEW },
   { at: 0.81, target: [2.75, -5.25], distance: 22, ...VIEW },
   { at: 0.92, target: [1.75, -5.5], distance: 22, ...VIEW },
-  { at: 1, target: [2.25, -0.5], distance: 35, ...VIEW },
+  { at: 1, target: [2.1, -1.1], distance: 37.5, ...VIEW },
 ];

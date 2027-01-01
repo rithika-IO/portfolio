@@ -2,7 +2,7 @@ export default function Signature({ className = "" }: { className?: string }) {
   return (
     <span
       aria-hidden="true"
-      className={`font-script text-coral ${className}`.trim()}
+      className={`font-script text-red ${className}`.trim()}
     >
       Rithika
     </span>

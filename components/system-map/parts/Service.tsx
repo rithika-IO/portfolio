@@ -34,7 +34,7 @@ export default function Service({
     useRef<THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>>(null);
   const pipsRef = useRef<THREE.Group>(null);
   const standing = useRef(1);
-  const { geometry, material, texture } = useKit();
+  const { geometry, material, cell, texture } = useKit();
 
   useFrame((_, delta) => {
     const group = groupRef.current;
@@ -56,7 +56,7 @@ export default function Service({
 
     group.visible = t > 0;
     group.scale.y = Math.max(height * overshoot(t) * standing.current, 0.001);
-    body.material = isUp ? material[color] : material.steel;
+    body.material = isUp ? cell.box[color] : cell.box.steel;
     glow.visible = t > 0;
     glow.material.opacity = 0.5 * t * standing.current;
 
@@ -90,19 +90,19 @@ export default function Service({
         scale-x={width}
         scale-z={depth}
       >
-        <mesh ref={bodyRef} geometry={geometry.box} material={material[color]} />
+        <mesh ref={bodyRef} geometry={geometry.box} material={cell.box[color]} />
         <lineSegments
           geometry={geometry.boxEdges}
           material={material.outline}
         />
       </group>
-      <group ref={pipsRef} position={[x + width / 2 + 0.35, 0, z + 0.8]}>
+      <group ref={pipsRef} position={[x + width / 2 + 1, 0, z + 0.8]}>
         {Array.from({ length: MAX_RESTARTS }, (_, index) => (
           <mesh
             key={index}
             visible={false}
             geometry={geometry.box}
-            material={material.coral}
+            material={material.red}
             position-z={-index * PIP_GAP}
             scale={0.26}
           />

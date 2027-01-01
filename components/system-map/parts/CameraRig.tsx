@@ -10,7 +10,7 @@ import {
 } from "../cameraPose";
 import { smooth } from "../timeline";
 
-/** Extra distance halfway between two bays, so the camera clears the racks. */
+/** Extra distance halfway between two bays, so the camera clears the machines. */
 const TRAVEL_LIFT = 8;
 
 export interface CameraStop {
