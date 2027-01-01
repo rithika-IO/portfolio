@@ -14,15 +14,15 @@ import { HERO } from "@/content/portfolio";
 
 export default function Home() {
   return (
-    <main className="relative min-h-svh overflow-x-clip bg-transparent text-cream">
+    <main className="relative min-h-svh overflow-x-clip bg-transparent text-bone">
       {/* ── Background ── */}
-      <div className="grain fixed inset-0 -z-10 bg-charcoal" />
+      <div className="grain fixed inset-0 -z-10 bg-panel" />
 
       <Navbar />
       <HeroFlight hero={<Hero />} about={<About />} headline={HERO.headline} />
-      <Quality />
-      <Projects />
       <Skills />
+      <Projects />
+      <Quality />
       <GitHistory>
         <Education />
         <Achievements />
