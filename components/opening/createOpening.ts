@@ -58,6 +58,8 @@ interface Layout {
   headline: Headline;
   /** Left, top, width and height of the portrait. */
   box: readonly [number, number, number, number];
+  /** Where the atom beside About is, and the radius of its machine. */
+  atom: { middle: number[]; size: number };
 }
 
 export interface Opening {
@@ -80,6 +82,8 @@ export function createOpening(
   const shade = find("shade");
   const headlineBox = find("headline-group");
   const aboutContent = about.querySelector<HTMLElement>("[data-about-content]");
+  /** The note about the atom. Hidden on short screens, and then 0 high. */
+  const noteBox = about.querySelector<HTMLElement>("[data-about-note]");
   const letters = canvas.letters.getContext("2d");
   if (!photo || !shade || !headlineBox || !aboutContent) return null;
   if (!letters) return null;
@@ -157,6 +161,21 @@ export function createOpening(
       style.height = `${box[3]}px`;
     }
 
+    // On a phone the atom gets the room below the text. If there is not enough,
+    // it slides off the bottom of the screen and stays clear of the text.
+    const textEnd = aboutContent.offsetTop + aboutContent.offsetHeight;
+    const phoneRoom = height - textEnd - (noteBox ? noteBox.offsetHeight * 2 : 0);
+    const phoneSize = Math.min(
+      Math.max(phoneRoom * 0.4, width * 0.24),
+      width * 0.36,
+    );
+    const atomLayout = isPhone
+      ? { middle: [width * 0.5, textEnd + phoneSize * 1.2], size: phoneSize }
+      : {
+          middle: [width * 0.75, height * 0.505],
+          size: Math.min(height * 0.37, width * 0.212),
+        };
+
     layout = {
       width,
       height,
@@ -169,6 +188,7 @@ export function createOpening(
       span: isPhone ? Math.min(height, width * 1.18) : height,
       headline,
       box,
+      atom: atomLayout,
     };
     canvas.letters.width = Math.round(width * pixelRatio);
     canvas.letters.height = Math.round(height * pixelRatio);
@@ -289,15 +309,8 @@ export function createOpening(
 
     // The atom and its machine arrive together with the text.
     if (arrival > 0) {
-      const middle = [
-        width * (isPhone ? 0.5 : 0.75),
-        height * (isPhone ? 0.7 : 0.505),
-      ];
-      const radius =
-        (0.88 + 0.12 * arrival) *
-        (isPhone
-          ? Math.min(width * 0.36, height * 0.19)
-          : Math.min(height * 0.37, width * 0.212));
+      const { middle, size } = layout.atom;
+      const radius = (0.88 + 0.12 * arrival) * size;
       atom.draw(
         {
           ...shared,

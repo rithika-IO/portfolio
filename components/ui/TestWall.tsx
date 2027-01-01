@@ -9,7 +9,7 @@ const SUITE_COLORS = [
   "bg-cyan",
   "bg-brass",
   "bg-red",
-  "bg-bone",
+  "bg-green",
 ] as const;
 
 interface TestWallProps {

@@ -16,6 +16,7 @@ export const PALETTE = {
   cyan: "#4FE3F0",
   /** Lighter than the real violet line, so small text stays readable. */
   violet: "#937FFF",
+  green: "#8FD08A",
 } as const;
 
 /** The colours used for labels, highlights and categories. */

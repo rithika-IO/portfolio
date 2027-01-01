@@ -8,7 +8,7 @@ export default function About() {
   return (
     <section
       aria-labelledby="about-title"
-      className="relative px-6 py-20 text-bone live:flex live:h-full live:pt-[12svh] live:pb-0 live:md:items-center live:md:px-[6vw] live:md:pt-16"
+      className="relative px-6 py-20 text-bone live:flex live:h-full live:items-start live:pt-[max(12svh,5.75rem)] live:pb-0 live:md:items-center live:md:px-[6vw] live:md:pt-16"
     >
       <h2 id="about-title" className="sr-only">
         About
@@ -23,8 +23,14 @@ export default function About() {
         <p className="mt-6 max-w-[44ch] text-base leading-relaxed text-bone/85 md:mt-8 md:text-xl">
           {ABOUT.range}
         </p>
+        <p className="mt-4 max-w-[44ch] text-base leading-relaxed text-bone/85 md:mt-5 md:text-xl">
+          {ABOUT.community}
+        </p>
       </div>
-      <p className="absolute bottom-[5svh] left-[6vw] hidden w-[min(36%,20rem)] text-sm leading-relaxed text-muted live:block max-md:live:left-6 max-md:live:w-auto">
+      <p
+        data-about-note=""
+        className="absolute bottom-[5svh] left-[6vw] hidden w-[min(36%,20rem)] text-sm leading-relaxed text-muted live:[@media(min-height:760px)]:block max-md:live:left-6 max-md:live:w-auto"
+      >
         {ABOUT.atom}
       </p>
     </section>
