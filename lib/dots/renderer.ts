@@ -51,6 +51,20 @@ function compile(gl: WebGLRenderingContext, type: number, source: string) {
   throw new Error(`Dot shader: ${gl.getShaderInfoLog(shader)}`);
 }
 
+/**
+ * Gives the graphics memory of canvases back as soon as they have left the page.
+ * Browsers only allow a few of them at once. In development React starts
+ * everything twice, on the same canvas, so this waits to see if it is gone.
+ */
+export function releaseCanvases(...canvases: readonly HTMLCanvasElement[]) {
+  window.setTimeout(() => {
+    for (const canvas of canvases) {
+      if (canvas.isConnected) continue;
+      canvas.getContext("webgl")?.getExtension("WEBGL_lose_context")?.loseContext();
+    }
+  });
+}
+
 /** Returns null when the browser has no WebGL, so callers can show a still. */
 export function createDotRenderer(
   canvas: HTMLCanvasElement,

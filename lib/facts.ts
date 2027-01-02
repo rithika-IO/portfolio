@@ -17,7 +17,7 @@ const section = (title: string, lines: readonly string[]) =>
 /**
  * Everything the site says about Rithika, as Markdown. This is the only place
  * that turns the content into text for machines, so /llms.txt and the answers
- * in Contact can never say different things.
+ * of the helper can never say different things.
  */
 export const FACTS = [
   "# Rithika Mandiv",

@@ -6,7 +6,7 @@ export default function LoreLine({
   className = "",
   children,
 }: {
-  as?: "p" | "span";
+  as?: "p" | "h2";
   className?: string;
   children: ReactNode;
 }) {

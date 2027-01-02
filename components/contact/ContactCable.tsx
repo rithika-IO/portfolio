@@ -25,7 +25,7 @@ const FREE_LENGTH = 0.62;
 const PLUG_HEIGHT = 34;
 /** Time to reach the next card before the cable lets go. */
 const UNPLUG_DELAY = 220;
-/** How long a question from the panel is on the air. */
+/** How long the call to the listener is on the air. */
 const MESSAGE_TIME = 2600;
 
 /**

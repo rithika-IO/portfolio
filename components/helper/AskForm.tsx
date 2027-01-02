@@ -1,6 +1,5 @@
 import type { SubmitEvent } from "react";
 import ArrowIcon from "@/components/ui/ArrowIcon";
-import LoreLine from "@/components/ui/LoreLine";
 import { MAX_QUESTION } from "@/lib/ask/rules";
 import { GEAR } from "@/lib/logo";
 
@@ -23,16 +22,14 @@ export default function AskForm({ draft, onDraft, onAsk, isWaiting }: AskFormPro
   };
 
   return (
-    <form onSubmit={handleSubmit} className="mt-9">
-      <label htmlFor="ask">
-        <LoreLine as="span" className="block text-[1.75rem]! md:text-3xl!">
-          Or ask your own question
-        </LoreLine>
+    <form onSubmit={handleSubmit}>
+      <label htmlFor="ask" className="sr-only">
+        Your question
       </label>
-      <div className="group/ask relative mt-4 flex h-18 items-center">
+      <div className="group/ask relative flex h-16 items-center">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-1.5 right-9 left-0 flex text-brass transition-colors duration-300 group-focus-within/ask:text-bone"
+          className="pointer-events-none absolute inset-y-1.5 right-8 left-0 flex text-brass transition-colors duration-300 group-focus-within/ask:text-bone"
         >
           {/* The pointed end. Two arcs, like the top of a window on its side. */}
           <svg
@@ -59,13 +56,13 @@ export default function AskForm({ draft, onDraft, onAsk, isWaiting }: AskFormPro
           maxLength={MAX_QUESTION}
           autoComplete="off"
           enterKeyHint="send"
-          placeholder="Does he know Redis?"
-          className="relative h-full min-w-0 grow bg-transparent pr-4 pl-10 font-serif text-lg text-bone caret-cyan outline-none placeholder:text-muted md:text-xl"
+          placeholder="Ask about his work"
+          className="relative h-full min-w-0 grow bg-transparent pr-3 pl-10 font-serif text-base text-bone caret-cyan outline-none placeholder:text-muted md:text-lg"
         />
         <button
           type="submit"
           aria-label="Send the question"
-          className="group/gear relative flex size-18 shrink-0 items-center justify-center rounded-full bg-void text-2xl text-bone outline-none"
+          className="group/gear relative flex size-16 shrink-0 items-center justify-center rounded-full bg-void text-2xl text-bone outline-none"
         >
           <svg
             viewBox="0 0 100 100"

@@ -22,7 +22,7 @@ const email = SOCIALS.find(({ href }) => href.startsWith("mailto:"));
 const [degree] = EDUCATION;
 
 /**
- * Questions that visitors can pick in Contact. The answers are put together
+ * Questions that visitors can pick in the helper. The answers are put together
  * from the rest of the content, so they stay correct when that changes, and
  * they work without any outside service. Keep every question short enough for
  * one line on a phone.

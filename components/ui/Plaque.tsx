@@ -20,9 +20,40 @@ const DOTTED_EDGES = [
 ] as const;
 
 /**
- * The name plate of a machine: a dark sheet with hollow corners, a rivet in
- * each of them, and a dotted line that runs around the inside. The content
- * scrolls inside of it when the window is too low.
+ * A dark sheet with hollow corners, a rivet in each of them, and a dotted line
+ * that runs around the inside. Fills the element that it is put in.
+ */
+export function PlaqueFrame() {
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 text-brass">
+      <div className="plaque-sheet absolute inset-0 bg-void" />
+      {EDGES.map((edge) => (
+        <span key={edge} className={`absolute border-current/70 ${edge}`} />
+      ))}
+      {DOTTED_EDGES.map((edge) => (
+        <span key={edge} className={`plaque-dots absolute opacity-70 ${edge}`} />
+      ))}
+      {CORNERS.map((corner) => (
+        <svg
+          key={corner}
+          viewBox="0 0 36 36"
+          fill="none"
+          stroke="currentColor"
+          className={`absolute size-9 ${corner}`}
+        >
+          <path d="M24.500 0.500A24 24 0 0 1 0.500 24.500" strokeOpacity="0.7" />
+          <path d="M32.500 9.500A31 31 0 0 1 9.500 32.500" strokeOpacity="0.7" strokeWidth="1.7" strokeLinecap="round" strokeDasharray="0 4.700" />
+          <circle cx="8" cy="8" r="3.200" fill="currentColor" stroke="none" />
+          <circle cx="8" cy="8" r="5.500" strokeOpacity="0.5" />
+        </svg>
+      ))}
+    </div>
+  );
+}
+
+/**
+ * The name plate of a machine. The content scrolls inside of its frame when the
+ * window is too low.
  */
 export default function Plaque({
   className = "",
@@ -33,29 +64,7 @@ export default function Plaque({
 }) {
   return (
     <div className={`relative flex flex-col ${className}`.trim()}>
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 text-brass">
-        <div className="plaque-sheet absolute inset-0 bg-void" />
-        {EDGES.map((edge) => (
-          <span key={edge} className={`absolute border-current/70 ${edge}`} />
-        ))}
-        {DOTTED_EDGES.map((edge) => (
-          <span key={edge} className={`plaque-dots absolute opacity-70 ${edge}`} />
-        ))}
-        {CORNERS.map((corner) => (
-          <svg
-            key={corner}
-            viewBox="0 0 36 36"
-            fill="none"
-            stroke="currentColor"
-            className={`absolute size-9 ${corner}`}
-          >
-            <path d="M24.500 0.500A24 24 0 0 1 0.500 24.500" strokeOpacity="0.7" />
-            <path d="M32.500 9.500A31 31 0 0 1 9.500 32.500" strokeOpacity="0.7" strokeWidth="1.7" strokeLinecap="round" strokeDasharray="0 4.700" />
-            <circle cx="8" cy="8" r="3.200" fill="currentColor" stroke="none" />
-            <circle cx="8" cy="8" r="5.500" strokeOpacity="0.5" />
-          </svg>
-        ))}
-      </div>
+      <PlaqueFrame />
       <div className="relative my-3.5 min-h-0 overflow-y-auto overscroll-contain px-8 py-4 low:py-2 xl:px-10">
         {children}
       </div>

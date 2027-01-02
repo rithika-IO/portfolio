@@ -11,7 +11,13 @@ import Education from "@/components/sections/Education";
 import Achievements from "@/components/sections/Achievements";
 import Contact from "@/components/sections/Contact";
 import Gallery from "@/components/figures/Gallery";
+import Helper from "@/components/helper/Helper";
 import EvolvingLine from "@/components/history/EvolvingLine";
+import { READY_ANSWERS } from "@/content/answers";
+import { SOCIALS } from "@/content/portfolio";
+import { canAsk } from "@/lib/ask/model";
+
+const email = SOCIALS.find(({ href }) => href.startsWith("mailto:"));
 
 export default function Home() {
   return (
@@ -31,6 +37,11 @@ export default function Home() {
         <Contact />
       </EvolvingLine>
       <Footer />
+      <Helper
+        answers={READY_ANSWERS}
+        hasAi={canAsk()}
+        emailHref={email?.href ?? "#contact"}
+      />
     </main>
   );
 }

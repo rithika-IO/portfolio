@@ -39,7 +39,8 @@ Pages and sections are React Server Components by default. Client boundaries are
 - `components/opening/`: the animated opening. `createOpening.ts` runs it, `cathedral.ts` and `shaders.ts` describe what is drawn, and `Opening.tsx` provides the layers
 - `components/skills/`: the skills as energy levels. `EnergyLevels.tsx` holds the text and buttons, and `levelsCanvas.ts` draws the levels and the light behind them
 - `components/history/`: one line through the history and Contact. `lineCanvas.ts` draws it, and `Lane.tsx` marks its places and shows a plain line without JavaScript
-- `components/contact/`: the transmitter (`beacon.ts`, `createBeacon.ts`) and the cable that plugs into the contact cards (`cable.ts`, `ContactCable.tsx`). `AskPanel.tsx` is the dial of questions, answered from `content/answers.ts`, and it asks the transmitter to send through `transmit.ts`. Visitors can type a question of their own as well (`AskForm.tsx`), which goes to `/api/ask`
+- `components/contact/`: the transmitter (`beacon.ts`, `createBeacon.ts`) and the cable that plugs into the contact cards (`cable.ts`, `ContactCable.tsx`).
+- `components/helper/`: the button in the corner (`Helper.tsx`) and the panel that it opens. The ready questions are answered from `content/answers.ts`, and everything else goes to `/api/ask`. `OpenHelperButton.tsx` opens it from Contact
 - `app/api/ask/route.ts` with `lib/ask/`: answers those questions. `rules.ts` checks what comes in, `prompt.ts` gives the model the text of `lib/facts.ts` and the rules, and `model.ts` asks Cloudflare Workers AI, with a second model as backup
 - `components/figures/`: sculptures made of dots. `scripts/statues.py` sculpts them, `figureDots.ts` reads and lights them, and `createFigures.ts` runs them. Used by `Gallery.tsx`, `MakersHand.tsx` in Skills, `Listener.tsx` in Contact and `LastHuman.tsx` in the footer. The stone keepers in the first hall use the same files, in `system-map/parts/Keepers.tsx`
 - `components/layout/CivilizationScale.tsx`: the scale on the right edge. `content/lore.ts` says which section reaches which type
@@ -82,7 +83,7 @@ npm run lint
 
 ### The AI answers
 
-Create `.env.local` with a free [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/get-started/rest-api/) key. Without it the text box in Contact is hidden, and everything else works.
+Create `.env.local` with a free [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/get-started/rest-api/) key. Without it the text box in the helper is hidden, and everything else works.
 
 ```bash
 CLOUDFLARE_ACCOUNT_ID=
@@ -107,6 +108,7 @@ rithika-portfolio/
 ├── components/
 │   ├── contact/               # transmitter, cable and questions
 │   ├── figures/               # sculptures made of dots, and the gallery
+│   ├── helper/                # questions and answers in the corner
 │   ├── history/               # the line through Education and Certificates
 │   ├── layout/                # menu and footer with the galaxy
 │   ├── opening/               # atom, portrait, cathedral and About
@@ -117,7 +119,7 @@ rithika-portfolio/
 │   ├── tests/                 # star with one light per test
 │   └── ui/                    # small shared parts
 ├── content/
-│   ├── answers.ts             # questions and answers in Contact
+│   ├── answers.ts             # ready questions of the helper
 │   ├── lore.ts                # the made-up story and the scale
 │   ├── portfolio.ts           # all text
 │   └── tests.ts               # names of all automated tests

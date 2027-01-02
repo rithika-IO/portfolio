@@ -28,12 +28,12 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="relative mx-auto w-full max-w-7xl px-6 pt-6 pb-10 md:pr-16 min-[90rem]:pr-6">
+      <div className="relative mx-auto w-full max-w-7xl px-6 pt-6 pb-10 md:pr-40 min-[105rem]:pr-6">
         <div
           className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4"
         >
           <Signature className="inline-block -rotate-4 text-4xl leading-none select-none md:text-5xl" />
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 md:gap-x-6">
             <p className="font-display text-sm tracking-wider text-muted uppercase">
               &copy; {new Date().getFullYear()} Rithika Mandiv
             </p>

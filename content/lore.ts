@@ -19,6 +19,7 @@ export const LORE = {
   tests: "One lamp for every test",
   gallery: "What we became",
   contact: "The listener is waiting",
+  helper: "Ask the listener",
   ending: "So ends the record of an early engineer",
 } as const;
 

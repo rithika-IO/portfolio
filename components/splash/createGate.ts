@@ -1,5 +1,5 @@
 import { gsap } from "gsap";
-import { createDotRenderer, type DotRenderer } from "@/lib/dots/renderer";
+import { createDotRenderer, releaseCanvases, type DotRenderer } from "@/lib/dots/renderer";
 import { buildGate, GATE, loadKeepers } from "./gateDots";
 import { GATE_SHADER, START } from "./gateShader";
 
@@ -112,14 +112,6 @@ export function createGate({ gate, keepers, cover, onUnlock, onEnd }: GateOption
     timeline.kill();
     gsap.ticker.remove(draw);
     for (const renderer of drawn) renderer.dispose();
-    // Browsers only allow a few of these, and the page needs them. In
-    // development React starts everything twice, on the same canvas, so this
-    // waits to see if the canvas is really gone.
-    window.setTimeout(() => {
-      for (const canvas of [gate, keepers]) {
-        if (canvas.isConnected) continue;
-        canvas.getContext("webgl")?.getExtension("WEBGL_lose_context")?.loseContext();
-      }
-    });
+    releaseCanvases(gate, keepers);
   };
 }

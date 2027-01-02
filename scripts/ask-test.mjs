@@ -1,5 +1,5 @@
 /**
- * Asks the AI in Contact real questions and checks the answers.
+ * Asks the AI of the helper real questions and checks the answers.
  *
  *   npm run dev                      # in one terminal
  *   node scripts/ask-test.mjs        # in another one
