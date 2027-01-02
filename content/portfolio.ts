@@ -75,15 +75,15 @@ export const HERO: HeroContent = {
   headline: "SOFTWARE ENGINEER",
   intro: [
     "I'm a Software Engineering undergraduate at Informatics Institute of Technology, affiliated with the University of Westminster, based in Colombo, Sri Lanka.",
-    "I build reliable backend systems and AI and machine learning applications, with a focus on clean architecture, testing and security.",
+    "I build reliable backend systems and AI and machine learning applications, with a focus on clean architecture, testing, security and DevOps.",
   ],
 };
 
 export const ABOUT: AboutContent = {
   focus:
-    "My work combines backend development with AI and machine learning, from APIs and services to neural networks.",
+    "My work combines backend development with AI and machine learning, and a growing interest in DevOps.",
   range:
-    "I also build full-stack applications, and I am passionate about LLM applications, retrieval-augmented generation (RAG) and agentic AI workflows.",
+    "I build full-stack applications and the pipelines that test and release them, and I am passionate about LLM applications, retrieval-augmented generation (RAG) and agentic AI workflows.",
   quality:
     "I place a strong emphasis on software quality and testing, with over 650 automated tests written across my projects.",
   community:
@@ -133,22 +133,14 @@ export const SKILLS = [
   { title: "Frontend", items: ["HTML", "CSS", "React", "Next.js", "Tailwind CSS", "Vite", "TanStack Query", "React Router", "GSAP", "Three.js", "React Three Fiber", "Framer Motion", "shadcn/ui", "Radix UI", "Recharts", "Axios", "Leaflet", "EJS", "jQuery", "JavaFX"] },
   { title: "Data & Machine Learning", items: ["Pandas", "NumPy", "Scikit-learn", "FastF1", "Streamlit", "Altair", "Data Analysis", "Classification", "Regression", "Clustering", "Ensemble Methods", "Neural Networks", "MLOps", "Cloud ML"] },
   { title: "LLM Applications", items: ["Prompt Engineering", "RAG Systems", "LangChain", "LangGraph", "Pydantic", "Structured Output", "Tool Calling", "AI Agents", "OpenAI API", "OpenRouter", "NVIDIA NIM", "Gradio"] },
+  { title: "DevOps", items: ["Docker", "Docker Compose", "Kubernetes", "GitHub Actions", "CI/CD", "GoReleaser", "Vercel", "Railway"] },
   { title: "Databases", items: ["PostgreSQL", "MySQL", "MariaDB", "SQLite", "MongoDB", "Redis", "Flyway"] },
   { title: "Testing", items: ["JUnit", "Mockito", "MockMvc", "xUnit", "Testcontainers", "pytest", "Vitest", "GoogleTest"] },
-  { title: "Tools", items: ["Git", "GitHub", "VS Code", "IntelliJ IDEA", "Figma", "Maven", "Vercel", "Docker", "Kubernetes", "GitHub Actions", "ESLint", "Semgrep", "Railway", "Rider", "Ruff", "golangci-lint", "SonarQube Cloud", "CMake", "Jupyter Notebook"] },
+  { title: "Tools", items: ["Git", "GitHub", "VS Code", "IntelliJ IDEA", "Figma", "Maven", "ESLint", "Semgrep", "Rider", "Ruff", "golangci-lint", "SonarQube Cloud", "CMake", "Jupyter Notebook"] },
 ] as const satisfies readonly SkillCategory[];
 
 /** Every skill above, so a typo in a project's `uses` does not compile. */
 export type SkillName = (typeof SKILLS)[number]["items"][number];
-
-/**
- * Tools that /llms.txt also lists together, because people and machines search
- * for them as one skill. The page shows them among the other tools.
- */
-export const DEVOPS: { uses: readonly SkillName[]; studied: readonly SkillName[] } = {
-  uses: ["Docker", "GitHub Actions", "Vercel", "Railway"],
-  studied: ["Kubernetes"],
-};
 
 export const PROJECTS: readonly Project[] = [
   {
@@ -167,7 +159,7 @@ export const PROJECTS: readonly Project[] = [
       { part: "Testing", items: ["GoogleTest", "CTest", "AddressSanitizer", "UndefinedBehaviorSanitizer"] },
     ],
     github: "https://github.com/rithika-IO/axon",
-    uses: ["C++", "Neural Networks", "CMake", "GoogleTest", "GitHub Actions", "Git", "GitHub"],
+    uses: ["C++", "Neural Networks", "CMake", "GoogleTest", "GitHub Actions", "CI/CD", "Git", "GitHub"],
     scene: "axon",
   },
   {
@@ -188,7 +180,7 @@ export const PROJECTS: readonly Project[] = [
       { part: "Tools", items: ["Docker Compose"] },
     ],
     github: "https://github.com/rithika-IO/codeguardian-ai",
-    uses: ["React", "Tailwind CSS", "Vite", "TanStack Query", "React Router", "shadcn/ui", "Node.js", "Express", "Prisma", "BullMQ", "TypeScript", "PostgreSQL", "Redis", "Docker", "ESLint", "Semgrep", "Radix UI", "Three.js", "React Three Fiber", "OpenRouter", "GSAP", "Git", "GitHub"],
+    uses: ["React", "Tailwind CSS", "Vite", "TanStack Query", "React Router", "shadcn/ui", "Node.js", "Express", "Prisma", "BullMQ", "TypeScript", "PostgreSQL", "Redis", "Docker", "Docker Compose", "ESLint", "Semgrep", "Radix UI", "Three.js", "React Three Fiber", "OpenRouter", "GSAP", "Git", "GitHub"],
     scene: "codeguardian",
   },
   {
@@ -267,7 +259,7 @@ export const PROJECTS: readonly Project[] = [
       { part: "Tools", items: ["Maven", "GitHub Actions"] },
     ],
     github: "https://github.com/rithika-IO/CareNexus",
-    uses: ["Spring Boot", "Hibernate", "Java", "PostgreSQL", "Maven", "GitHub Actions", "JUnit", "Mockito", "JavaFX", "Flyway", "MockMvc", "Git", "GitHub"],
+    uses: ["Spring Boot", "Hibernate", "Java", "PostgreSQL", "Maven", "GitHub Actions", "CI/CD", "JUnit", "Mockito", "JavaFX", "Flyway", "MockMvc", "Git", "GitHub"],
   },
   {
     title: "JobEngine",
@@ -286,7 +278,7 @@ export const PROJECTS: readonly Project[] = [
       { part: "Testing", items: ["xUnit", "Testcontainers", "WebApplicationFactory"] },
     ],
     github: "https://github.com/rithika-IO/JobEngine",
-    uses: ["React", "Tailwind CSS", "Vite", "TanStack Query", "React Router", ".NET", "ASP.NET Core", "Entity Framework Core", "C#", "TypeScript", "PostgreSQL", "Docker", "ESLint", "xUnit", "Testcontainers", "Git", "GitHub"],
+    uses: ["React", "Tailwind CSS", "Vite", "TanStack Query", "React Router", ".NET", "ASP.NET Core", "Entity Framework Core", "C#", "TypeScript", "PostgreSQL", "Docker", "Docker Compose", "ESLint", "xUnit", "Testcontainers", "Git", "GitHub"],
     scene: "jobengine",
   },
   {
@@ -306,7 +298,7 @@ export const PROJECTS: readonly Project[] = [
       { part: "Quality", items: ["Ruff", "ESLint", "SonarQube Cloud", "GitHub Actions"] },
     ],
     github: "https://github.com/rithika-IO/aircraft-tracker",
-    uses: ["React", "Tailwind CSS", "Vite", "Leaflet", "FastAPI", "Python", "TypeScript", "GitHub Actions", "ESLint", "Ruff", "SonarQube Cloud", "pytest", "Vitest", "Pydantic", "WebSockets", "Git", "GitHub"],
+    uses: ["React", "Tailwind CSS", "Vite", "Leaflet", "FastAPI", "Python", "TypeScript", "GitHub Actions", "CI/CD", "ESLint", "Ruff", "SonarQube Cloud", "pytest", "Vitest", "Pydantic", "WebSockets", "Git", "GitHub"],
   },
   {
     title: "stackrun",
@@ -325,7 +317,7 @@ export const PROJECTS: readonly Project[] = [
       { part: "Quality", items: ["golangci-lint", "SonarQube Cloud", "GitHub Actions"] },
     ],
     github: "https://github.com/rithika-IO/stackrun",
-    uses: ["Go", "GitHub Actions", "golangci-lint", "SonarQube Cloud", "Git", "GitHub"],
+    uses: ["Go", "GitHub Actions", "CI/CD", "GoReleaser", "golangci-lint", "SonarQube Cloud", "Git", "GitHub"],
     scene: "stackrun",
   },
   {

@@ -3,7 +3,6 @@ import {
   ACHIEVEMENTS,
   CONTACT,
   CV,
-  DEVOPS,
   EDUCATION,
   PROJECTS,
   SKILLS,
@@ -11,7 +10,7 @@ import {
 } from "@/content/portfolio";
 
 const SUMMARY =
-  "Reliable by design. Rithika Mandiv is a Software Engineering undergraduate at Informatics Institute of Technology (University of Westminster), based in Colombo, Sri Lanka. He works in backend development, AI and machine learning, with a focus on reliable systems. He also builds full-stack web applications, and is passionate about LLM applications, retrieval-augmented generation (RAG) and agentic AI workflows.";
+  "Reliable by design. Rithika Mandiv is a Software Engineering undergraduate at Informatics Institute of Technology (University of Westminster), based in Colombo, Sri Lanka. He works in backend development, AI and machine learning, with a focus on reliable systems. He has a growing interest in DevOps: his projects use Docker, CI/CD pipelines with GitHub Actions and automated releases, and he has completed a course on Kubernetes. He also builds full-stack web applications, and is passionate about LLM applications, retrieval-augmented generation (RAG) and agentic AI workflows.";
 
 const section = (title: string, lines: readonly string[]) =>
   [`## ${title}`, ...lines].join("\n");
@@ -37,10 +36,10 @@ export const FACTS = [
       ),
     ]),
   ),
-  section("Skills", [
-    ...SKILLS.map(({ title, items }) => `- ${title}: ${items.join(", ")}`),
-    `- DevOps and infrastructure, from the tools above: ${DEVOPS.uses.join(", ")}. He also completed a course on ${DEVOPS.studied.join(", ")}.`,
-  ]),
+  section(
+    "Skills",
+    SKILLS.map(({ title, items }) => `- ${title}: ${items.join(", ")}`),
+  ),
   section(
     "Education",
     EDUCATION.map(

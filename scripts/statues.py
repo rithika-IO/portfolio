@@ -389,12 +389,13 @@ def keeper(p):
     return d
 
 
-FINGERS = 8
+# The same number as the categories in SKILLS, in content/portfolio.ts.
+FINGERS = 9
 
 
 def finger_points():
     lines = []
-    for i, angle in enumerate(np.linspace(-1.0, 1.0, FINGERS)):
+    for i, angle in enumerate(np.linspace(-1.1, 1.1, FINGERS)):
         length = 1.0 - 0.24 * abs(angle) ** 1.3
         base = (np.sin(angle) * 0.38, -0.12 + np.cos(angle) * 0.3, 0.0)
         points, a = [base], angle
@@ -432,7 +433,7 @@ def hand(p):
 
 
 def hand_part(p):
-    """0 for the arm, and 1 to 8 for the fingers from top to bottom."""
+    """0 for the arm, and from 1 for the fingers from top to bottom."""
     q = np.stack([-p[..., 1], p[..., 0], p[..., 2]], -1)
     distances = np.stack([np.minimum(limb(q, a[0], a[1], 0), np.minimum(limb(q, a[1], a[2], 0), limb(q, a[2], a[3], 0))) for a in FINGER_LINES], -1)
     near = distances.argmin(-1)
