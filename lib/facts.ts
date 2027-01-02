@@ -39,7 +39,7 @@ export const FACTS = [
   ),
   section("Skills", [
     ...SKILLS.map(({ title, items }) => `- ${title}: ${items.join(", ")}`),
-    `- DevOps and infrastructure, from the tools above: ${DEVOPS.uses.join(", ")}. He is still learning ${DEVOPS.learns.join(", ")}.`,
+    `- DevOps and infrastructure, from the tools above: ${DEVOPS.uses.join(", ")}. He also completed a course on ${DEVOPS.studied.join(", ")}.`,
   ]),
   section(
     "Education",

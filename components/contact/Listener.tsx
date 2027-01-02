@@ -66,9 +66,9 @@ export default function Listener({ className = "" }: { className?: string }) {
         className="pointer-events-none absolute inset-y-0 left-1/2 h-full w-[135%] max-w-none -translate-x-1/2 opacity-0"
       />
       <span data-line-end="" className="absolute top-[21%] left-1/2 size-0" />
-      {/* The transmitter. The cable goes out below. */}
+      {/* The transmitter. The lamp hangs from it. */}
       <div data-beacon="" className="absolute top-[74.500%] left-1/2 h-[24%] w-[28%] -translate-x-1/2">
-        <span data-cable-start="" className="absolute bottom-0 left-1/2 size-0" />
+        <span data-chain-start="" className="absolute bottom-0 left-1/2 size-0" />
         <canvas className="pointer-events-none absolute top-1/2 left-1/2 max-w-none -translate-1/2" />
       </div>
     </div>

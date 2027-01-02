@@ -18,7 +18,7 @@ export default function Cv() {
   const [front, back] = CV.pages;
 
   return (
-    <section id="cv" className="scroll-mt-20 overflow-x-clip">
+    <section id="cv" data-line-avoid="" className="scroll-mt-20 overflow-x-clip">
       <div className="mx-auto grid max-w-7xl items-center gap-x-10 gap-y-16 px-6 py-20 md:grid-cols-2 md:py-32">
         <div>
           <LoreLine className="mb-5">{LORE.cv}</LoreLine>
@@ -45,14 +45,16 @@ export default function Cv() {
           <p className="mt-7 max-w-[44ch] text-sm leading-relaxed text-muted">{CV.note}</p>
         </div>
 
-        {/* The same link again for the mouse. The one above is enough to tab to. */}
+        {/* The same link again for the mouse. The one above is enough to tab to.
+            From a tablet on, the line of the history runs under the leaves. */}
         <a
           href={CV.href}
           target="_blank"
           tabIndex={-1}
           aria-hidden="true"
           data-cursor="Open the CV"
-          className="group/cv relative mx-auto block aspect-[1/1.414] w-[72%] max-w-md md:mr-[16%] md:w-[76%]"
+          data-line-under=""
+          className="group/cv relative mx-auto block aspect-[1/1.414] w-[72%] max-w-md md:order-first md:mx-0 md:w-[76%]"
         >
           {[back, front].map((page) => (
             <span

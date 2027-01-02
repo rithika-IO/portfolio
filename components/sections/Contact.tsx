@@ -1,42 +1,68 @@
-import ContactCable from "@/components/contact/ContactCable";
+import type { ReactNode } from "react";
+import ChannelWindow from "@/components/contact/ChannelWindow";
+import ContactLamp from "@/components/contact/ContactLamp";
 import Listener from "@/components/contact/Listener";
 import OpenHelperButton from "@/components/helper/OpenHelperButton";
 import LoreLine from "@/components/ui/LoreLine";
-import ArrowIcon from "@/components/ui/ArrowIcon";
 import { LORE } from "@/content/lore";
-import { CONTACT, SOCIALS } from "@/content/portfolio";
-import type { Accent } from "@/lib/theme";
+import { CONTACT, SOCIALS, type SocialLink } from "@/content/portfolio";
 
-/** Every card is a channel with its own colour, in this order. */
-const CHANNELS = [
+/** Email stands in the middle and is the highest, because it is the fastest way. */
+const WINDOWS: readonly {
+  label: SocialLink["label"];
+  height: number;
+  place: string;
+  drawing: ReactNode;
+}[] = [
   {
-    color: "red",
-    style:
-      "border-red bg-red pointer-fine:border-red/45 pointer-fine:hover:border-red pointer-fine:hover:bg-red pointer-fine:focus-visible:border-red pointer-fine:focus-visible:bg-red",
+    label: "GitHub",
+    height: 388,
+    place: "",
+    // A branch that comes back to its line.
+    drawing: (
+      <>
+        <path d="M21 12V36M43 17C43 28 21 22 21 34" />
+        <circle cx="21" cy="7" r="5" />
+        <circle cx="21" cy="41" r="5" />
+        <circle cx="43" cy="12" r="5" />
+      </>
+    ),
   },
   {
-    color: "violet",
-    style:
-      "border-violet bg-violet pointer-fine:border-violet/45 pointer-fine:hover:border-violet pointer-fine:hover:bg-violet pointer-fine:focus-visible:border-violet pointer-fine:focus-visible:bg-violet",
+    label: "Email",
+    height: 428,
+    place: "order-first col-span-2 mx-auto w-full max-w-68 md:order-none md:col-span-1 md:max-w-none",
+    // A letter with a seal.
+    drawing: (
+      <>
+        <path d="M6 6H58V42H6ZM6 7L32 27L58 7M6 41L24 21M58 41L40 21" />
+        <circle cx="32" cy="27" r="6" fill="currentColor" />
+      </>
+    ),
   },
   {
-    color: "cyan",
-    style:
-      "border-cyan bg-cyan pointer-fine:border-cyan/45 pointer-fine:hover:border-cyan pointer-fine:hover:bg-cyan pointer-fine:focus-visible:border-cyan pointer-fine:focus-visible:bg-cyan",
+    label: "LinkedIn",
+    height: 388,
+    place: "",
+    // Two rings that hold each other.
+    drawing: (
+      <>
+        <path d="M34.500 12.500A15 15 0 1 0 38.800 21" />
+        <path d="M29.500 35.500A15 15 0 1 0 25.200 27" />
+      </>
+    ),
   },
-] as const satisfies readonly { color: Accent; style: string }[];
-
-const CONTACT_SOCIALS = [
-  ...SOCIALS.filter((s) => !s.external),
-  ...SOCIALS.filter((s) => s.external),
 ];
+
+/** "rithika-IO" out of https://github.com/rithika-IO, or the address of a mail. */
+const handleOf = (href: string) => href.replace(/^(mailto:|.*\/)/, "");
 
 export default function Contact() {
   return (
     <section id="contact" className="relative mx-auto max-w-7xl scroll-mt-10 px-6">
-      <ContactCable className="pt-16 pb-24 md:pt-20 md:pb-32">
+      <ContactLamp className="pt-16 pb-24 md:pt-20 md:pb-32">
         <div className="md:flex md:items-center md:justify-between md:gap-8">
-          {/* The words sit above the cable, so it never crosses them out. */}
+          {/* The words sit above the chain, so it never crosses them out. */}
           <div data-line-avoid="" className="relative z-20 md:w-[57%]">
             <LoreLine className="mb-5">{LORE.contact}</LoreLine>
             <h2 className="font-display text-[clamp(5rem,15vw,12rem)] leading-[0.85] tracking-wide text-bone uppercase">
@@ -52,51 +78,26 @@ export default function Contact() {
           <Listener className="mx-auto mt-28 w-full max-w-sm md:mx-0 md:mt-0 md:w-[min(39%,31rem)] md:shrink-0" />
         </div>
 
-        <ul className="mt-24 grid grid-cols-1 gap-6 md:mt-32 md:grid-cols-3">
-          {CONTACT_SOCIALS.map((social, index) => {
-            const { color, style } = CHANNELS[index % CHANNELS.length];
+        <ul className="mx-auto mt-28 grid max-w-5xl px-2 grid-cols-2 items-end gap-x-6 gap-y-12 md:mt-36 md:grid-cols-[1fr_1.16fr_1fr] md:gap-x-10 md:px-4 xl:px-0">
+          {WINDOWS.map(({ label, height, place, drawing }) => {
+            const social = SOCIALS.find((item) => item.label === label);
             return (
-              <li key={social.href}>
-                {/* With a mouse the cards are off until the cable powers them. */}
-                <a
-                  href={social.href}
-                  data-socket={color}
-                  data-cursor={social.external ? "Open profile" : "Say hi"}
-                  {...(social.external
-                    ? { target: "_blank", rel: "noopener noreferrer" }
-                    : {})}
-                  className={`relative flex min-h-36 items-end justify-between gap-4 rounded-xl border-2 p-6 text-void transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bone md:min-h-44 pointer-fine:bg-panel pointer-fine:text-bone pointer-fine:hover:text-void pointer-fine:hover:delay-250 pointer-fine:focus-visible:text-void pointer-fine:focus-visible:delay-250 ${style}`}
-                >
-                  <span
-                    aria-hidden="true"
-                    className="absolute -top-0.5 left-1/2 flex h-4 w-14 -translate-x-1/2 justify-center gap-3 rounded-b-lg bg-void pt-1"
-                  >
-                    <span className="h-2 w-1.5 rounded-full bg-bone/50" />
-                    <span className="h-2 w-1.5 rounded-full bg-bone/50" />
-                  </span>
-                  <span>
-                    <span className="block font-display text-4xl leading-none tracking-wide uppercase md:text-5xl">
-                      {social.label}
-                    </span>
-                    <span className="mt-2 block text-base">
-                      {social.contactLabel ?? social.label}
-                    </span>
-                  </span>
-                  <ArrowIcon
-                    direction={social.external ? "up-right" : "right"}
-                    className="shrink-0 text-3xl"
-                  />
-                </a>
-              </li>
+              social && (
+                <li key={label} className={place}>
+                  <ChannelWindow {...social} handle={handleOf(social.href)} height={height}>
+                    {drawing}
+                  </ChannelWindow>
+                </li>
+              )
             );
           })}
         </ul>
-        <p className="mt-8 max-w-[52ch] text-sm leading-relaxed text-muted">
+        <p className="mx-auto mt-14 text-center max-w-[52ch] text-sm leading-relaxed text-muted">
           The transmitter is tuned to 1,420 MHz, the radio frequency of
           hydrogen. The first modern search for other civilizations listened
           there in 1960.
         </p>
-      </ContactCable>
+      </ContactLamp>
     </section>
   );
 }
