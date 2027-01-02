@@ -1,7 +1,10 @@
 import AskPanel from "@/components/contact/AskPanel";
 import ContactCable from "@/components/contact/ContactCable";
+import Listener from "@/components/contact/Listener";
+import LoreLine from "@/components/ui/LoreLine";
 import ArrowIcon from "@/components/ui/ArrowIcon";
 import { READY_ANSWERS } from "@/content/answers";
+import { LORE } from "@/content/lore";
 import { CONTACT, SOCIALS } from "@/content/portfolio";
 import type { Accent } from "@/lib/theme";
 
@@ -35,7 +38,8 @@ export default function Contact() {
       <ContactCable className="pt-16 pb-24 md:pt-20 md:pb-32">
         <div className="md:flex md:items-center md:justify-between md:gap-8">
           {/* The words sit above the cable, so it never crosses them out. */}
-          <div data-line-avoid="" className="relative z-20 md:w-3/5">
+          <div data-line-avoid="" className="relative z-20 md:w-[57%]">
+            <LoreLine className="mb-5">{LORE.contact}</LoreLine>
             <h2 className="font-display text-[clamp(5rem,15vw,12rem)] leading-[0.85] tracking-wide text-bone uppercase">
               <span className="sr-only">Contact. </span>
               Let&apos;s talk
@@ -46,16 +50,7 @@ export default function Contact() {
             <AskPanel answers={READY_ANSWERS} className="mt-12 md:mt-14" />
           </div>
 
-          {/* The transmitter. The line comes in above, the cable goes out below. */}
-          <div
-            data-beacon=""
-            aria-hidden="true"
-            className="relative mt-36 mr-4 ml-auto h-60 w-48 md:mt-0 md:mr-[5%] md:h-88 md:w-72 lg:mr-[7%]"
-          >
-            <span data-line-end="" className="absolute top-0 left-1/2 size-0" />
-            <span data-cable-start="" className="absolute bottom-0 left-1/2 size-0" />
-            <canvas className="pointer-events-none absolute top-1/2 left-1/2 max-w-none -translate-1/2" />
-          </div>
+          <Listener className="mx-auto mt-28 w-full max-w-sm md:mx-0 md:mt-0 md:w-[min(39%,31rem)] md:shrink-0" />
         </div>
 
         <ul className="mt-24 grid grid-cols-1 gap-6 md:mt-32 md:grid-cols-3">

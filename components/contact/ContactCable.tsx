@@ -5,7 +5,7 @@ import { rgb } from "@/lib/dots/pen";
 import { PALETTE, type Accent } from "@/lib/theme";
 import { Cable, cablePath, type Point } from "./cable";
 import { createBeacon } from "./createBeacon";
-import { onTransmit } from "./transmit";
+import { announcePower, onTransmit } from "./transmit";
 
 /** The strands in the cable, in the colours that the line has collected. */
 const STRANDS = [
@@ -87,6 +87,7 @@ export default function ContactCable({
       // A question that is on the air goes first.
       const sending = message ?? color;
       beacon?.power(sending ? rgb(PALETTE[sending]) : null);
+      if (beaconBox) announcePower(beaconBox, sending ?? null);
       plug.style.color = color ? PALETTE[color] : PALETTE.muted;
     };
 

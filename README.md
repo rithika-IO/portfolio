@@ -10,6 +10,8 @@ Live site: https://rithikamandiv.me
 
 The site is a journey from one particle to a galaxy. It opens with a hydrogen atom that turns into a portrait made of dots, inside a cathedral of light. Scrolling flies through the "O" of the headline (`TechText`) into About, which sits inside the atom. Skills are energy levels, the projects run inside machines, every automated test is a light around a star, one line grows from the first school into the cable that powers the transmitter in Contact, and the footer ends in a galaxy.
 
+Around the facts runs a made-up story: someone in the far future finds the record of an early engineer. Each section opens with one line of it, six imagined descendants of humanity stand in a gallery, and a scale on the right edge climbs from today's civilization to one with a whole galaxy (the Kardashev scale). Every figure is an original design.
+
 Every colour comes from `lib/theme.ts`, and the accents follow the light that hydrogen gives off. Visitors who prefer less motion, and browsers without WebGL, get the same content as normal sections.
 
 ---
@@ -21,7 +23,7 @@ Every colour comes from `lib/theme.ts`, and the accents follow the light that hy
 - Styling: Tailwind CSS 4 (`@theme` design tokens)
 - 3D and dots: Three.js with React Three Fiber (project scenes), and a small WebGL engine in `lib/dots/` (everything else)
 - Animations: Framer Motion (scroll reveals and mobile menu), GSAP (splash screen)
-- Typography: Bebas Neue, Fraunces, Inter, and Dancing Script loaded via `next/font/google`
+- Typography: Bebas Neue, Fraunces, Inter, Dancing Script, and Pirata One loaded via `next/font/google`
 - Deployment: Vercel with a Namecheap custom domain (`rithikamandiv.me`)
 
 ---
@@ -38,6 +40,8 @@ Pages and sections are React Server Components by default. Client boundaries are
 - `components/skills/`: the skills as energy levels. `EnergyLevels.tsx` holds the text and buttons, and `levelsCanvas.ts` draws the levels and the light behind them
 - `components/history/`: one line through the history and Contact. `lineCanvas.ts` draws it, and `Lane.tsx` marks its places and shows a plain line without JavaScript
 - `components/contact/`: the transmitter (`beacon.ts`, `createBeacon.ts`) and the cable that plugs into the contact cards (`cable.ts`, `ContactCable.tsx`). `AskPanel.tsx` is the dial of questions, answered from `content/answers.ts`, and it asks the transmitter to send through `transmit.ts`
+- `components/figures/`: sculptures made of dots. `scripts/statues.py` sculpts them, `figureDots.ts` reads and lights them, and `createFigures.ts` runs them. Used by `Gallery.tsx`, `MakersHand.tsx` in Skills and `Listener.tsx` in Contact
+- `components/layout/CivilizationScale.tsx`: the scale on the right edge. `content/lore.ts` says which section reaches which type
 - `components/layout/FooterGalaxy.tsx`: the galaxy in the footer, placed by `galaxy.ts`
 - `components/ui/TechText.tsx`: interactive HTML5 canvas particle and glyph-drag headline
 
@@ -88,6 +92,7 @@ rithika-portfolio/
 │   └── page.tsx
 ├── components/
 │   ├── contact/               # transmitter, cable and questions
+│   ├── figures/               # sculptures made of dots, and the gallery
 │   ├── history/               # the line through Education and Certificates
 │   ├── layout/                # menu and footer with the galaxy
 │   ├── opening/               # atom, portrait, cathedral and About
@@ -98,6 +103,7 @@ rithika-portfolio/
 │   └── ui/                    # small shared parts
 ├── content/
 │   ├── answers.ts             # questions and answers in Contact
+│   ├── lore.ts                # the made-up story and the scale
 │   ├── portfolio.ts           # all text
 │   └── tests.ts               # names of all automated tests
 ├── lib/
@@ -110,10 +116,12 @@ rithika-portfolio/
 │   ├── cursor.svg, cursor.png # made by scripts/make-icons.mjs
 │   ├── portrait.webp          # source photo
 │   ├── portrait-bust.webp     # cropped by scripts/portrait-dots.py
-│   └── portrait-dots.bin      # made by scripts/portrait-dots.py
+│   ├── portrait-dots.bin      # made by scripts/portrait-dots.py
+│   └── statues/               # made by scripts/statues.py
 ├── scripts/
 │   ├── make-icons.mjs
-│   └── portrait-dots.py
+│   ├── portrait-dots.py
+│   └── statues.py             # sculpts every figure
 ├── eslint.config.mjs
 ├── next.config.ts
 ├── package.json

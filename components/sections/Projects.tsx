@@ -8,6 +8,7 @@ import F1Controls from "@/components/system-map/scenes/F1Controls";
 import JobEngineControls from "@/components/system-map/scenes/JobEngineControls";
 import StackrunControls from "@/components/system-map/scenes/StackrunControls";
 import ProjectsView from "@/components/system-map/ProjectsView";
+import { LORE } from "@/content/lore";
 import { PROJECTS, type Project, type SceneId } from "@/content/portfolio";
 
 /** Scenes the visitor can try out get controls on their card. */
@@ -29,7 +30,7 @@ function ProjectRow({ project }: { project: Project }) {
 
 export default function Projects() {
   const plain = (
-    <Section id="projects" label="Projects">
+    <Section id="projects" label="Projects" lore={LORE.projects}>
       {PROJECTS.map((project) => (
         <ProjectRow key={project.title} project={project} />
       ))}

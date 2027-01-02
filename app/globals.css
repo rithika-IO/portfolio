@@ -17,6 +17,7 @@
   --font-serif: var(--font-fraunces);
   --font-display: var(--font-bebas);
   --font-script: var(--font-dancing-script);
+  --font-gothic: var(--font-pirata);
 }
 
 /* The animated opening. Without it, the hero and About simply follow each other.
@@ -120,4 +121,13 @@ html[data-splash] body::before {
   from {
     opacity: 0;
   }
+}
+
+/* ── The scale of civilizations along the right edge ── */
+
+.scale-marks {
+  background: repeating-linear-gradient(
+    var(--muted) 0 1px,
+    transparent 1px calc(100% / 46)
+  );
 }

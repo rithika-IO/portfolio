@@ -1,3 +1,5 @@
+import LoreLine from "@/components/ui/LoreLine";
+import { LORE } from "@/content/lore";
 import { ABOUT } from "@/content/portfolio";
 
 /**
@@ -17,6 +19,9 @@ export default function About() {
         data-about-content=""
         className="max-w-2xl origin-left live:md:w-[52%] live:md:max-w-4xl"
       >
+        <LoreLine className="mb-4 md:mb-6 live:[@media(max-height:700px)]:hidden">
+          {LORE.about}
+        </LoreLine>
         <p className="font-serif text-[clamp(1.7rem,3.3vw,3.5rem)] leading-[1.14] tracking-tight text-balance">
           {ABOUT.focus}
         </p>
