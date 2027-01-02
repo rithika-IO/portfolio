@@ -4,6 +4,7 @@ import {
   CONTACT,
   CV,
   EDUCATION,
+  FROM_COURSES,
   PROJECTS,
   SKILLS,
   SOCIALS,
@@ -38,7 +39,12 @@ export const FACTS = [
   ),
   section(
     "Skills",
-    SKILLS.map(({ title, items }) => `- ${title}: ${items.join(", ")}`),
+    SKILLS.map(({ title, items }) => {
+      const names = items.map((item) =>
+        FROM_COURSES.includes(item) ? `${item} (studied in a course)` : item,
+      );
+      return `- ${title}: ${names.join(", ")}`;
+    }),
   ),
   section(
     "Education",
