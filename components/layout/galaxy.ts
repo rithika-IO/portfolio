@@ -71,8 +71,20 @@ export const GALAXY_SHADER = `
   attribute vec4 aStar, aTone;
   uniform vec2 uSize, uMiddle, uEye;
   uniform vec4 uWords;
+  /** Place and scale of the last human, in pixels. See scripts/statues.py. */
+  uniform vec3 uHuman;
   uniform float uScale, uTime, uLit, uPixelRatio, uDotSize;
   varying vec4 dot_;
+
+  /** 0 behind the last human, and 1 beside it. */
+  float beside(vec2 p) {
+    float head = length((p - vec2(0.0, 0.74)) / vec2(0.27, 0.37)) - 1.0;
+    float body = p.y < -0.5
+      ? 0.82 + (-0.5 - p.y) * 0.16
+      : mix(0.82, 0.24, pow(clamp((p.y + 0.5) / 0.36, 0.0, 1.0), 0.7));
+    body = mix(body, 0.11, smoothstep(-0.14, -0.06, p.y)) * step(p.y, 0.6);
+    return smoothstep(0.0, 0.06, min(head, abs(p.x) - body));
+  }
 
   void main() {
     float seed = aStar.w;
@@ -105,6 +117,7 @@ export const GALAXY_SHADER = `
     // Darker behind the words, so they stay easy to read.
     vec2 away = abs(place - uWords.xy) / uWords.zw;
     alpha *= mix(0.34, 1.0, smoothstep(0.7, 1.25, max(away.x, away.y)));
+    alpha *= beside((place - uHuman.xy) / uHuman.z * vec2(1.0, -1.0));
     gl_Position = vec4(place / uSize * vec2(2.0, -2.0) + vec2(-1.0, 1.0), 0.0, 1.0);
     gl_PointSize = uPixelRatio * uDotSize * size * (1.0 + flash * 0.5) * 1.35;
     dot_ = vec4(aTone.rgb, clamp(alpha, 0.0, 1.0));

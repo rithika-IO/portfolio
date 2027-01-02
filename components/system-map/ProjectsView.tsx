@@ -8,6 +8,8 @@ import {
   type ReactNode,
 } from "react";
 import type { SceneId } from "@/content/portfolio";
+import { LORE } from "@/content/lore";
+import LoreLine from "@/components/ui/LoreLine";
 import { SectionTitle } from "@/components/ui/Section";
 import SystemMap from "./SystemMap";
 import { is3DAllowed, use3DAllowed } from "./use3DAllowed";
@@ -59,7 +61,8 @@ export default function ProjectsView({
   return (
     <section id="projects" className="scroll-mt-20">
       <div className="mx-auto max-w-7xl px-6 pt-24 pb-12 md:pb-16">
-        <SectionTitle>Projects</SectionTitle>
+        <LoreLine className="mb-5">{LORE.projects}</LoreLine>
+            <SectionTitle>Projects</SectionTitle>
       </div>
 
       <SystemMap scenes={scenes} cards={cards} onFailure={handleFailure} />

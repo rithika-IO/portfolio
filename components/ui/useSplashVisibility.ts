@@ -3,18 +3,20 @@
 import { useSyncExternalStore, useCallback, useState } from "react";
 
 const SESSION_KEY = "hasVisitedPortfolio";
-const DISMISSED_EVENT = "splash-dismissed";
+const REVEALED_EVENT = "splash-revealed";
 
-/** Calls back once the splash screen is gone, or right away without one. */
+/** Calls back once the splash screen lets the page start, or right away without one. */
 export function afterSplash(callback: () => void, signal: AbortSignal) {
   if (sessionStorage.getItem(SESSION_KEY) !== null) callback();
   else {
-    window.addEventListener(DISMISSED_EVENT, callback, { once: true, signal });
+    window.addEventListener(REVEALED_EVENT, callback, { once: true, signal });
   }
 }
 
 export function useSplashVisibility() {
   const [dismissed, setDismissed] = useState(false);
+  /** The page has started, while the splash screen is still in front of it. */
+  const [revealed, setRevealed] = useState(false);
 
   // useSyncExternalStore is designed for reading from external (non-React) stores
   // in an SSR-safe way. It takes three arguments:
@@ -29,12 +31,22 @@ export function useSplashVisibility() {
     () => true                                          // server snapshot: assume visited → no splash
   );
 
-  const dismiss = useCallback(() => {
+  const reveal = useCallback(() => {
+    if (sessionStorage.getItem(SESSION_KEY) !== null) return;
     sessionStorage.setItem(SESSION_KEY, "true");
-    delete document.documentElement.dataset.splash;
-    setDismissed(true);
-    window.dispatchEvent(new Event(DISMISSED_EVENT));
+    setRevealed(true);
+    window.dispatchEvent(new Event(REVEALED_EVENT));
   }, []);
 
-  return { shouldShow: !hasVisited && !dismissed, dismiss } as const;
+  const dismiss = useCallback(() => {
+    delete document.documentElement.dataset.splash;
+    reveal();
+    setDismissed(true);
+  }, [reveal]);
+
+  return {
+    shouldShow: (!hasVisited || revealed) && !dismissed,
+    reveal,
+    dismiss,
+  } as const;
 }

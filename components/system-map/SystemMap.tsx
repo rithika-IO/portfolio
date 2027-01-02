@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { SceneId } from "@/content/portfolio";
+import Plaque from "@/components/ui/Plaque";
 import MapErrorBoundary from "./MapErrorBoundary";
 import { CARD_LEFT, CARD_WIDTH } from "./layout";
 
@@ -80,13 +81,13 @@ export default function SystemMap({
         {cards.map((card, index) => (
           <div key={index} data-map-stop="" className="h-[350svh] pt-24">
             <div
-              className="pointer-events-auto sticky top-24 max-h-[calc(100svh-8rem)] overflow-y-auto rounded-3xl border border-red/40 bg-void p-7 shadow-[0_0_60px_-10px] shadow-red/45 text-bone xl:p-9"
+              className="pointer-events-auto sticky top-24 text-bone"
               style={{
                 marginLeft: `${CARD_LEFT * 100}%`,
                 width: `${CARD_WIDTH * 100}%`,
               }}
             >
-              {card}
+              <Plaque className="max-h-[calc(100svh-7.5rem)]">{card}</Plaque>
             </div>
           </div>
         ))}

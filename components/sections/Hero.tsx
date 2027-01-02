@@ -46,10 +46,10 @@ export default function Hero() {
         className="absolute inset-x-0 bottom-0 z-15 hidden h-[42%] bg-linear-to-b from-transparent to-void/90 to-45% live:max-md:block"
       />
 
-      <p className={`${INTRO} live:bottom-[calc(3svh+5.4rem)] live:md:bottom-[9svh] live:md:left-[max(1.5rem,3.2vw)]`}>
+      <p className={`${INTRO} live:bottom-[calc(3svh+5.4rem)] live:md:bottom-[max(9svh,7rem)] live:md:left-[max(1.5rem,3.2vw)]`}>
         {HERO.intro[0]}
       </p>
-      <p className={`${INTRO} text-bone/85 live:bottom-[3svh] live:md:right-[max(1.5rem,3.2vw)] live:md:bottom-[9svh]`}>
+      <p className={`${INTRO} text-bone/85 live:bottom-[3svh] live:md:right-[max(1.5rem,3.2vw)] live:md:bottom-[max(9svh,7rem)]`}>
         {HERO.intro[1]}
       </p>
     </section>

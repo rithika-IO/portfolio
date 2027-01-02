@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import LoreLine from "@/components/ui/LoreLine";
 import type { TestSuite } from "@/content/tests";
 import { rgb } from "@/lib/dots/pen";
 import { PALETTE } from "@/lib/theme";
@@ -16,6 +17,7 @@ const SUITES = [
 ] as const;
 
 interface TestSwarmProps {
+  lore: string;
   statement: string;
   suites: readonly TestSuite[];
 }
@@ -25,7 +27,7 @@ interface TestSwarmProps {
  * scroll reaches it, and then locks to one place: the test passes. Without
  * WebGL or JavaScript, the same tests are a wall of squares.
  */
-export default function TestSwarm({ statement, suites }: TestSwarmProps) {
+export default function TestSwarm({ lore, statement, suites }: TestSwarmProps) {
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const countRef = useRef<HTMLSpanElement>(null);
@@ -79,9 +81,12 @@ export default function TestSwarm({ statement, suites }: TestSwarmProps) {
 
   return (
     <div className="mx-auto grid max-w-7xl gap-x-8 gap-y-10 px-6 py-20 md:py-28 lg:grid-cols-[9fr_13fr]">
-      <p className="font-serif text-[clamp(1.75rem,3.1vw,3.25rem)] leading-[1.14] font-semibold tracking-tight text-pretty text-bone">
-        {statement}
-      </p>
+      <div>
+        <LoreLine className="mb-5">{lore}</LoreLine>
+        <p className="font-serif text-[clamp(1.75rem,3.1vw,3.25rem)] leading-[1.14] font-semibold tracking-tight text-pretty text-bone">
+          {statement}
+        </p>
+      </div>
 
       <div
         ref={stageRef}

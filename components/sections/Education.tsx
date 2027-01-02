@@ -1,4 +1,5 @@
 import HistoryRow, { HistoryEntry } from "@/components/history/HistoryRow";
+import LoreLine from "@/components/ui/LoreLine";
 import { SectionTitle } from "@/components/ui/Section";
 import { EDUCATION, RECORD } from "@/content/portfolio";
 
@@ -6,10 +7,10 @@ import { EDUCATION, RECORD } from "@/content/portfolio";
 export default function Education() {
   return (
     <section id="education" className="relative scroll-mt-28">
-      <p className="max-w-[24ch] font-serif text-2xl leading-snug text-balance text-muted md:max-w-none md:text-3xl">
+      <LoreLine className="max-w-[20ch] leading-[1.15]! text-balance md:max-w-none">
         {RECORD}
-      </p>
-      <div className="mt-5 pb-28 md:mt-7 md:pb-44">
+      </LoreLine>
+      <div className="mt-5 pb-28 md:mt-7 md:pb-54">
         <SectionTitle>Education</SectionTitle>
       </div>
       <ol>

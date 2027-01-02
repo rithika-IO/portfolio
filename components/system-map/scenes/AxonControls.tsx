@@ -17,7 +17,7 @@ import { showRunning } from "./showRunning";
 const PAD = 168;
 const PEN = 15;
 const BUTTON =
-  "rounded-lg px-3 py-1.5 font-display text-base tracking-wide transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bone";
+  "rounded-xs px-3 py-1.5 font-display text-base tracking-wide transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bone";
 
 function percent(chance: number) {
   // Rounding to 100% would claim that the network is never wrong.
@@ -149,7 +149,7 @@ export default function AxonControls() {
   };
 
   return (
-    <div className="mt-6 flex gap-5 border-t border-dashed border-bone/25 pt-5">
+    <div className="mt-5 low:mt-3 flex gap-5">
       <canvas
         ref={padRef}
         width={PAD}
@@ -161,12 +161,12 @@ export default function AxonControls() {
         onPointerMove={handleMove}
         onPointerUp={handleUp}
         onPointerCancel={handleUp}
-        className="size-36 shrink-0 touch-none rounded-lg border border-bone/40 bg-panel select-none"
+        className="size-32 shrink-0 touch-none rounded-xs border border-dashed border-brass/80 bg-panel select-none"
       />
       <div className="min-w-0">
         <p
           aria-live="polite"
-          className="min-h-[5.5rem] text-sm leading-relaxed text-bone/80"
+          className="min-h-[4.25rem] text-sm leading-relaxed text-bone/80"
         >
           {status}
         </p>

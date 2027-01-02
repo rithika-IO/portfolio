@@ -1,4 +1,5 @@
 import TestSwarm from "@/components/tests/TestSwarm";
+import { LORE } from "@/content/lore";
 import { ABOUT } from "@/content/portfolio";
 import { TEST_SUITES } from "@/content/tests";
 
@@ -6,10 +7,11 @@ import { TEST_SUITES } from "@/content/tests";
 export default function Quality() {
   return (
     <section
+      id="tests"
       aria-label="Software quality"
       className="overflow-hidden border-t border-void bg-void"
     >
-      <TestSwarm statement={ABOUT.quality} suites={TEST_SUITES} />
+      <TestSwarm lore={LORE.tests} statement={ABOUT.quality} suites={TEST_SUITES} />
     </section>
   );
 }

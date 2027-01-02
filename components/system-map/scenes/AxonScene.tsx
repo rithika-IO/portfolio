@@ -4,6 +4,7 @@ import AnswerBars from "../parts/AnswerBars";
 import DigitField from "../parts/DigitField";
 import Glow from "../parts/Glow";
 import Hall from "../parts/Hall";
+import Keepers from "../parts/Keepers";
 import Label from "../parts/Label";
 import LossSlope from "../parts/LossSlope";
 import NeuronGlobe from "../parts/NeuronGlobe";
@@ -49,6 +50,7 @@ export default function AxonScene({ progress }: SceneProps) {
   return (
     <>
       <Hall progress={progress} range={LIGHTS_ON} />
+      <Keepers progress={progress} range={LIGHTS_ON} />
       <AxonMachine progress={progress} forward={forward} backward={backward} />
       <Glow
         progress={progress}

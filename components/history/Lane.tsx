@@ -1,4 +1,5 @@
 import type { Accent } from "@/lib/theme";
+import LancetWindow from "./LancetWindow";
 
 const TEXT: Record<Accent, string> = {
   cyan: "text-cyan",
@@ -61,6 +62,7 @@ export default function Lane({
       data-branch={branch}
       className="relative"
     >
+      <LancetWindow hasTop={isFirst} hasSill={isLast} />
       <span data-main="" className="absolute left-(--main) size-0" />
       <div className="group-data-live/line:hidden">
         {branch && (

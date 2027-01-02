@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { createQualityGuard } from "@/lib/dots/quality";
 import { createDotRenderer } from "@/lib/dots/renderer";
 import { buildGalaxy, GALAXY_SHADER } from "./galaxy";
+import { HALO, placeHuman } from "./placeHuman";
 
 const MAX_DPR = 1.75;
 const PHONE = 768;
@@ -38,6 +39,7 @@ export default function FooterGalaxy() {
       let height = 1;
       let pixelRatio = 1;
       let wordsBox: readonly number[] = [0, 0, 1, 1];
+      let human: readonly [number, number, number] = [0, 0, 1];
       let lit = 0;
       let time = 0;
       let lastFrame = 0;
@@ -57,6 +59,8 @@ export default function FooterGalaxy() {
           box.width / 2 + 20,
           box.height / 2 + 10,
         ];
+        const { x, y, scale } = placeHuman(footer);
+        human = [x, y, scale];
         pixelRatio = Math.min(window.devicePixelRatio || 1, MAX_DPR) * quality.level;
         renderer.resize(width, height, pixelRatio);
       };
@@ -79,9 +83,11 @@ export default function FooterGalaxy() {
         renderer.draw(
           {
             uSize: [width, height],
-            uMiddle: [width / 2, wordsBox[1]],
+            // Its bright middle is a halo around the head of the last human.
+            uMiddle: [human[0], human[1] - HALO * human[2]],
             uEye: eye,
             uWords: wordsBox,
+            uHuman: human,
             uScale: Math.max(width * 0.5, height * 0.52),
             uTime: time,
             // A little above 1, so the last flash fades out.

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Dancing_Script, Bebas_Neue, Fraunces } from "next/font/google";
+import { Inter, Dancing_Script, Bebas_Neue, Fraunces, Pirata_One } from "next/font/google";
 import "./globals.css";
 import CursorLabel from "@/components/ui/CursorLabel";
 import SplashScreen from "@/components/ui/SplashScreen";
@@ -24,6 +24,13 @@ const bebasNeue = Bebas_Neue({
 
 const fraunces = Fraunces({
   variable: "--font-fraunces",
+  subsets: ["latin"],
+});
+
+/** Only for the short lines of the story. */
+const pirataOne = Pirata_One({
+  weight: "400",
+  variable: "--font-pirata",
   subsets: ["latin"],
 });
 
@@ -89,7 +96,7 @@ export default function RootLayout({
       // SPLASH_COVER adds an attribute before React starts.
       suppressHydrationWarning
       style={THEME_VARIABLES}
-      className={`${inter.variable} ${dancingScript.variable} ${bebasNeue.variable} ${fraunces.variable} h-full antialiased`}
+      className={`${inter.variable} ${dancingScript.variable} ${bebasNeue.variable} ${fraunces.variable} ${pirataOne.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-[family-name:var(--font-inter)]">
         <script dangerouslySetInnerHTML={{ __html: SPLASH_COVER }} />

@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Accent } from "@/lib/theme";
+import { reach } from "./reach";
 import { createLevelsCanvas, type LevelsCanvas } from "./levelsCanvas";
 
 /** Set as text colour, so electrons and ports can use currentColor. */
@@ -99,6 +100,18 @@ export default function EnergyLevels({ levels, projects }: EnergyLevelsProps) {
   useEffect(() => {
     levelsRef.current?.show(beams);
   }, [beams]);
+
+  const skillName = active?.kind === "skill" ? active.name : null;
+  useEffect(() => {
+    const level = levels.findIndex(
+      ({ skills }) => skillName !== null && skills.includes(skillName),
+    );
+    if (!panelRef.current) return;
+    reach(
+      panelRef.current,
+      level === -1 ? null : { level, color: levels[level].color },
+    );
+  }, [skillName, levels]);
 
   const litSkills = new Set(beams.map(({ skill }) => skill));
   const litProjects = new Set(beams.map(({ project }) => project));

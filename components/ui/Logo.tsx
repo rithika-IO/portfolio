@@ -2,7 +2,6 @@ import { useId } from "react";
 import {
   GEAR,
   GEAR_LIGHT,
-  GEAR_RIM,
   LETTERS,
   LETTERS_HEIGHT,
   LETTERS_TOP,
@@ -10,10 +9,7 @@ import {
 } from "@/lib/logo";
 import { PALETTE } from "@/lib/theme";
 
-/**
- * The RW logo. SplashScreen animates its parts, which it finds by [data-gear],
- * [data-rim], [data-letters] and [data-light].
- */
+/** The RW logo: the letters inside a gear. */
 export default function Logo({ className }: { className?: string }) {
   const id = useId();
 
@@ -26,7 +22,6 @@ export default function Logo({ className }: { className?: string }) {
     >
       <defs>
         <linearGradient
-          data-light=""
           id={`${id}light`}
           gradientUnits="userSpaceOnUse"
           x1="0"
@@ -42,25 +37,14 @@ export default function Logo({ className }: { className?: string }) {
           <rect y={LETTERS_TOP} width="100" height={LETTERS_HEIGHT} />
         </clipPath>
       </defs>
-      <path data-gear="" d={GEAR} fill={`url(#${id}light)`} fillRule="evenodd" />
-      <path
-        data-rim=""
-        d={GEAR_RIM}
-        fill="none"
-        stroke={`url(#${id}light)`}
-        strokeWidth="0.8"
-        pathLength="1"
-        opacity="0"
-      />
+      <path d={GEAR} fill={`url(#${id}light)`} fillRule="evenodd" />
       <g clipPath={`url(#${id}cut)`}>
         <path
-          data-letters=""
           d={LETTERS}
           fill="none"
           stroke={PALETTE.bone}
           strokeWidth={LETTER_WIDTH}
           strokeMiterlimit="8"
-          pathLength="1"
         />
       </g>
     </svg>

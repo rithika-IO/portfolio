@@ -13,12 +13,19 @@ interface SkillCategory {
 /** Projects with a 3D scene. See components/system-map/scenes/registry.ts. */
 export type SceneId = "axon" | "codeguardian" | "f1" | "jobengine" | "stackrun";
 
+/** One part of a project, such as the frontend, and what it is built with. */
+export interface StackPart {
+  part: string;
+  items: readonly string[];
+}
+
 export interface Project {
   title: string;
   year: string;
   desc: string;
   points: readonly string[];
-  tags: readonly string[];
+  /** The technologies, in the parts that the project is made of. */
+  stack: readonly StackPart[];
   github: string;
   /** Skills this repository really contains. Drives the beams in Skills. */
   uses: readonly SkillName[];
@@ -86,6 +93,12 @@ export const ABOUT: AboutContent = {
     "A hydrogen atom in its 3d state. Each dot is a place the electron could be found if you looked.",
 };
 
+export const CONTACT = {
+  openTo:
+    "I'm open to internships, collaborations and interesting projects.",
+  bestWay: "The fastest way to reach me is email.",
+} as const;
+
 export const NAV_LINKS: readonly NavLink[] = [
   { href: "#about", label: "About" },
   { href: "#skills", label: "Skills" },
@@ -117,12 +130,12 @@ export const SOCIALS: readonly SocialLink[] = [
 /** Shown from top to bottom in this order. */
 export const SKILLS = [
   { title: "Programming Languages", items: ["Java", "Python", "JavaScript", "TypeScript", "C#", "Go", "C++"] },
-  { title: "Backend & Frameworks", items: ["Node.js", "Express", "PHP", ".NET", "ASP.NET Core", "Spring Boot", "Entity Framework Core", "Hibernate", "Prisma", "BullMQ", "FastAPI"] },
-  { title: "Frontend", items: ["HTML", "CSS", "React", "Next.js", "Tailwind CSS", "Vite", "TanStack Query", "React Router", "GSAP", "Three.js", "shadcn/ui", "Leaflet"] },
-  { title: "Data & Machine Learning", items: ["Pandas", "NumPy", "Scikit-learn", "FastF1", "Data Analysis", "Classification", "Regression", "Clustering", "Ensemble Methods", "Neural Networks", "MLOps", "Cloud ML"] },
-  { title: "LLM Applications", items: ["Prompt Engineering", "RAG Systems", "LangChain", "LangGraph", "Pydantic", "Structured Output", "Tool Calling", "AI Agents", "OpenAI API", "NVIDIA NIM", "Gradio"] },
-  { title: "Databases", items: ["PostgreSQL", "MySQL", "MariaDB", "SQLite", "MongoDB", "Redis"] },
-  { title: "Testing", items: ["JUnit", "Mockito", "xUnit", "Testcontainers", "pytest", "Vitest", "GoogleTest"] },
+  { title: "Backend & Frameworks", items: ["Node.js", "Express", "PHP", ".NET", "ASP.NET Core", "Spring Boot", "Entity Framework Core", "Hibernate", "Prisma", "BullMQ", "FastAPI", "Socket.IO", "WebSockets"] },
+  { title: "Frontend", items: ["HTML", "CSS", "React", "Next.js", "Tailwind CSS", "Vite", "TanStack Query", "React Router", "GSAP", "Three.js", "React Three Fiber", "Framer Motion", "shadcn/ui", "Radix UI", "Recharts", "Axios", "Leaflet", "EJS", "jQuery", "JavaFX"] },
+  { title: "Data & Machine Learning", items: ["Pandas", "NumPy", "Scikit-learn", "FastF1", "Streamlit", "Altair", "Data Analysis", "Classification", "Regression", "Clustering", "Ensemble Methods", "Neural Networks", "MLOps", "Cloud ML"] },
+  { title: "LLM Applications", items: ["Prompt Engineering", "RAG Systems", "LangChain", "LangGraph", "Pydantic", "Structured Output", "Tool Calling", "AI Agents", "OpenAI API", "OpenRouter", "NVIDIA NIM", "Gradio"] },
+  { title: "Databases", items: ["PostgreSQL", "MySQL", "MariaDB", "SQLite", "MongoDB", "Redis", "Flyway"] },
+  { title: "Testing", items: ["JUnit", "Mockito", "MockMvc", "xUnit", "Testcontainers", "pytest", "Vitest", "GoogleTest"] },
   { title: "Tools", items: ["Git", "GitHub", "VS Code", "IntelliJ IDEA", "Figma", "Maven", "Vercel", "Docker", "GitHub Actions", "ESLint", "Semgrep", "Railway", "Rider", "Ruff", "golangci-lint", "SonarQube Cloud", "CMake", "Jupyter Notebook"] },
 ] as const satisfies readonly SkillCategory[];
 
@@ -140,7 +153,11 @@ export const PROJECTS: readonly Project[] = [
       "Made matrix multiplication up to 27.7 times faster than the simple triple loop by working in cache-sized tiles, which helped cut an epoch from about 13 seconds to 1.2.",
       "Covered the engine with 337 automated tests, run with memory and undefined-behaviour checks in CI on Linux and macOS, and released it as version 1.0.0.",
     ],
-    tags: ["C++20", "Deep Learning", "Autograd", "CMake", "GoogleTest"],
+    stack: [
+      { part: "Language", items: ["C++20"] },
+      { part: "Build", items: ["CMake", "GitHub Actions"] },
+      { part: "Testing", items: ["GoogleTest", "CTest", "AddressSanitizer", "UndefinedBehaviorSanitizer"] },
+    ],
     github: "https://github.com/rithika-IO/axon",
     uses: ["C++", "Neural Networks", "CMake", "GoogleTest", "GitHub Actions", "Git", "GitHub"],
     scene: "axon",
@@ -155,9 +172,15 @@ export const PROJECTS: readonly Project[] = [
       "Normalized ESLint and Semgrep output into a common finding representation, stored in PostgreSQL via Prisma.",
       "Deliberately separated deterministic finding detection from AI explanation, using an AI provider only to explain findings that already exist.",
     ],
-    tags: ["React", "TypeScript", "Express", "PostgreSQL", "Redis", "BullMQ", "Semgrep"],
+    stack: [
+      { part: "Frontend", items: ["React", "TypeScript", "Vite", "Tailwind CSS", "React Router", "TanStack Query", "shadcn/ui", "Radix UI", "React Bits", "Bklit charts", "Lucide", "Three.js", "GSAP"] },
+      { part: "Backend", items: ["Node.js", "Express", "TypeScript", "BullMQ", "Argon2id", "GitHub OAuth"] },
+      { part: "Data", items: ["PostgreSQL", "Prisma", "Redis"] },
+      { part: "Analysis", items: ["ESLint", "Semgrep", "OpenRouter"] },
+      { part: "Tools", items: ["Docker Compose"] },
+    ],
     github: "https://github.com/rithika-IO/codeguardian-ai",
-    uses: ["React", "Tailwind CSS", "Vite", "TanStack Query", "React Router", "shadcn/ui", "Node.js", "Express", "Prisma", "BullMQ", "TypeScript", "PostgreSQL", "Redis", "Docker", "ESLint", "Semgrep", "Git", "GitHub"],
+    uses: ["React", "Tailwind CSS", "Vite", "TanStack Query", "React Router", "shadcn/ui", "Node.js", "Express", "Prisma", "BullMQ", "TypeScript", "PostgreSQL", "Redis", "Docker", "ESLint", "Semgrep", "Radix UI", "Three.js", "React Three Fiber", "OpenRouter", "GSAP", "Git", "GitHub"],
     scene: "codeguardian",
   },
   {
@@ -170,9 +193,15 @@ export const PROJECTS: readonly Project[] = [
       "Designed a dashboard surfacing security alerts, threat summaries, and log statistics in real time.",
       "Exposed a RESTful API for log ingestion, querying, and alert management.",
     ],
-    tags: ["React", "Node.js", "Express", "PostgreSQL", "JWT", "REST API"],
+    stack: [
+      { part: "Frontend", items: ["React", "TypeScript", "Vite", "Tailwind CSS", "React Router", "Axios", "Framer Motion", "Recharts", "Lucide"] },
+      { part: "Backend", items: ["Node.js", "Express", "TypeScript", "Socket.IO", "JSON Web Tokens", "bcryptjs", "Multer"] },
+      { part: "Data", items: ["PostgreSQL"] },
+      { part: "Analysis", items: ["Python", "Pandas", "NumPy", "Scikit-learn"] },
+      { part: "Tools", items: ["Docker"] },
+    ],
     github: "https://github.com/rithika-IO/cyber-log-analyzer",
-    uses: ["React", "Tailwind CSS", "Vite", "React Router", "Node.js", "Express", "Python", "TypeScript", "PostgreSQL", "Vercel", "Docker", "ESLint", "Railway", "Pandas", "NumPy", "Scikit-learn", "Git", "GitHub"],
+    uses: ["React", "Tailwind CSS", "Vite", "React Router", "Node.js", "Express", "Python", "TypeScript", "PostgreSQL", "Vercel", "Docker", "ESLint", "Railway", "Pandas", "NumPy", "Scikit-learn", "Axios", "Framer Motion", "Recharts", "Socket.IO", "Git", "GitHub"],
   },
   {
     title: "BudgetWise",
@@ -184,9 +213,14 @@ export const PROJECTS: readonly Project[] = [
       "Used PostgreSQL for structured financial data storage.",
       "Integrated a Python FastAPI microservice for budget forecasting and overspending prediction.",
     ],
-    tags: ["React", "TypeScript", "Node.js", "Express", "PostgreSQL", "Python", "FastAPI"],
+    stack: [
+      { part: "Frontend", items: ["React", "TypeScript", "Vite", "React Router", "Recharts"] },
+      { part: "Backend", items: ["Node.js", "Express", "TypeScript"] },
+      { part: "Data", items: ["PostgreSQL"] },
+      { part: "Forecast", items: ["Python", "FastAPI"] },
+    ],
     github: "https://github.com/rithika-IO/budgetwise",
-    uses: ["CSS", "React", "Vite", "React Router", "Node.js", "Express", "FastAPI", "Python", "TypeScript", "PostgreSQL", "ESLint", "Pydantic", "Git", "GitHub"],
+    uses: ["CSS", "React", "Vite", "React Router", "Node.js", "Express", "FastAPI", "Python", "TypeScript", "PostgreSQL", "ESLint", "Pydantic", "Recharts", "Git", "GitHub"],
   },
   {
     title: "F1 Winner Prediction System",
@@ -198,9 +232,13 @@ export const PROJECTS: readonly Project[] = [
       "Trained and evaluated classification models with Scikit-learn, optimising for prediction accuracy.",
       "Built an end-to-end prediction pipeline covering data ingestion, preprocessing, and inference.",
     ],
-    tags: ["Python", "FastF1", "Pandas", "Scikit-learn", "Machine Learning"],
+    stack: [
+      { part: "Data", items: ["Python", "FastF1", "Pandas", "NumPy"] },
+      { part: "Model", items: ["Scikit-learn", "Joblib"] },
+      { part: "Dashboard", items: ["Streamlit", "Altair"] },
+    ],
     github: "https://github.com/rithika-IO/F1-winner-prediction",
-    uses: ["Python", "Pandas", "NumPy", "Scikit-learn", "FastF1", "Data Analysis", "Classification", "Ensemble Methods", "Git", "GitHub"],
+    uses: ["Python", "Pandas", "NumPy", "Scikit-learn", "FastF1", "Data Analysis", "Classification", "Ensemble Methods", "Streamlit", "Altair", "Git", "GitHub"],
     scene: "f1",
   },
   {
@@ -213,9 +251,15 @@ export const PROJECTS: readonly Project[] = [
       "Implemented full appointment and insurance-claim lifecycles with strict validation and structured API error handling.",
       "Covered the backend with 83 automated tests using JUnit 5, Mockito, and MockMvc, run automatically via GitHub Actions CI.",
     ],
-    tags: ["Java", "JavaFX", "Spring Boot", "PostgreSQL", "REST API"],
+    stack: [
+      { part: "Desktop", items: ["Java", "JavaFX", "Java HTTP Client", "Jackson"] },
+      { part: "Backend", items: ["Spring Boot", "Spring Web MVC", "Spring Data JPA", "Hibernate", "Jakarta Validation"] },
+      { part: "Data", items: ["PostgreSQL", "Flyway"] },
+      { part: "Testing", items: ["JUnit 5", "Mockito", "MockMvc"] },
+      { part: "Tools", items: ["Maven", "GitHub Actions"] },
+    ],
     github: "https://github.com/rithika-IO/CareNexus",
-    uses: ["Spring Boot", "Hibernate", "Java", "PostgreSQL", "Maven", "GitHub Actions", "JUnit", "Mockito", "Git", "GitHub"],
+    uses: ["Spring Boot", "Hibernate", "Java", "PostgreSQL", "Maven", "GitHub Actions", "JUnit", "Mockito", "JavaFX", "Flyway", "MockMvc", "Git", "GitHub"],
   },
   {
     title: "JobEngine",
@@ -227,7 +271,12 @@ export const PROJECTS: readonly Project[] = [
       "Designed a generic handler-registration system so new job types require no changes to the engine itself.",
       "Covered the system with 73 automated tests, including integration tests run against real PostgreSQL via Testcontainers.",
     ],
-    tags: ["C#", ".NET", "PostgreSQL", "React", "TypeScript"],
+    stack: [
+      { part: "Engine", items: ["C#", ".NET", "ASP.NET Core", "Docker Compose"] },
+      { part: "Dashboard", items: ["React", "TypeScript", "Vite", "Tailwind CSS", "TanStack Query", "React Router"] },
+      { part: "Data", items: ["PostgreSQL", "Entity Framework Core", "Npgsql"] },
+      { part: "Testing", items: ["xUnit", "Testcontainers", "WebApplicationFactory"] },
+    ],
     github: "https://github.com/rithika-IO/JobEngine",
     uses: ["React", "Tailwind CSS", "Vite", "TanStack Query", "React Router", ".NET", "ASP.NET Core", "Entity Framework Core", "C#", "TypeScript", "PostgreSQL", "Docker", "ESLint", "xUnit", "Testcontainers", "Git", "GitHub"],
     scene: "jobengine",
@@ -242,9 +291,14 @@ export const PROJECTS: readonly Project[] = [
       "Handled upstream failures deliberately: OAuth2 token caching with one bounded retry on 401, rate-limit pauses on 429, and stale-snapshot resends so the interface shows a delayed state instead of a blank map.",
       "Tested without touching the network using an httpx mock transport and an application factory, with Ruff, ESLint, pytest, Vitest and SonarQube Cloud enforced in GitHub Actions CI.",
     ],
-    tags: ["Python", "FastAPI", "React", "TypeScript", "WebSockets"],
+    stack: [
+      { part: "Frontend", items: ["React", "TypeScript", "Vite", "Tailwind CSS", "Leaflet", "React Leaflet", "OpenStreetMap"] },
+      { part: "Backend", items: ["Python", "FastAPI", "WebSockets", "Pydantic", "httpx"] },
+      { part: "Testing", items: ["pytest", "pytest-asyncio", "Vitest"] },
+      { part: "Quality", items: ["Ruff", "ESLint", "SonarQube Cloud", "GitHub Actions"] },
+    ],
     github: "https://github.com/rithika-IO/aircraft-tracker",
-    uses: ["React", "Tailwind CSS", "Vite", "Leaflet", "FastAPI", "Python", "TypeScript", "GitHub Actions", "ESLint", "Ruff", "SonarQube Cloud", "pytest", "Vitest", "Pydantic", "Git", "GitHub"],
+    uses: ["React", "Tailwind CSS", "Vite", "Leaflet", "FastAPI", "Python", "TypeScript", "GitHub Actions", "ESLint", "Ruff", "SonarQube Cloud", "pytest", "Vitest", "Pydantic", "WebSockets", "Git", "GitHub"],
   },
   {
     title: "stackrun",
@@ -256,7 +310,12 @@ export const PROJECTS: readonly Project[] = [
       "Added strict YAML config validation that rejects unknown fields and reports every mistake at once, with aligned, colour-coded log prefixes per service.",
       "Shipped as a single binary with prebuilt macOS and Linux releases, tested with Go's race detector, and linted with golangci-lint in CI on Linux and macOS.",
     ],
-    tags: ["Go", "CLI", "Concurrency", "Process Management", "GitHub Actions"],
+    stack: [
+      { part: "Language", items: ["Go"] },
+      { part: "Libraries", items: ["Cobra", "go-yaml"] },
+      { part: "Testing", items: ["Go race detector"] },
+      { part: "Quality", items: ["golangci-lint", "SonarQube Cloud", "GitHub Actions"] },
+    ],
     github: "https://github.com/rithika-IO/stackrun",
     uses: ["Go", "GitHub Actions", "golangci-lint", "SonarQube Cloud", "Git", "GitHub"],
     scene: "stackrun",
@@ -270,9 +329,13 @@ export const PROJECTS: readonly Project[] = [
       "Implemented AJAX-powered dynamic updates without full page reloads.",
       "Rendered views server-side using EJS templates for fast initial loads.",
     ],
-    tags: ["Node.js", "Express", "SQLite", "EJS", "jQuery"],
+    stack: [
+      { part: "Frontend", items: ["EJS", "HTML", "CSS", "JavaScript", "jQuery"] },
+      { part: "Backend", items: ["Node.js", "Express"] },
+      { part: "Data", items: ["SQLite"] },
+    ],
     github: "https://github.com/rithika-IO/expenseRecorder",
-    uses: ["HTML", "CSS", "JavaScript", "Node.js", "Express", "SQLite", "Git", "GitHub"],
+    uses: ["HTML", "CSS", "JavaScript", "Node.js", "Express", "SQLite", "EJS", "jQuery", "Git", "GitHub"],
   },
   {
     title: "Portfolio Website",
@@ -284,9 +347,14 @@ export const PROJECTS: readonly Project[] = [
       "Used real physics: the atom is sampled from the wave function of hydrogen, and the lights around the star follow Kepler's third law.",
       "Made every section readable without WebGL or animation, and lowered the drawing quality by itself on devices that cannot keep up.",
     ],
-    tags: ["Next.js", "TypeScript", "WebGL", "Three.js", "GSAP", "Tailwind CSS"],
+    stack: [
+      { part: "Frontend", items: ["Next.js", "React", "TypeScript", "Tailwind CSS"] },
+      { part: "3D and dots", items: ["Three.js", "React Three Fiber", "WebGL"] },
+      { part: "Motion", items: ["GSAP", "Framer Motion"] },
+      { part: "Hosting", items: ["Vercel"] },
+    ],
     github: "https://github.com/rithika-IO/portfolio",
-    uses: ["React", "Next.js", "Tailwind CSS", "GSAP", "Three.js", "TypeScript", "Vercel", "ESLint", "Git", "GitHub"],
+    uses: ["React", "Next.js", "Tailwind CSS", "GSAP", "Three.js", "TypeScript", "Vercel", "ESLint", "React Three Fiber", "Framer Motion", "Git", "GitHub"],
   },
 ] as const;
 
