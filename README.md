@@ -34,12 +34,12 @@ Pages and sections are React Server Components by default. Client boundaries are
 
 - `components/layout/Navbar.tsx`: scroll spy, active section tracking, and mobile navigation menu
 - `components/ui/Reveal.tsx`: scroll-triggered fade-up wrapper with `prefers-reduced-motion` support
-- `components/ui/SplashScreen.tsx` (with `useSplashVisibility.ts`): the logo draws itself once per session. Every icon and the pointer come from `lib/logo.ts` through `node scripts/make-icons.mjs`
+- `components/ui/SplashScreen.tsx` (with `useSplashVisibility.ts`): once per session, two keepers guard a gate with the logo as its lock, and we fly through it into the page. `components/splash/` builds the gate (`gateDots.ts`), moves it (`gateShader.ts`) and plays it (`createGate.ts`). Every icon and the pointer come from `lib/logo.ts` through `node scripts/make-icons.mjs`
 - `components/tests/`: one light per automated test around a star. `swarm.ts` says where everything is, `createSwarm.ts` runs it, and the names come from `content/tests.ts`
 - `components/opening/`: the animated opening. `createOpening.ts` runs it, `cathedral.ts` and `shaders.ts` describe what is drawn, and `Opening.tsx` provides the layers
 - `components/skills/`: the skills as energy levels. `EnergyLevels.tsx` holds the text and buttons, and `levelsCanvas.ts` draws the levels and the light behind them
 - `components/history/`: one line through the history and Contact. `lineCanvas.ts` draws it, and `Lane.tsx` marks its places and shows a plain line without JavaScript
-- `components/contact/`: the transmitter (`beacon.ts`, `createBeacon.ts`) and the cable that plugs into the contact cards (`cable.ts`, `ContactCable.tsx`). `AskPanel.tsx` is the dial of questions, answered from `content/answers.ts`, and it asks the transmitter to send through `transmit.ts`. Visitors can type a question of their own as well, which goes to `/api/ask`
+- `components/contact/`: the transmitter (`beacon.ts`, `createBeacon.ts`) and the cable that plugs into the contact cards (`cable.ts`, `ContactCable.tsx`). `AskPanel.tsx` is the dial of questions, answered from `content/answers.ts`, and it asks the transmitter to send through `transmit.ts`. Visitors can type a question of their own as well (`AskForm.tsx`), which goes to `/api/ask`
 - `app/api/ask/route.ts` with `lib/ask/`: answers those questions. `rules.ts` checks what comes in, `prompt.ts` gives the model the text of `lib/facts.ts` and the rules, and `model.ts` asks Cloudflare Workers AI, with a second model as backup
 - `components/figures/`: sculptures made of dots. `scripts/statues.py` sculpts them, `figureDots.ts` reads and lights them, and `createFigures.ts` runs them. Used by `Gallery.tsx`, `MakersHand.tsx` in Skills, `Listener.tsx` in Contact and `LastHuman.tsx` in the footer. The stone keepers in the first hall use the same files, in `system-map/parts/Keepers.tsx`
 - `components/layout/CivilizationScale.tsx`: the scale on the right edge. `content/lore.ts` says which section reaches which type
@@ -112,6 +112,7 @@ rithika-portfolio/
 │   ├── opening/               # atom, portrait, cathedral and About
 │   ├── sections/              # one file per section of the page
 │   ├── skills/                # energy levels
+│   ├── splash/                # the gate before the page
 │   ├── system-map/            # project scenes in 3D
 │   ├── tests/                 # star with one light per test
 │   └── ui/                    # small shared parts

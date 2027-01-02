@@ -28,8 +28,8 @@ const rim = Array.from({ length: TEETH }, (_, tooth) =>
   }).join("L"),
 ).join("L");
 
-/** The outside of the gear, and the gear with its hole (fill rule evenodd). */
-export const GEAR_RIM = `M${rim}Z`;
+/** The outside of the gear, and then the gear with its hole (fill rule evenodd). */
+const GEAR_RIM = `M${rim}Z`;
 export const GEAR = `${GEAR_RIM}M50 ${round(MIDDLE - HOLE)}A${HOLE} ${HOLE} 0 1 1 49.99 ${round(MIDDLE - HOLE)}Z`;
 
 /** A line, to be drawn with LETTER_WIDTH. The leg of the R starts the W. */

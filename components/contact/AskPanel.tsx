@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type SubmitEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { ReadyAnswer } from "@/content/answers";
-import { MAX_EARLIER, MAX_QUESTION, type Exchange } from "@/lib/ask/rules";
+import { MAX_EARLIER, type Exchange } from "@/lib/ask/rules";
+import AskForm from "./AskForm";
 import { askServer } from "./askServer";
 import { transmit } from "./transmit";
 
@@ -78,8 +79,7 @@ export default function AskPanel({
     show({ kind: "ready", index });
   };
 
-  const ask = async (event: SubmitEvent<HTMLFormElement>) => {
-    event.preventDefault();
+  const ask = async () => {
     const question = draft.trim();
     if (!question) return;
     send();
@@ -211,34 +211,12 @@ export default function AskPanel({
       </div>
 
       {hasAi && (
-        <form onSubmit={ask} className="mt-7">
-          <label htmlFor="ask" className="block text-base text-bone md:text-lg">
-            Or ask your own question
-          </label>
-          <div className="mt-2.5 flex border border-brass/60 transition-colors focus-within:border-brass focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-bone">
-            <input
-              id="ask"
-              type="text"
-              value={draft}
-              onChange={(event) => setDraft(event.target.value)}
-              maxLength={MAX_QUESTION}
-              autoComplete="off"
-              enterKeyHint="send"
-              placeholder="Has he worked with Redis?"
-              aria-describedby="ask-note"
-              className="h-13 min-w-0 grow bg-panel px-4 text-base text-bone outline-none placeholder:text-muted/80 md:text-lg"
-            />
-            <button
-              type="submit"
-              className="shrink-0 bg-red px-5 font-display text-lg tracking-wide text-void transition-colors hover:bg-bone focus-visible:bg-bone focus-visible:outline-none"
-            >
-              Send
-            </button>
-          </div>
-          <p id="ask-note" className="mt-2.5 max-w-[58ch] text-sm leading-relaxed text-muted">
-            An AI answers, and it runs at Cloudflare. Please leave out private details.
-          </p>
-        </form>
+        <AskForm
+          draft={draft}
+          onDraft={setDraft}
+          onAsk={ask}
+          isWaiting={message?.kind === "waiting"}
+        />
       )}
     </div>
   );
