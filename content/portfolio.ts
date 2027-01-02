@@ -103,6 +103,7 @@ export const NAV_LINKS: readonly NavLink[] = [
   { href: "#about", label: "About" },
   { href: "#skills", label: "Skills" },
   { href: "#projects", label: "Projects" },
+  { href: "#cv", label: "CV" },
   { href: "#education", label: "Education" },
   { href: "#achievements", label: "Certificates" },
   { href: "#contact", label: "Contact" },
@@ -136,7 +137,7 @@ export const SKILLS = [
   { title: "LLM Applications", items: ["Prompt Engineering", "RAG Systems", "LangChain", "LangGraph", "Pydantic", "Structured Output", "Tool Calling", "AI Agents", "OpenAI API", "OpenRouter", "NVIDIA NIM", "Gradio"] },
   { title: "Databases", items: ["PostgreSQL", "MySQL", "MariaDB", "SQLite", "MongoDB", "Redis", "Flyway"] },
   { title: "Testing", items: ["JUnit", "Mockito", "MockMvc", "xUnit", "Testcontainers", "pytest", "Vitest", "GoogleTest"] },
-  { title: "Tools", items: ["Git", "GitHub", "VS Code", "IntelliJ IDEA", "Figma", "Maven", "Vercel", "Docker", "GitHub Actions", "ESLint", "Semgrep", "Railway", "Rider", "Ruff", "golangci-lint", "SonarQube Cloud", "CMake", "Jupyter Notebook"] },
+  { title: "Tools", items: ["Git", "GitHub", "VS Code", "IntelliJ IDEA", "Figma", "Maven", "Vercel", "Docker", "Kubernetes", "GitHub Actions", "ESLint", "Semgrep", "Railway", "Rider", "Ruff", "golangci-lint", "SonarQube Cloud", "CMake", "Jupyter Notebook"] },
 ] as const satisfies readonly SkillCategory[];
 
 /** Every skill above, so a typo in a project's `uses` does not compile. */
@@ -358,6 +359,15 @@ export const PROJECTS: readonly Project[] = [
   },
 ] as const;
 
+/** Made by scripts/cv.py, which leaves out phone numbers and referees. */
+export const CV = {
+  href: "/Rithika_Mandiv_CV.pdf",
+  /** Pictures of the pages in the colours of the site, 1000 by 1414 pixels. */
+  pages: ["/cv/page-1.webp", "/cv/page-2.webp"],
+  text: "My studies, skills, projects and activities on two pages. I am looking for a software engineering internship.",
+  note: "My phone number and references are available on request.",
+} as const;
+
 /** Opens the history, as if someone found it much later. */
 export const RECORD =
   "Here lieth the record of an early engineer, found at Colombo, in the 21st century.";
@@ -415,6 +425,14 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
     color: "red",
     status: "Completed",
     desc: "A hands-on course in Jupyter notebooks on prompt design, LangChain chains, chat messages, structured output with Pydantic, and tools and agents.",
+  },
+  {
+    title: "Introduction to Kubernetes",
+    place: "The Linux Foundation",
+    date: "Expected Jan 2027",
+    color: "violet",
+    status: "In progress",
+    desc: "Learning the architecture and building blocks of Kubernetes, and how to run containerized applications on a cluster with Minikube.",
   },
 ] as const;
 

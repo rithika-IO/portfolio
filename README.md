@@ -43,6 +43,7 @@ Pages and sections are React Server Components by default. Client boundaries are
 - `components/helper/`: the button in the corner (`Helper.tsx`) and the panel that it opens. The ready questions are answered from `content/answers.ts`, and everything else goes to `/api/ask`. `OpenHelperButton.tsx` opens it from Contact
 - `app/api/ask/route.ts` with `lib/ask/`: answers those questions. `rules.ts` checks what comes in, `prompt.ts` gives the model the text of `lib/facts.ts` and the rules, and `model.ts` asks Cloudflare Workers AI, with a second model as backup
 - `components/figures/`: sculptures made of dots. `scripts/statues.py` sculpts them, `figureDots.ts` reads and lights them, and `createFigures.ts` runs them. Used by `Gallery.tsx`, `MakersHand.tsx` in Skills, `Listener.tsx` in Contact and `LastHuman.tsx` in the footer. The stone keepers in the first hall use the same files, in `system-map/parts/Keepers.tsx`
+- `components/sections/Cv.tsx`: the CV as two leaves. After a change to the CV, run `python3 scripts/cv.py path/to/cv.pdf` (needs PyMuPDF, Pillow and LibreOffice's Carlito font). It writes the public PDF without phone numbers and referees, and the pictures of its pages. Never put the original file in this repository
 - `components/layout/CivilizationScale.tsx`: the scale on the right edge. `content/lore.ts` says which section reaches which type
 - `components/layout/FooterGalaxy.tsx`: the galaxy in the footer, placed by `galaxy.ts`. `placeHuman.ts` places the last human in front of it, and the galaxy keeps the stars behind it dark
 - `components/ui/Plaque.tsx`: the frame of the project cards. Their rows come from `stack` in `content/portfolio.ts`
@@ -131,12 +132,14 @@ rithika-portfolio/
 │   └── theme.ts               # every colour
 ├── public/
 │   ├── axon-mnist.bin         # trained network for the axon demo
+│   ├── cv/, Rithika_Mandiv_CV.pdf  # made by scripts/cv.py
 │   ├── cursor.svg, cursor.png # made by scripts/make-icons.mjs
 │   ├── portrait.webp          # source photo
 │   ├── portrait-bust.webp     # cropped by scripts/portrait-dots.py
 │   ├── portrait-dots.bin      # made by scripts/portrait-dots.py
 │   └── statues/               # made by scripts/statues.py
 ├── scripts/
+│   ├── cv.py                  # the public CV and its pictures
 │   ├── make-icons.mjs
 │   ├── portrait-dots.py
 │   └── statues.py             # sculpts every figure

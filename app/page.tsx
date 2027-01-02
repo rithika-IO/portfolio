@@ -7,6 +7,7 @@ import About from "@/components/sections/About";
 import Quality from "@/components/sections/Quality";
 import Skills from "@/components/sections/Skills";
 import Projects from "@/components/sections/Projects";
+import Cv from "@/components/sections/Cv";
 import Education from "@/components/sections/Education";
 import Achievements from "@/components/sections/Achievements";
 import Contact from "@/components/sections/Contact";
@@ -29,6 +30,7 @@ export default function Home() {
       <Projects />
       <Quality />
       <Gallery />
+      <Cv />
       <EvolvingLine>
         <div className="mx-auto max-w-7xl px-6 pt-20 pb-44 md:pt-28 md:pb-56">
           <Education />
