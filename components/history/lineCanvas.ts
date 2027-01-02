@@ -1,4 +1,5 @@
 import { smooth, within } from "@/components/system-map/timeline";
+import { rgb } from "@/lib/dots/pen";
 import { PALETTE, type Accent } from "@/lib/theme";
 
 /** How far down the window the line is drawn, from 0 to 1. */
@@ -19,6 +20,10 @@ const TILE = 1.6;
 const MAX_DPR = 1.75;
 /** Narrower than this, everything is drawn smaller. */
 const NARROW = 768;
+/** Every certificate has its own colour. In the line, all of them turn to gold. */
+const JOINED: Accent = "brass";
+/** Steps from one colour to the other. */
+const SHADES = 12;
 /** Strands that belong to the studies. Certificates add one each. */
 const STUDY_COLORS: readonly Accent[] = ["bone", "bone", "bone"];
 
@@ -29,6 +34,8 @@ interface Point {
 
 interface Strand {
   color: string;
+  /** From its own colour to the colour that it has in the line. */
+  shades: readonly string[];
   /** Where it joins the line. From there on it stays in it. */
   joinsAt: number;
   /** The way it takes before that, beside the line. */
@@ -55,6 +62,18 @@ interface Line {
   detour: readonly [number, number] | null;
 }
 
+/** All steps from one colour to another, both included. */
+function shadesBetween(from: Accent, to: Accent) {
+  const start = rgb(PALETTE[from]);
+  const end = rgb(PALETTE[to]);
+  return Array.from({ length: SHADES }, (_, step) => {
+    const mixed = start.map((value, index) =>
+      Math.round(255 * (value + ((end[index] - value) * step) / (SHADES - 1))),
+    );
+    return `rgb(${mixed.join(" ")})`;
+  });
+}
+
 /** Repeatable pseudo random number in 0..1, so still dots stay still. */
 function noise(seed: number) {
   const value = Math.sin(seed * 12.9898) * 43758.5453;
@@ -66,8 +85,9 @@ function noise(seed: number) {
  * as a single strand. Every step of the studies and every certificate adds a
  * strand that stays in it, so it grows into a cable. Finds its places through
  * data attributes: [data-lane] with [data-main], [data-point] and data-branch,
- * [data-line-end], and [data-line-avoid] for words in its way on a phone. Elements with [data-reach] get `data-off` until the line
- * arrives at their top.
+ * [data-line-end], [data-line-under] for something that lies on top of it, and
+ * [data-line-avoid] for everything in its way on a phone. Elements with
+ * [data-reach] get `data-off` until the line arrives at their top.
  */
 export function createLineCanvas(canvas: HTMLCanvasElement, root: HTMLElement) {
   const context = canvas.getContext("2d");
@@ -118,6 +138,7 @@ export function createLineCanvas(canvas: HTMLCanvasElement, root: HTMLElement) {
         const from = top - origin.top;
         strands.push({
           color: PALETTE[color],
+          shades: shadesBetween(color, JOINED),
           joinsAt: bottom - origin.top,
           branch: {
             from,
@@ -127,8 +148,10 @@ export function createLineCanvas(canvas: HTMLCanvasElement, root: HTMLElement) {
           },
         });
       } else if (place && strands.length < STUDY_COLORS.length) {
+        const study = STUDY_COLORS[strands.length];
         strands.push({
-          color: PALETTE[STUDY_COLORS[strands.length]],
+          color: PALETTE[study],
+          shades: shadesBetween(study, study),
           joinsAt: place.y,
         });
       }
@@ -145,16 +168,26 @@ export function createLineCanvas(canvas: HTMLCanvasElement, root: HTMLElement) {
     const target = root.querySelector("[data-line-end]");
     const last = marks.at(-1);
     if (!last || !target) return;
-    const words = root.querySelector("[data-line-avoid]")?.getBoundingClientRect();
-    const isInTheWay = words !== undefined && unit < 1;
+    const words = Array.from(root.querySelectorAll("[data-line-avoid]"), (element) =>
+      element.getBoundingClientRect(),
+    );
+    const isInTheWay = words.length > 0 && unit < 1;
+    // Goes straight down until it is hidden, and turns to the end from there.
+    const cover = root.querySelector("[data-line-under]")?.getBoundingClientRect();
+    const straightTo = cover && !isInTheWay ? cover.bottom - origin.top - 70 : 0;
     line = {
       strands,
       marks,
       x,
       start: marks[0].y,
-      leavesAt: last.y + 40 * unit,
+      leavesAt: Math.max(last.y + 40 * unit, straightTo),
       end: placeOf(target),
-      detour: isInTheWay ? [words.top - origin.top, words.bottom - origin.top] : null,
+      detour: isInTheWay
+        ? [
+            Math.min(...words.map(({ top }) => top)) - origin.top,
+            Math.max(...words.map(({ bottom }) => bottom)) - origin.top,
+          ]
+        : null,
     };
     stops = Array.from(root.querySelectorAll("[data-reach]"), (element) => ({
       element,
@@ -281,8 +314,7 @@ export function createLineCanvas(canvas: HTMLCanvasElement, root: HTMLElement) {
 
     // The strands of the line. Those at the back are drawn first.
     for (const isFront of [false, true]) {
-      strands.forEach(({ color, branch, joinsAt }, index) => {
-        context.fillStyle = color;
+      strands.forEach(({ shades, branch, joinsAt }, index) => {
         const from = branch || index > 0 ? Math.max(top, joinsAt) : top;
         for (let y = from; y < bottom; ) {
           const count = countAt(y);
@@ -299,6 +331,7 @@ export function createLineCanvas(canvas: HTMLCanvasElement, root: HTMLElement) {
             const joined =
               index === 0 ? 1 : smooth(within(y, [joinsAt, joinsAt + JOIN]));
             const out = Math.sin(angle) * radiusAt(y, count) * joined;
+            context.fillStyle = shades[Math.round(joined * (SHADES - 1))];
             place(
               xAt(y) + out / length,
               y - (out * slope) / length,

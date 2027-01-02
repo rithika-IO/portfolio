@@ -30,12 +30,12 @@ export default function Home() {
       <Projects />
       <Quality />
       <Gallery />
-      <Cv />
       <EvolvingLine>
         <div className="mx-auto max-w-7xl px-6 pt-20 pb-44 md:pt-28 md:pb-56">
           <Education />
           <Achievements />
         </div>
+        <Cv />
         <Contact />
       </EvolvingLine>
       <Footer />

@@ -50,9 +50,8 @@ interface Achievement {
   desc: string;
 }
 
-interface SocialLink {
-  label: string;
-  contactLabel?: string;
+export interface SocialLink {
+  label: "GitHub" | "LinkedIn" | "Email";
   href: string;
   external?: boolean;
 }
@@ -103,9 +102,9 @@ export const NAV_LINKS: readonly NavLink[] = [
   { href: "#about", label: "About" },
   { href: "#skills", label: "Skills" },
   { href: "#projects", label: "Projects" },
-  { href: "#cv", label: "CV" },
   { href: "#education", label: "Education" },
   { href: "#achievements", label: "Certificates" },
+  { href: "#cv", label: "CV" },
   { href: "#contact", label: "Contact" },
 ] as const;
 
@@ -122,7 +121,6 @@ export const SOCIALS: readonly SocialLink[] = [
   },
   {
     label: "Email",
-    contactLabel: "Email Me",
     href: "mailto:rithikamandiv@gmail.com",
     external: false,
   },
@@ -147,9 +145,9 @@ export type SkillName = (typeof SKILLS)[number]["items"][number];
  * Tools that /llms.txt also lists together, because people and machines search
  * for them as one skill. The page shows them among the other tools.
  */
-export const DEVOPS: { uses: readonly SkillName[]; learns: readonly SkillName[] } = {
+export const DEVOPS: { uses: readonly SkillName[]; studied: readonly SkillName[] } = {
   uses: ["Docker", "GitHub Actions", "Vercel", "Railway"],
-  learns: ["Kubernetes"],
+  studied: ["Kubernetes"],
 };
 
 export const PROJECTS: readonly Project[] = [
@@ -440,10 +438,10 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
   {
     title: "Introduction to Kubernetes",
     place: "The Linux Foundation",
-    date: "Expected Jan 2027",
+    date: "Jan 2027",
     color: "violet",
-    status: "In progress",
-    desc: "Learning the architecture and building blocks of Kubernetes, and how to run containerized applications on a cluster with Minikube.",
+    status: "Completed",
+    desc: "Learned the architecture and building blocks of Kubernetes, and how to run containerized applications on a cluster with Minikube.",
   },
 ] as const;
 
