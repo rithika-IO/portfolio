@@ -4,7 +4,7 @@ import LoreLine from "@/components/ui/LoreLine";
 import { PlaqueFrame } from "@/components/ui/Plaque";
 import Tracery from "@/components/ui/Tracery";
 import type { ReadyAnswer } from "@/content/answers";
-import { LORE } from "@/content/lore";
+import { LISTENER, LORE } from "@/content/lore";
 import AskForm from "./AskForm";
 import HelperMessage, { type Message } from "./HelperMessage";
 import HelperStatue from "./HelperStatue";
@@ -91,9 +91,7 @@ export default function HelperPanel({
         className={`relative mx-3 min-h-0 grow overflow-y-auto overscroll-contain px-5 py-5 text-base leading-relaxed ${hasAi ? "" : "mb-4"}`}
       >
         <p className="text-bone">
-          {hasAi
-            ? "Pick a question and Rithika answers in his own words, or ask me anything else about his work."
-            : "Pick a question and Rithika answers in his own words."}
+          {LISTENER.greeting} {hasAi && LISTENER.invitation}
         </p>
         <ul className="mt-4 border-t border-dashed border-bone/25">
           {answers.map((answer) => (
