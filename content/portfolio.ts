@@ -142,6 +142,9 @@ export const SKILLS = [
 /** Every skill above, so a typo in a project's `uses` does not compile. */
 export type SkillName = (typeof SKILLS)[number]["items"][number];
 
+/** Learned in a course. /llms.txt says so, until a project uses them. */
+export const FROM_COURSES: readonly SkillName[] = ["Kubernetes"];
+
 export const PROJECTS: readonly Project[] = [
   {
     title: "axon",
