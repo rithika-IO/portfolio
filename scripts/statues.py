@@ -282,7 +282,7 @@ def lit_glow(p):
     return ball(p, (0, 0.77, 0.08), 0.122) < 0
 
 
-# --- Contact, Skills and the end -----------------------------------------------------
+# --- The halls, Contact, Skills and the end -----------------------------------------------------
 
 def listener(p):
     """Its ears are dishes, and its crown is made of aerials."""
@@ -336,6 +336,56 @@ def last_human(p):
         s, c = np.sin(angle), np.cos(angle)
         long = (1.05, 0.8, 0.95, 0.74, 0.9, 0.7, 0.84, 0.7)[i]
         d = np.minimum(d, limb(m, (s * 0.25, y + 0.12 + c * 0.34, -0.02), (s * long, y + 0.12 + c * long, -0.1), 0.015, 0.005))
+    return d
+
+
+KEEPER_LAMP = (0, 0.66, 0.56)
+
+
+def keeper(p):
+    """A stone giant in the hall of the machines, with a lamp in its hands."""
+    m = mirror(p)
+    h = p[..., 1]
+    a = np.arctan2(p[..., 0], p[..., 2])
+    low = np.clip(0.95 - h, 0, 9)
+    # A long robe with deep folds.
+    wide = 0.27 + low * 0.1 + 0.03 * np.clip(low - 2.2, 0, 1) ** 2
+    robe = (np.hypot(p[..., 0], p[..., 2] * 1.35) - wide - 0.026 * np.sin(a * 13 + 0.5 * np.sin(h * 2)) * np.clip(low, 0, 1)) * 0.6
+    d = np.maximum(np.maximum(robe, h - 0.95), -2.08 - h)
+    # A mantle lies over the shoulders, and its hem has a point in front.
+    drop = np.clip(1.22 - h, 0, 9)
+    mantle = (np.hypot(p[..., 0], p[..., 2] * 1.3) - 0.2 - 0.36 * np.sqrt(drop + 1e-4) - 0.012 * np.sin(a * 9)) * 0.55
+    mantle = np.maximum(mantle, 0.52 - 0.16 * np.cos(a * 1.0) + np.abs(p[..., 0]) * 0.1 - h)
+    d = np.minimum(d, np.maximum(mantle, h - 1.22))
+    hood = join(egg(p, (0, 1.4, -0.03), (0.225, 0.33, 0.27)), limb(p, (0, 1.62, -0.08), (0, 1.9, -0.22), 0.09, 0.012), 0.14)
+    hood = join(hood, limb(p, (0, 1.2, -0.02), (0, 1.0, -0.02), 0.2, 0.3), 0.12)
+    # Nothing is inside of the hood.
+    hood = carve(hood, egg(p, (0, 1.36, 0.22), (0.135, 0.235, 0.24)), 0.014)
+    d = join(d, hood, 0.04)
+    # Wide sleeves, and two hands around the lamp.
+    sleeve = limb(m, (0.3, 0.9, 0.02), (0.42, 0.34, 0.22), 0.13, 0.11)
+    sleeve = join(sleeve, limb(m, (0.42, 0.34, 0.22), (0.17, 0.5, 0.5), 0.1, 0.085), 0.08)
+    for k in range(4):
+        # The cloth hangs down from the arm in long points.
+        x, z = 0.43 - k * 0.07, 0.24 + k * 0.07
+        sleeve = join(sleeve, limb(m, (x, 0.36 + k * 0.03, z), (x + 0.04, -0.5 + k * 0.2, z - 0.05), 0.07, 0.014), 0.05)
+    d = join(d, sleeve, 0.09)
+    d = join(d, limb(m, (0.17, 0.5, 0.5), (0.06, 0.5, 0.56), 0.055, 0.045), 0.03)
+    lamp = np.minimum(ball(p, KEEPER_LAMP, 0.085), ring(p, (0, 0.56, 0.56), 0.09, 0.02))
+    for k in range(4):
+        b = k * np.pi / 2 + np.pi / 4
+        x, z = np.sin(b) * 0.1, 0.56 + np.cos(b) * 0.1
+        lamp = np.minimum(lamp, limb(p, (x, 0.56, z), (x, 0.78, z), 0.009))
+    lamp = np.minimum(lamp, limb(p, (0, 0.78, 0.56), (0, 0.92, 0.56), 0.115, 0.008))
+    d = np.minimum(d, lamp)
+    # A thin halo behind the hood, with short rays.
+    d = np.minimum(d, ring(p, (0, 1.46, -0.3), 0.46, 0.014, axis=2))
+    for b in np.linspace(-1.9, 1.9, 13):
+        s, c = np.sin(b), np.cos(b)
+        d = np.minimum(d, limb(p, (s * 0.46, 1.46 + c * 0.46, -0.3), (s * 0.56, 1.46 + c * 0.56, -0.3), 0.012, 0.004))
+    round_ = np.hypot(p[..., 0], p[..., 2])
+    for y, r in ((-2.16, 0.74), (-2.32, 0.84)):
+        d = np.minimum(d, np.maximum(round_ - r, np.abs(h - y) - 0.08))
     return d
 
 
@@ -484,6 +534,11 @@ def main():
     sets["listener"] = pack("listener", [sample(listener, (-1.3, 1.3, -1.0, 1.9), 30000, 900)])
     sets["hand"] = pack("hand", [sample(hand, (-2.3, 1.5, -1.5, 1.5), 22000, 900, part=hand_part)])
     sets["last"] = pack("last", [sample(last_human, (-1.35, 1.35, -2.3, 1.9), 30000, 900, edges=True)])
+    sets["keeper"] = pack("keeper", [
+        sample(keeper, (-1.0, 1.0, -2.42, 2.1), 24000, 700),
+        # The lamp is small, so it gets dots of its own.
+        sample(lambda p: ball(p, KEEPER_LAMP, 0.1), (-0.12, 0.12, 0.54, 0.78), 260, 120, glow=lambda p: ball(p, KEEPER_LAMP, 0.2) < 0),
+    ])
     if "preview" in sys.argv:
         preview(sets)
 

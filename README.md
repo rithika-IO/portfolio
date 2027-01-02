@@ -40,7 +40,7 @@ Pages and sections are React Server Components by default. Client boundaries are
 - `components/skills/`: the skills as energy levels. `EnergyLevels.tsx` holds the text and buttons, and `levelsCanvas.ts` draws the levels and the light behind them
 - `components/history/`: one line through the history and Contact. `lineCanvas.ts` draws it, and `Lane.tsx` marks its places and shows a plain line without JavaScript
 - `components/contact/`: the transmitter (`beacon.ts`, `createBeacon.ts`) and the cable that plugs into the contact cards (`cable.ts`, `ContactCable.tsx`). `AskPanel.tsx` is the dial of questions, answered from `content/answers.ts`, and it asks the transmitter to send through `transmit.ts`
-- `components/figures/`: sculptures made of dots. `scripts/statues.py` sculpts them, `figureDots.ts` reads and lights them, and `createFigures.ts` runs them. Used by `Gallery.tsx`, `MakersHand.tsx` in Skills, `Listener.tsx` in Contact and `LastHuman.tsx` in the footer
+- `components/figures/`: sculptures made of dots. `scripts/statues.py` sculpts them, `figureDots.ts` reads and lights them, and `createFigures.ts` runs them. Used by `Gallery.tsx`, `MakersHand.tsx` in Skills, `Listener.tsx` in Contact and `LastHuman.tsx` in the footer. The stone keepers in the first hall use the same files, in `system-map/parts/Keepers.tsx`
 - `components/layout/CivilizationScale.tsx`: the scale on the right edge. `content/lore.ts` says which section reaches which type
 - `components/layout/FooterGalaxy.tsx`: the galaxy in the footer, placed by `galaxy.ts`. `placeHuman.ts` places the last human in front of it, and the galaxy keeps the stars behind it dark
 - `components/ui/Plaque.tsx`: the frame of the project cards. Their rows come from `stack` in `content/portfolio.ts`

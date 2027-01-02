@@ -1,5 +1,5 @@
 /** The files in public/statues, made by scripts/statues.py. */
-export type FigureSet = "gallery" | "hand" | "listener" | "last";
+export type FigureSet = "gallery" | "keeper" | "hand" | "listener" | "last";
 
 const BYTES = 10;
 /** Places in a file run from -RANGE to RANGE. Same as in the script. */
