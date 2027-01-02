@@ -10,6 +10,7 @@ import {
   DOT_MATERIAL,
   DOT_VERTEX,
   updateDotUniforms,
+  type Uniforms,
 } from "./dotMaterial";
 import { HALL } from "./hallDots";
 
@@ -123,7 +124,9 @@ export default function Keepers({ progress, range }: KeepersProps) {
     if (!group.visible) return;
     const [first] = group.children;
     if (!(first instanceof THREE.Points)) return;
-    const { uniforms } = first.material as THREE.ShaderMaterial;
+    const stone: unknown = first.material;
+    if (!(stone instanceof THREE.ShaderMaterial)) return;
+    const uniforms: Uniforms = stone.uniforms;
     updateDotUniforms(uniforms, camera, scene, gl);
     uniforms.uTime.value = clock.elapsedTime;
     uniforms.uLit.value = within(progress.current, range);

@@ -51,9 +51,15 @@ export function createDotUniforms() {
   };
 }
 
+/**
+ * The uniforms of a material, to be set but not trusted. three.js types their
+ * values as `any`, which would switch off every check on what is done with them.
+ */
+export type Uniforms = Record<string, { value: unknown }>;
+
 /** The size of the dots on this screen, and the fog. Call once per frame. */
 export function updateDotUniforms(
-  uniforms: Record<string, THREE.IUniform>,
+  uniforms: Uniforms,
   camera: THREE.Camera,
   scene: THREE.Scene,
   gl: THREE.WebGLRenderer,

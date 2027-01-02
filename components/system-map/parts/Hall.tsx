@@ -8,6 +8,7 @@ import {
   DOT_MATERIAL,
   DOT_VERTEX,
   updateDotUniforms,
+  type Uniforms,
 } from "./dotMaterial";
 import { HALL, WINDOW } from "./hallDots";
 import { useKit } from "./kit";
@@ -51,6 +52,8 @@ interface HallProps {
 export default function Hall({ progress, range }: HallProps) {
   const pointsRef =
     useRef<THREE.Points<THREE.BufferGeometry, THREE.ShaderMaterial>>(null);
+  /** How far the roof is open, 0..1. */
+  const open = useRef(0);
   const { hall } = useKit().geometry;
   const uniforms = useMemo(
     () => ({
@@ -64,12 +67,13 @@ export default function Hall({ progress, range }: HallProps) {
   );
 
   useFrame(({ camera, scene, clock, gl }) => {
-    const current = pointsRef.current?.material.uniforms;
+    const current: Uniforms | undefined = pointsRef.current?.material.uniforms;
     if (!current) return;
     updateDotUniforms(current, camera, scene, gl);
     current.uTime.value = clock.elapsedTime;
     current.uLit.value = within(progress.current, range);
-    current.uOpen.value = THREE.MathUtils.smoothstep(camera.position.y, 4, 11);
+    open.current = THREE.MathUtils.smoothstep(camera.position.y, 4, 11);
+    current.uOpen.value = open.current;
   });
 
   /**
@@ -79,10 +83,9 @@ export default function Hall({ progress, range }: HallProps) {
    * say how many it wants right before it is drawn.
    */
   const thinOut = () => {
-    const open = pointsRef.current?.material.uniforms.uOpen.value ?? 0;
     const isHere = progress.current > -0.5 && progress.current < 1.5;
     const count = hall.getAttribute("aPlace").count;
-    hall.setDrawRange(0, count * (isHere ? 1 - 0.4 * open : 0.35));
+    hall.setDrawRange(0, count * (isHere ? 1 - 0.4 * open.current : 0.35));
   };
 
   return (
