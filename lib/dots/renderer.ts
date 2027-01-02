@@ -45,9 +45,8 @@ function compile(gl: WebGLRenderingContext, type: number, source: string) {
   gl.shaderSource(shader, source);
   gl.compileShader(shader);
   // A lost context also fails here, and then there is nothing to report.
-  if (gl.getShaderParameter(shader, gl.COMPILE_STATUS) || gl.isContextLost()) {
-    return shader;
-  }
+  const isCompiled: unknown = gl.getShaderParameter(shader, gl.COMPILE_STATUS);
+  if (isCompiled || gl.isContextLost()) return shader;
   throw new Error(`Dot shader: ${gl.getShaderInfoLog(shader)}`);
 }
 

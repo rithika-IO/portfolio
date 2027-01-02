@@ -3,6 +3,7 @@ import {
   ACHIEVEMENTS,
   CONTACT,
   CV,
+  DEVOPS,
   EDUCATION,
   PROJECTS,
   SKILLS,
@@ -36,17 +37,22 @@ export const FACTS = [
       ),
     ]),
   ),
-  section(
-    "Skills",
-    SKILLS.map(({ title, items }) => `- ${title}: ${items.join(", ")}`),
-  ),
+  section("Skills", [
+    ...SKILLS.map(({ title, items }) => `- ${title}: ${items.join(", ")}`),
+    `- DevOps and infrastructure, from the tools above: ${DEVOPS.uses.join(", ")}. He is still learning ${DEVOPS.learns.join(", ")}.`,
+  ]),
   section(
     "Education",
-    EDUCATION.map(({ title, place, date }) => `- ${title}, ${place} (${date})`),
+    EDUCATION.map(
+      ({ title, place, date, desc }) => `- ${title}, ${place} (${date}): ${desc}`,
+    ),
   ),
   section(
     "Certificates",
-    ACHIEVEMENTS.map(({ title, place, status }) => `- ${title}, ${place} (${status})`),
+    ACHIEVEMENTS.map(
+      ({ title, place, date, status, desc }) =>
+        `- ${title}, ${place} (${status}, ${date}): ${desc}`,
+    ),
   ),
   section("Links", [
     "- Website: https://rithikamandiv.me",

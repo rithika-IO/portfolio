@@ -23,7 +23,8 @@ async function readBody(request: Request): Promise<unknown> {
   const text = await request.text();
   if (text.length > MAX_BODY) return null;
   try {
-    return JSON.parse(text);
+    // Could be anything. readAskRequest finds out.
+    return JSON.parse(text) as unknown;
   } catch {
     return null;
   }

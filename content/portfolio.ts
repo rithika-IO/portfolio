@@ -143,6 +143,15 @@ export const SKILLS = [
 /** Every skill above, so a typo in a project's `uses` does not compile. */
 export type SkillName = (typeof SKILLS)[number]["items"][number];
 
+/**
+ * Tools that /llms.txt also lists together, because people and machines search
+ * for them as one skill. The page shows them among the other tools.
+ */
+export const DEVOPS: { uses: readonly SkillName[]; learns: readonly SkillName[] } = {
+  uses: ["Docker", "GitHub Actions", "Vercel", "Railway"],
+  learns: ["Kubernetes"],
+};
+
 export const PROJECTS: readonly Project[] = [
   {
     title: "axon",
@@ -347,11 +356,13 @@ export const PROJECTS: readonly Project[] = [
       "Built five project scenes in Three.js that visitors can use, including axon's trained network, which reads digits they draw in the browser.",
       "Used real physics: the atom is sampled from the wave function of hydrogen, and the lights around the star follow Kepler's third law.",
       "Made every section readable without WebGL or animation, and lowered the drawing quality by itself on devices that cannot keep up.",
+      "Added an AI helper that answers questions only from the facts of this site, with strict input checks, a second model as backup and 24 test questions, some of them tricks.",
     ],
     stack: [
       { part: "Frontend", items: ["Next.js", "React", "TypeScript", "Tailwind CSS"] },
       { part: "3D and dots", items: ["Three.js", "React Three Fiber", "WebGL"] },
       { part: "Motion", items: ["GSAP", "Framer Motion"] },
+      { part: "AI", items: ["Cloudflare Workers AI"] },
       { part: "Hosting", items: ["Vercel"] },
     ],
     github: "https://github.com/rithika-IO/portfolio",

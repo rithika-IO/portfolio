@@ -5,6 +5,7 @@ import { NEURON_ANSWERS, NEURON_PIXELS } from "../scenes/axonData";
 import { ANSWER_BARS, DIGIT, GLOBE } from "../scenes/axonLayout";
 import { ANSWERS, SIDE } from "../scenes/axonNetwork";
 import { within } from "../timeline";
+import type { Uniforms } from "./dotMaterial";
 import { COLORS } from "./kit";
 import { neuronPosition } from "./NeuronGlobe";
 
@@ -157,9 +158,10 @@ export default function Threads({
     if (!lines) return;
     const shown = within(progress.current, GLOBE.range);
     lines.visible = shown > 0;
-    lines.material.uniforms.uShown.value = shown;
-    lines.material.uniforms.uForward.value = forward.current;
-    lines.material.uniforms.uBackward.value = backward.current;
+    const current: Uniforms = lines.material.uniforms;
+    current.uShown.value = shown;
+    current.uForward.value = forward.current;
+    current.uBackward.value = backward.current;
   });
 
   return (

@@ -91,7 +91,7 @@ CLOUDFLARE_ACCOUNT_ID=
 CLOUDFLARE_API_TOKEN=
 ```
 
-With `npm run dev` running, `node scripts/ask-test.mjs` asks the model 21 questions and checks the answers. On Vercel, set both variables before building, and add a firewall rule that limits how often one address may call `/api/ask`.
+With `npm run dev` running, `node scripts/ask-test.mjs` asks the model 24 questions and checks the answers. On Vercel, set both variables before building, and add a firewall rule that limits how often one address may call `/api/ask`.
 
 ## Project Structure
 
