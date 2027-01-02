@@ -28,19 +28,19 @@ export default function DemoControls({
   };
 
   return (
-    <div className="mt-6 border-t border-dashed border-bone/25 pt-5">
+    <div className="mt-5 low:mt-3">
       <button
         ref={buttonRef}
         type="button"
         aria-disabled={isBusy}
         onClick={handleClick}
-        className="rounded-lg bg-red px-4 py-2 font-display text-lg tracking-wide text-void transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bone aria-disabled:bg-bone/20 aria-disabled:text-bone"
+        className="rounded-xs bg-red px-4 py-2 font-display text-lg tracking-wide text-void transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bone aria-disabled:bg-bone/20 aria-disabled:text-bone"
       >
         {label}
       </button>
       <p
         aria-live="polite"
-        className="mt-3 min-h-[4.5rem] text-sm leading-relaxed text-bone/80"
+        className="mt-2.5 min-h-[4.25rem] text-sm leading-relaxed text-bone/80"
       >
         {status}
       </p>

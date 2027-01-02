@@ -40,10 +40,10 @@ export default function Projects() {
   const stops = PROJECTS.flatMap((project) =>
     project.scene ? [{ project, scene: project.scene }] : [],
   );
-  const cards = stops.map(({ project, scene }) => (
+  const cards = stops.map(({ project, scene }, index) => (
     <article key={project.title}>
-      <ProjectHeading project={project} />
-      <div className="mt-6">
+      <ProjectHeading project={project} lore={LORE.machines[index]} />
+      <div className="mt-4 low:mt-3">
         <ProjectBody project={project} />
       </div>
       {DEMO_CONTROLS[scene]}

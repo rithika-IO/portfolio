@@ -25,6 +25,8 @@ interface FigureOptions {
   plan: () => FigurePlan;
   /** Where the lamp hangs, in the units of the sculpture. */
   lampAt?: Rgb;
+  /** Lights the figure only from behind, so it is a dark shape with an edge. */
+  isBacklit?: boolean;
   /** Called once the figures are ready to be seen. */
   onReady: () => void;
   onFailure: () => void;
@@ -46,7 +48,7 @@ const DARK: Rgb = [0, 0, 0];
  */
 export function createFigures(
   canvas: HTMLCanvasElement,
-  { set, plan, lampAt = [0, 0, 1], onReady, onFailure }: FigureOptions,
+  { set, plan, lampAt = [0, 0, 1], isBacklit = false, onReady, onFailure }: FigureOptions,
 ): Figures {
   const controller = new AbortController();
   const still = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -94,6 +96,7 @@ export function createFigures(
         uFocusColor: focusColor,
         uLamp: lamp,
         uLampAt: lampAt,
+        uBacklit: isBacklit ? 1 : 0,
       },
       quality.share,
     );

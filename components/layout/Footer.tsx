@@ -1,25 +1,34 @@
 import Signature from "@/components/ui/Signature";
 import ArrowIcon from "@/components/ui/ArrowIcon";
+import LoreLine from "@/components/ui/LoreLine";
+import { LORE } from "@/content/lore";
 import FooterGalaxy from "./FooterGalaxy";
+import LastHuman from "./LastHuman";
 
-/** Starts dark, with one sentence lit. Then a galaxy comes on around it. */
+/** Starts dark, with one sentence lit. Then a galaxy comes on around the last human. */
 export default function Footer() {
   return (
     <footer className="relative flex min-h-svh flex-col bg-void">
       <FooterGalaxy />
+      <LastHuman />
 
-      <div className="relative flex grow items-center justify-center px-6 pt-20">
+      <div className="relative flex grow flex-col items-center justify-between gap-44 px-6 md:gap-60 pt-24 text-center">
         <p
           data-words=""
-          className="font-display text-[26vw] leading-[0.86] tracking-wide text-bone uppercase [text-shadow:0_0_0.18em_var(--void),0_0_0.45em_var(--void)] md:text-[min(11.5vw,11rem)]"
+          className="font-display text-[22vw] leading-[0.86] tracking-wide text-bone uppercase [text-shadow:0_0_0.18em_var(--void),0_0_0.45em_var(--void)] md:text-[min(10vw,16svh,9.5rem)]"
         >
           <span className="block md:inline">Reliable</span>{" "}
-          <span className="block md:inline">by</span>{" "}
-          <span className="block md:inline">design.</span>
+          <span className="block md:inline">by design.</span>
         </p>
+        {/* On the back of its cloak. */}
+        <div data-cloak="">
+          <LoreLine className="max-w-[13ch] leading-[1.1]! text-balance">
+            {LORE.ending}
+          </LoreLine>
+        </div>
       </div>
 
-      <div className="relative mx-auto w-full max-w-7xl px-6 py-10">
+      <div className="relative mx-auto w-full max-w-7xl px-6 pt-6 pb-10 md:pr-16 min-[90rem]:pr-6">
         <div
           className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4"
         >

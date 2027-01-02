@@ -1,5 +1,5 @@
 /** The files in public/statues, made by scripts/statues.py. */
-export type FigureSet = "gallery" | "hand" | "listener";
+export type FigureSet = "gallery" | "hand" | "listener" | "last";
 
 const BYTES = 10;
 /** Places in a file run from -RANGE to RANGE. Same as in the script. */
@@ -79,6 +79,8 @@ export const FIGURE_SHADER = `
   /** A lamp in front of the figure: its colour, and its place. */
   uniform vec3 uLamp;
   uniform vec3 uLampAt;
+  /** 1 when the only light comes from behind the figure. */
+  uniform float uBacklit;
   varying vec4 dot_;
 
   const vec3 BONE = vec3(0.914, 0.882, 0.824);
@@ -110,7 +112,10 @@ export const FIGURE_SHADER = `
     float open = pow(aSkin.w, 1.6);
     float edge = pow(clamp(1.0 - n.z, 0.0, 1.0), 1.6) * 2.3 * aSkin.w;
     vec3 light = BONE * pow(max(dot(n, KEY), 0.0), 1.3) * open * 1.3;
+    light *= 1.0 - uBacklit;
     light += RED * edge * max(-n.x, 0.0) + CYAN * edge * max(n.x, 0.0);
+    // The warm middle of the galaxy shines over the top of it.
+    light += STAR * uBacklit * 0.7 * pow(edge, 1.4) * clamp(n.y + 0.45, 0.0, 1.0);
     vec3 toLamp = uLampAt - aPlace.xyz;
     float far = length(toLamp);
     light += uLamp * max(dot(aSkin.xyz, toLamp / far), 0.0) * aSkin.w / (far * far * 1.5 + 0.25);

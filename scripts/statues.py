@@ -282,7 +282,7 @@ def lit_glow(p):
     return ball(p, (0, 0.77, 0.08), 0.122) < 0
 
 
-# --- Contact and Skills -----------------------------------------------------
+# --- Contact, Skills and the end -----------------------------------------------------
 
 def listener(p):
     """Its ears are dishes, and its crown is made of aerials."""
@@ -311,6 +311,32 @@ def listener(p):
     body = torso(p, collar=3)
     body = np.minimum(body, join(egg(m, (0.6, -0.5, -0.14), (0.25, 0.2, 0.25)), ring(tilt(m - vec(0.6, -0.5, -0.14), 0.25), (0, 0, 0), 0.245, 0.02), 0.02))
     return np.maximum(join(d, body, 0.05), -0.98 - p[..., 1])
+
+
+def last_human(p):
+    """Seen from behind, looking at the galaxy. Its outline is also in
+    components/layout/galaxy.ts, where it hides the stars behind it."""
+    q = turn(p, np.pi)
+    m = mirror(q)
+    y = 0.62
+    d = egg(q, (0, y + 0.12, -0.03), (0.27, 0.37, 0.33))
+    d = join(d, limb(q, (0, y - 0.1, -0.04), (0, -0.2, -0.06), 0.085, 0.13), 0.1)
+    d = join(d, strings(q, y - 0.2, 0.045), 0.03)
+    shoulders = join(egg(q, (0, -0.52, -0.04), (0.62, 0.34, 0.3)), limb(m, (0.1, -0.3, -0.04), (0.66, -0.5, -0.05), 0.12, 0.19), 0.12)
+    d = join(d, shoulders, 0.1)
+    # A cloak with long folds hangs from the shoulders.
+    h = q[..., 1]
+    a = np.arctan2(q[..., 0] * 0.55, q[..., 2])
+    wide = 0.84 + np.clip(-0.5 - h, 0, 9) * 0.16
+    cloak = (np.hypot(q[..., 0], q[..., 2] * 2.3) - wide - 0.03 * np.sin(a * 30) * np.clip(-h - 0.45, 0, 1)) * 0.45
+    d = join(d, np.maximum(cloak, h + 0.5), 0.12)
+    d = np.minimum(d, ring(q, (0, -0.13, -0.04), 0.2, 0.035))
+    d = np.minimum(d, ring(q, (0, -0.22, -0.03), 0.3, 0.022))
+    for i, angle in enumerate(np.linspace(0, 1.35, 8)):
+        s, c = np.sin(angle), np.cos(angle)
+        long = (1.05, 0.8, 0.95, 0.74, 0.9, 0.7, 0.84, 0.7)[i]
+        d = np.minimum(d, limb(m, (s * 0.25, y + 0.12 + c * 0.34, -0.02), (s * long, y + 0.12 + c * long, -0.1), 0.015, 0.005))
+    return d
 
 
 FINGERS = 8
@@ -398,12 +424,16 @@ def look(shape, box, width, angle):
     return p, normal, np.clip(openness, 0, 1)
 
 
-def sample(shape, box, count, width=620, glow=None, part=None, scale=1.0):
+def sample(shape, box, count, width=620, glow=None, part=None, scale=1.0, edges=False):
     places, normals, opens, weights = [], [], [], []
     for angle in VIEWS:
         p, n, o = look(shape, box, width, angle)
         # A slanted surface covers fewer pixels than it should get dots.
-        weights.append(1 / np.maximum(n[:, 2], 0.2))
+        weight = 1 / np.maximum(n[:, 2], 0.2)
+        if edges:
+            # Lit from behind only the edges are seen, so most dots go there.
+            weight = weight * (0.04 + np.clip(1 - n[:, 2], 0, 1) ** 1.3)
+        weights.append(weight)
         places.append(turn(p, angle))
         normals.append(turn(n, angle))
         opens.append(o)
@@ -453,6 +483,7 @@ def main():
     sets = {"gallery": pack("gallery", gallery)}
     sets["listener"] = pack("listener", [sample(listener, (-1.3, 1.3, -1.0, 1.9), 30000, 900)])
     sets["hand"] = pack("hand", [sample(hand, (-2.3, 1.5, -1.5, 1.5), 22000, 900, part=hand_part)])
+    sets["last"] = pack("last", [sample(last_human, (-1.35, 1.35, -2.3, 1.9), 30000, 900, edges=True)])
     if "preview" in sys.argv:
         preview(sets)
 

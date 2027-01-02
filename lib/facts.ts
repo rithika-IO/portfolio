@@ -27,10 +27,12 @@ export const FACTS = [
   `${CONTACT.openTo} ${CONTACT.bestWay}`,
   section(
     "Projects",
-    PROJECTS.flatMap(({ title, year, github, desc, points, uses }) => [
+    PROJECTS.flatMap(({ title, year, github, desc, points, stack }) => [
       `- ${github ? `[${title}](${github})` : title} (${year}): ${desc}`,
       ...points.map((point) => `  - ${point}`),
-      `  - Built with: ${uses.join(", ")}`,
+      ...stack.map(
+        ({ part, items }) => `  - ${part}: ${items.join(", ")}`,
+      ),
     ]),
   ),
   section(

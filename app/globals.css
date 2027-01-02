@@ -22,6 +22,13 @@
 
 /* The animated opening. Without it, the hero and About simply follow each other.
    Keep the query the same as OPENING_QUERY in components/opening/Opening.tsx. */
+/* A laptop window that is too low for a full plaque beside its machine. */
+@custom-variant low {
+  @media (min-width: 64rem) and (max-height: 50rem) {
+    @slot;
+  }
+}
+
 @custom-variant live {
   @media (scripting: enabled) and (min-width: 300px) and (min-height: 480px) and (prefers-reduced-motion: no-preference) {
     html:not([data-opening="still"]) & {
@@ -130,4 +137,28 @@ html[data-splash] body::before {
     var(--muted) 0 1px,
     transparent 1px calc(100% / 46)
   );
+}
+
+/* ── The plaques of the machines ── */
+
+/* Cuts a hollow out of every corner. */
+.plaque-sheet {
+  --hollow: transparent 24px, #000 24.5px;
+  mask:
+    radial-gradient(circle at 0 0, var(--hollow)) 0 0 / 51% 51% no-repeat,
+    radial-gradient(circle at 100% 0, var(--hollow)) 100% 0 / 51% 51% no-repeat,
+    radial-gradient(circle at 0 100%, var(--hollow)) 0 100% / 51% 51% no-repeat,
+    radial-gradient(circle at 100% 100%, var(--hollow)) 100% 100% / 51% 51% no-repeat;
+}
+
+.plaque-dots {
+  background-image: radial-gradient(circle, currentColor 0.8px, transparent 1.2px);
+  background-size: 5px 5px;
+  background-position: center;
+}
+
+/* ── The window around the history ── */
+
+.lancet-jamb {
+  background: radial-gradient(circle, currentColor 1px, transparent 1.4px) center top / 3px 5px repeat-y;
 }

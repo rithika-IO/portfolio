@@ -8,9 +8,18 @@ export const LORE = {
   about: "In the beginning, one atom",
   skills: "The makers had a finger for every craft",
   projects: "Their machines still run",
+  /** On the plaques of the machines, in order. */
+  machines: [
+    "The first machine",
+    "The second machine",
+    "The third machine",
+    "The fourth machine",
+    "The last machine",
+  ],
   tests: "One lamp for every test",
   gallery: "What we became",
   contact: "The listener is waiting",
+  ending: "So ends the record of an early engineer",
 } as const;
 
 /**

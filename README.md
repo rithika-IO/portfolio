@@ -8,7 +8,7 @@ Live site: https://rithikamandiv.me
 
 ## Design
 
-The site is a journey from one particle to a galaxy. It opens with a hydrogen atom that turns into a portrait made of dots, inside a cathedral of light. Scrolling flies through the "O" of the headline (`TechText`) into About, which sits inside the atom. Skills are energy levels, the projects run inside machines, every automated test is a light around a star, one line grows from the first school into the cable that powers the transmitter in Contact, and the footer ends in a galaxy.
+The site is a journey from one particle to a galaxy. It opens with a hydrogen atom that turns into a portrait made of dots, inside a cathedral of light. Scrolling flies through the "O" of the headline (`TechText`) into About, which sits inside the atom. Skills are energy levels, the projects run inside machines, every automated test is a light around a star, one line grows from the first school into the cable that powers the transmitter in Contact, and the last human looks at a galaxy in the footer.
 
 Around the facts runs a made-up story: someone in the far future finds the record of an early engineer. Each section opens with one line of it, six imagined descendants of humanity stand in a gallery, and a scale on the right edge climbs from today's civilization to one with a whole galaxy (the Kardashev scale). Every figure is an original design.
 
@@ -40,9 +40,11 @@ Pages and sections are React Server Components by default. Client boundaries are
 - `components/skills/`: the skills as energy levels. `EnergyLevels.tsx` holds the text and buttons, and `levelsCanvas.ts` draws the levels and the light behind them
 - `components/history/`: one line through the history and Contact. `lineCanvas.ts` draws it, and `Lane.tsx` marks its places and shows a plain line without JavaScript
 - `components/contact/`: the transmitter (`beacon.ts`, `createBeacon.ts`) and the cable that plugs into the contact cards (`cable.ts`, `ContactCable.tsx`). `AskPanel.tsx` is the dial of questions, answered from `content/answers.ts`, and it asks the transmitter to send through `transmit.ts`
-- `components/figures/`: sculptures made of dots. `scripts/statues.py` sculpts them, `figureDots.ts` reads and lights them, and `createFigures.ts` runs them. Used by `Gallery.tsx`, `MakersHand.tsx` in Skills and `Listener.tsx` in Contact
+- `components/figures/`: sculptures made of dots. `scripts/statues.py` sculpts them, `figureDots.ts` reads and lights them, and `createFigures.ts` runs them. Used by `Gallery.tsx`, `MakersHand.tsx` in Skills, `Listener.tsx` in Contact and `LastHuman.tsx` in the footer
 - `components/layout/CivilizationScale.tsx`: the scale on the right edge. `content/lore.ts` says which section reaches which type
-- `components/layout/FooterGalaxy.tsx`: the galaxy in the footer, placed by `galaxy.ts`
+- `components/layout/FooterGalaxy.tsx`: the galaxy in the footer, placed by `galaxy.ts`. `placeHuman.ts` places the last human in front of it, and the galaxy keeps the stars behind it dark
+- `components/ui/Plaque.tsx`: the frame of the project cards. Their rows come from `stack` in `content/portfolio.ts`
+- `components/history/LancetWindow.tsx`: the gothic window around the line. Every row draws its own part
 - `components/ui/TechText.tsx`: interactive HTML5 canvas particle and glyph-drag headline
 
 All structured portfolio copy, project entries, skills, education, certificates, and navigation links live in `content/portfolio.ts`. `lib/facts.ts` turns them into text for machines, which `/llms.txt` serves.

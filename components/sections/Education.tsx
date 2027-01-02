@@ -10,7 +10,7 @@ export default function Education() {
       <LoreLine className="max-w-[20ch] leading-[1.15]! text-balance md:max-w-none">
         {RECORD}
       </LoreLine>
-      <div className="mt-5 pb-28 md:mt-7 md:pb-44">
+      <div className="mt-5 pb-28 md:mt-7 md:pb-54">
         <SectionTitle>Education</SectionTitle>
       </div>
       <ol>
