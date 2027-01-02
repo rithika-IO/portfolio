@@ -15,8 +15,8 @@ const ARM = 2.1;
 const SPREAD = 2.5;
 
 /**
- * A hand with eight fingers, one for every category of skills. The finger of
- * the chosen skill lights up. It stays in view beside the list on large
+ * A hand with nine fingers, one for every category of skills. The finger of
+ * the chosen skill lights up. Set FINGERS in scripts/statues.py when that changes. It stays in view beside the list on large
  * screens, and reaches in next to the title on small ones.
  */
 export default function MakersHand() {

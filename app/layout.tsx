@@ -36,7 +36,7 @@ const pirataOne = Pirata_One({
 
 const title = "Rithika Mandiv | Software Engineer";
 const description =
-  "Portfolio of Rithika Mandiv, a Software Engineering undergraduate working in backend development, AI and machine learning.";
+  "Portfolio of Rithika Mandiv, a Software Engineering undergraduate working in backend development, AI, machine learning and DevOps.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://rithikamandiv.me"),
@@ -83,6 +83,13 @@ const personJsonLd = {
   alumniOf: "University of Westminster",
   affiliation: "University of Westminster",
   homeLocation: "Colombo, Sri Lanka",
+  knowsAbout: [
+    "Backend development",
+    "Artificial intelligence",
+    "Machine learning",
+    "DevOps",
+    "Software testing",
+  ],
 };
 
 export default function RootLayout({
