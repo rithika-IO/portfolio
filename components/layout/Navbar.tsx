@@ -10,6 +10,7 @@ const SECTION_IDS = [
   "about",
   "skills",
   "projects",
+  "cv",
   "education",
   "achievements",
   "contact",

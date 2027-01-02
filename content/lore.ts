@@ -19,6 +19,7 @@ export const LORE = {
   ],
   tests: "For every trial, one lamp doth burn",
   gallery: "What we are become",
+  cv: "All his deeds, writ upon two leaves",
   contact: "The listener awaiteth thee",
   helper: "Ask the listener",
   ending: "Thus endeth the record of an early engineer",

@@ -2,6 +2,7 @@ import {
   ABOUT,
   ACHIEVEMENTS,
   CONTACT,
+  CV,
   EDUCATION,
   PROJECTS,
   SKILLS,
@@ -49,6 +50,7 @@ export const FACTS = [
   ),
   section("Links", [
     "- Website: https://rithikamandiv.me",
+    `- CV: https://rithikamandiv.me${CV.href}`,
     ...SOCIALS.map(
       ({ label, href }) => `- ${label}: ${href.replace(/^mailto:/, "")}`,
     ),
