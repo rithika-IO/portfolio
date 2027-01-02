@@ -1,0 +1,54 @@
+import {
+  ABOUT,
+  ACHIEVEMENTS,
+  CONTACT,
+  EDUCATION,
+  PROJECTS,
+  SKILLS,
+  SOCIALS,
+} from "@/content/portfolio";
+
+const SUMMARY =
+  "Reliable by design. Rithika Mandiv is a Software Engineering undergraduate at Informatics Institute of Technology (University of Westminster), based in Colombo, Sri Lanka. He works in backend development, AI and machine learning, with a focus on reliable systems. He also builds full-stack web applications, and is passionate about LLM applications, retrieval-augmented generation (RAG) and agentic AI workflows.";
+
+const section = (title: string, lines: readonly string[]) =>
+  [`## ${title}`, ...lines].join("\n");
+
+/**
+ * Everything the site says about Rithika, as Markdown. This is the only place
+ * that turns the content into text for machines, so /llms.txt and the answers
+ * in Contact can never say different things.
+ */
+export const FACTS = [
+  "# Rithika Mandiv",
+  `> ${SUMMARY}`,
+  `${ABOUT.focus} ${ABOUT.range} ${ABOUT.community}`,
+  ABOUT.quality,
+  `${CONTACT.openTo} ${CONTACT.bestWay}`,
+  section(
+    "Projects",
+    PROJECTS.flatMap(({ title, year, github, desc, points, uses }) => [
+      `- ${github ? `[${title}](${github})` : title} (${year}): ${desc}`,
+      ...points.map((point) => `  - ${point}`),
+      `  - Built with: ${uses.join(", ")}`,
+    ]),
+  ),
+  section(
+    "Skills",
+    SKILLS.map(({ title, items }) => `- ${title}: ${items.join(", ")}`),
+  ),
+  section(
+    "Education",
+    EDUCATION.map(({ title, place, date }) => `- ${title}, ${place} (${date})`),
+  ),
+  section(
+    "Certificates",
+    ACHIEVEMENTS.map(({ title, place, status }) => `- ${title}, ${place} (${status})`),
+  ),
+  section("Links", [
+    "- Website: https://rithikamandiv.me",
+    ...SOCIALS.map(
+      ({ label, href }) => `- ${label}: ${href.replace(/^mailto:/, "")}`,
+    ),
+  ]),
+].join("\n\n");

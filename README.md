@@ -37,11 +37,11 @@ Pages and sections are React Server Components by default. Client boundaries are
 - `components/opening/`: the animated opening. `createOpening.ts` runs it, `cathedral.ts` and `shaders.ts` describe what is drawn, and `Opening.tsx` provides the layers
 - `components/skills/`: the skills as energy levels. `EnergyLevels.tsx` holds the text and buttons, and `levelsCanvas.ts` draws the levels and the light behind them
 - `components/history/`: one line through the history and Contact. `lineCanvas.ts` draws it, and `Lane.tsx` marks its places and shows a plain line without JavaScript
-- `components/contact/`: the transmitter (`beacon.ts`, `createBeacon.ts`) and the cable that plugs into the contact cards (`cable.ts`, `ContactCable.tsx`)
+- `components/contact/`: the transmitter (`beacon.ts`, `createBeacon.ts`) and the cable that plugs into the contact cards (`cable.ts`, `ContactCable.tsx`). `AskPanel.tsx` is the dial of questions, answered from `content/answers.ts`, and it asks the transmitter to send through `transmit.ts`
 - `components/layout/FooterGalaxy.tsx`: the galaxy in the footer, placed by `galaxy.ts`
 - `components/ui/TechText.tsx`: interactive HTML5 canvas particle and glyph-drag headline
 
-All structured portfolio copy, project entries, skills, education, certificates, and navigation links live in `content/portfolio.ts`.
+All structured portfolio copy, project entries, skills, education, certificates, and navigation links live in `content/portfolio.ts`. `lib/facts.ts` turns them into text for machines, which `/llms.txt` serves.
 
 ---
 
@@ -87,7 +87,7 @@ rithika-portfolio/
 │   ├── opengraph-image.jpg
 │   └── page.tsx
 ├── components/
-│   ├── contact/               # transmitter and cable
+│   ├── contact/               # transmitter, cable and questions
 │   ├── history/               # the line through Education and Certificates
 │   ├── layout/                # menu and footer with the galaxy
 │   ├── opening/               # atom, portrait, cathedral and About
@@ -97,10 +97,12 @@ rithika-portfolio/
 │   ├── tests/                 # star with one light per test
 │   └── ui/                    # small shared parts
 ├── content/
+│   ├── answers.ts             # questions and answers in Contact
 │   ├── portfolio.ts           # all text
 │   └── tests.ts               # names of all automated tests
 ├── lib/
 │   ├── dots/                  # shared WebGL dot engine
+│   ├── facts.ts               # the content as text for machines
 │   ├── logo.ts                # shapes of the logo
 │   └── theme.ts               # every colour
 ├── public/

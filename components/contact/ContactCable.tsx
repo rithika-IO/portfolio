@@ -5,6 +5,7 @@ import { rgb } from "@/lib/dots/pen";
 import { PALETTE, type Accent } from "@/lib/theme";
 import { Cable, cablePath, type Point } from "./cable";
 import { createBeacon } from "./createBeacon";
+import { onTransmit } from "./transmit";
 
 /** The strands in the cable, in the colours that the line has collected. */
 const STRANDS = [
@@ -24,6 +25,8 @@ const FREE_LENGTH = 0.62;
 const PLUG_HEIGHT = 34;
 /** Time to reach the next card before the cable lets go. */
 const UNPLUG_DELAY = 220;
+/** How long a question from the panel is on the air. */
+const MESSAGE_TIME = 2600;
 
 /**
  * Hangs a cable from the transmitter and plugs it into the card that is hovered
@@ -72,6 +75,8 @@ export default function ContactCable({
     let rafId = 0;
     let lastTime = 0;
     let unplugTimer = 0;
+    let message: Accent | null = null;
+    let messageTimer = 0;
     let lastScroll = window.scrollY;
     let isOnScreen = false;
     let flow = 0;
@@ -79,7 +84,9 @@ export default function ContactCable({
 
     const sendIn = (card: HTMLElement | null) => {
       const color = card?.dataset.socket as Accent | undefined;
-      beacon?.power(color ? rgb(PALETTE[color]) : null);
+      // A question that is on the air goes first.
+      const sending = message ?? color;
+      beacon?.power(sending ? rgb(PALETTE[sending]) : null);
       plug.style.color = color ? PALETTE[color] : PALETTE.muted;
     };
 
@@ -145,6 +152,16 @@ export default function ContactCable({
       start();
     };
 
+    const stopListening = onTransmit(area, (color) => {
+      message = color;
+      sendIn(active);
+      window.clearTimeout(messageTimer);
+      messageTimer = window.setTimeout(() => {
+        message = null;
+        sendIn(active);
+      }, MESSAGE_TIME);
+    });
+
     const measure = () => {
       const { left, top } = area.getBoundingClientRect();
       const cardTop = cards[0].getBoundingClientRect().top - top;
@@ -203,6 +220,8 @@ export default function ContactCable({
     return () => {
       observer.disconnect();
       screenObserver.disconnect();
+      stopListening();
+      window.clearTimeout(messageTimer);
       beacon?.dispose();
       area.removeEventListener("pointerover", handleEnter);
       area.removeEventListener("pointerout", handleLeave);

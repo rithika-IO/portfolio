@@ -71,3 +71,53 @@ html[data-splash] body::before {
     opacity: 0;
   }
 }
+
+/* ── The receiver in Contact ── */
+
+/* One long mark for every question, which is 3rem high, and short ones between. */
+.dial {
+  --short: color-mix(in srgb, var(--muted) 55%, transparent);
+  background:
+    linear-gradient(transparent calc(1.5rem - 1px), var(--muted) 0 1.5rem, transparent 0)
+      0 0 / 1.25rem 3rem repeat-y,
+    linear-gradient(transparent calc(0.5rem - 1px), var(--short) 0) 0 0 / 0.625rem 0.5rem repeat-y;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .received-word {
+    animation: receive 0.6s calc(var(--word) * 28ms) both;
+  }
+
+  /* Comes after the last word. */
+  .received-link {
+    animation: appear 0.4s calc(var(--word) * 28ms + 0.4s) both;
+  }
+}
+
+/* A word is a row of dots on its way in, and turns into text on arrival. */
+@keyframes receive {
+  0%,
+  45% {
+    color: transparent;
+    background: radial-gradient(circle, var(--cyan) 1px, transparent 1.6px) 0 50% / 6px 6px repeat-x;
+  }
+  0% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  46% {
+    color: transparent;
+    background: none;
+  }
+  70% {
+    color: var(--cyan);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}

@@ -1,6 +1,8 @@
+import AskPanel from "@/components/contact/AskPanel";
 import ContactCable from "@/components/contact/ContactCable";
 import ArrowIcon from "@/components/ui/ArrowIcon";
-import { SOCIALS } from "@/content/portfolio";
+import { READY_ANSWERS } from "@/content/answers";
+import { CONTACT, SOCIALS } from "@/content/portfolio";
 import type { Accent } from "@/lib/theme";
 
 /** Every card is a channel with its own colour, in this order. */
@@ -39,9 +41,9 @@ export default function Contact() {
               Let&apos;s talk
             </h2>
             <p className="mt-6 max-w-[44ch] text-lg leading-relaxed text-bone/85 md:text-xl">
-              I&apos;m open to internships, collaborations and interesting
-              projects. The fastest way to reach me is email.
+              {CONTACT.openTo} {CONTACT.bestWay}
             </p>
+            <AskPanel answers={READY_ANSWERS} className="mt-12 md:mt-14" />
           </div>
 
           {/* The transmitter. The line comes in above, the cable goes out below. */}

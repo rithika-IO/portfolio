@@ -86,6 +86,12 @@ export const ABOUT: AboutContent = {
     "A hydrogen atom in its 3d state. Each dot is a place the electron could be found if you looked.",
 };
 
+export const CONTACT = {
+  openTo:
+    "I'm open to internships, collaborations and interesting projects.",
+  bestWay: "The fastest way to reach me is email.",
+} as const;
+
 export const NAV_LINKS: readonly NavLink[] = [
   { href: "#about", label: "About" },
   { href: "#skills", label: "Skills" },

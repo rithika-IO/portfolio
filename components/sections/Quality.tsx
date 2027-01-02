@@ -6,6 +6,7 @@ import { TEST_SUITES } from "@/content/tests";
 export default function Quality() {
   return (
     <section
+      id="tests"
       aria-label="Software quality"
       className="overflow-hidden border-t border-void bg-void"
     >
