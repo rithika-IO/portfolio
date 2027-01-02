@@ -1,5 +1,6 @@
 import type { SubmitEvent } from "react";
 import ArrowIcon from "@/components/ui/ArrowIcon";
+import { LISTENER } from "@/content/lore";
 import { MAX_QUESTION } from "@/lib/ask/rules";
 import { GEAR } from "@/lib/logo";
 
@@ -56,8 +57,8 @@ export default function AskForm({ draft, onDraft, onAsk, isWaiting }: AskFormPro
           maxLength={MAX_QUESTION}
           autoComplete="off"
           enterKeyHint="send"
-          placeholder="Ask about his work"
-          className="relative h-full min-w-0 grow bg-transparent pr-3 pl-10 font-serif text-base text-bone caret-cyan outline-none placeholder:text-muted md:text-lg"
+          placeholder={LISTENER.placeholder}
+          className="relative h-full min-w-0 grow bg-transparent pr-2 pl-10 font-serif text-base text-bone caret-cyan outline-none placeholder:text-muted max-sm:placeholder:text-[0.86rem] md:text-lg"
         />
         <button
           type="submit"

@@ -12,7 +12,7 @@ export default function LoreLine({
 }) {
   return (
     <Tag
-      className={`font-gothic text-[clamp(1.75rem,2.7vw,2.5rem)] leading-none text-brass ${className}`.trim()}
+      className={`font-gothic text-[clamp(1.75rem,2.7vw,2.5rem)] leading-none text-balance text-brass ${className}`.trim()}
     >
       {children}
     </Tag>

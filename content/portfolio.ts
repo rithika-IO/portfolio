@@ -360,7 +360,7 @@ export const PROJECTS: readonly Project[] = [
 
 /** Opens the history, as if someone found it much later. */
 export const RECORD =
-  "Record of an early engineer. Found in Colombo, Earth. 21st century.";
+  "Here lieth the record of an early engineer, found at Colombo, in the 21st century.";
 
 export const EDUCATION: readonly EducationItem[] = [
   {
