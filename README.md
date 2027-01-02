@@ -39,7 +39,8 @@ Pages and sections are React Server Components by default. Client boundaries are
 - `components/opening/`: the animated opening. `createOpening.ts` runs it, `cathedral.ts` and `shaders.ts` describe what is drawn, and `Opening.tsx` provides the layers
 - `components/skills/`: the skills as energy levels. `EnergyLevels.tsx` holds the text and buttons, and `levelsCanvas.ts` draws the levels and the light behind them
 - `components/history/`: one line through the history and Contact. `lineCanvas.ts` draws it, and `Lane.tsx` marks its places and shows a plain line without JavaScript
-- `components/contact/`: the transmitter (`beacon.ts`, `createBeacon.ts`) and the cable that plugs into the contact cards (`cable.ts`, `ContactCable.tsx`). `AskPanel.tsx` is the dial of questions, answered from `content/answers.ts`, and it asks the transmitter to send through `transmit.ts`
+- `components/contact/`: the transmitter (`beacon.ts`, `createBeacon.ts`) and the cable that plugs into the contact cards (`cable.ts`, `ContactCable.tsx`). `AskPanel.tsx` is the dial of questions, answered from `content/answers.ts`, and it asks the transmitter to send through `transmit.ts`. Visitors can type a question of their own as well, which goes to `/api/ask`
+- `app/api/ask/route.ts` with `lib/ask/`: answers those questions. `rules.ts` checks what comes in, `prompt.ts` gives the model the text of `lib/facts.ts` and the rules, and `model.ts` asks Cloudflare Workers AI, with a second model as backup
 - `components/figures/`: sculptures made of dots. `scripts/statues.py` sculpts them, `figureDots.ts` reads and lights them, and `createFigures.ts` runs them. Used by `Gallery.tsx`, `MakersHand.tsx` in Skills, `Listener.tsx` in Contact and `LastHuman.tsx` in the footer. The stone keepers in the first hall use the same files, in `system-map/parts/Keepers.tsx`
 - `components/layout/CivilizationScale.tsx`: the scale on the right edge. `content/lore.ts` says which section reaches which type
 - `components/layout/FooterGalaxy.tsx`: the galaxy in the footer, placed by `galaxy.ts`. `placeHuman.ts` places the last human in front of it, and the galaxy keeps the stars behind it dark
@@ -79,6 +80,17 @@ npm run lint
 
 ---
 
+### The AI answers
+
+Create `.env.local` with a free [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/get-started/rest-api/) key. Without it the text box in Contact is hidden, and everything else works.
+
+```bash
+CLOUDFLARE_ACCOUNT_ID=
+CLOUDFLARE_API_TOKEN=
+```
+
+With `npm run dev` running, `node scripts/ask-test.mjs` asks the model 21 questions and checks the answers. On Vercel, set both variables before building, and add a firewall rule that limits how often one address may call `/api/ask`.
+
 ## Project Structure
 
 ```text
@@ -110,6 +122,7 @@ rithika-portfolio/
 │   └── tests.ts               # names of all automated tests
 ├── lib/
 │   ├── dots/                  # shared WebGL dot engine
+│   ├── ask/                   # rules, prompt and model behind /api/ask
 │   ├── facts.ts               # the content as text for machines
 │   ├── logo.ts                # shapes of the logo
 │   └── theme.ts               # every colour

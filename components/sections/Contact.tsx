@@ -6,6 +6,7 @@ import ArrowIcon from "@/components/ui/ArrowIcon";
 import { READY_ANSWERS } from "@/content/answers";
 import { LORE } from "@/content/lore";
 import { CONTACT, SOCIALS } from "@/content/portfolio";
+import { canAsk } from "@/lib/ask/model";
 import type { Accent } from "@/lib/theme";
 
 /** Every card is a channel with its own colour, in this order. */
@@ -47,7 +48,12 @@ export default function Contact() {
             <p className="mt-6 max-w-[44ch] text-lg leading-relaxed text-bone/85 md:text-xl">
               {CONTACT.openTo} {CONTACT.bestWay}
             </p>
-            <AskPanel answers={READY_ANSWERS} className="mt-12 md:mt-14" />
+            <AskPanel
+              answers={READY_ANSWERS}
+              hasAi={canAsk()}
+              emailHref={CONTACT_SOCIALS[0].href}
+              className="mt-12 md:mt-14"
+            />
           </div>
 
           <Listener className="mx-auto mt-28 w-full max-w-sm md:mx-0 md:mt-0 md:w-[min(39%,31rem)] md:shrink-0" />
